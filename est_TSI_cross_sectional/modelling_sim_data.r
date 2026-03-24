@@ -7,7 +7,7 @@ source(here::here("functions/create_sim_data.r"))
 source(here::here("functions/stan_output_sim_data.r"))
 
 
-# Set the number of antigens, the number of individuals in the longitudinal cohort, and the number of individuals to estimate TSI for (test individuals)
+# Set the total number of antigens, the number of individuals in the longitudinal cohort, and the number of individuals to estimate TSI for (test individuals)
 no_antigens <- 5
 no_ind <- 50
 no_test_ind <- 15
