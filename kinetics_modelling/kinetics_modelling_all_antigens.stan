@@ -1,5 +1,5 @@
 functions {
-  real michaels_model(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real time, real tau){
+  real biphasic_model(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real time, real tau){
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
 
@@ -329,11 +329,11 @@ model {
     vector[size_data[i]] A5_pred_ab = A5_A_0[i]*exp(-A5_r_l[i]*time_seg);
 
     for (j in 1:num_elements(time_seg)) { // loop through each time point
-      A1_pred_ab[j] += michaels_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta[i], A1_rho[i], time_seg[j], taus[i]);
-      A2_pred_ab[j] += michaels_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta[i], A2_rho[i], time_seg[j], taus[i]);
-      A3_pred_ab[j] += michaels_model(A3_r_a[i], A3_r_s[i], A3_r_l[i], A3_A_0[i], A3_beta[i], A3_rho[i], time_seg[j], taus[i]);
-      A4_pred_ab[j] += michaels_model(A4_r_a[i], A4_r_s[i], A4_r_l[i], A4_A_0[i], A4_beta[i], A4_rho[i], time_seg[j], taus[i]);
-      A5_pred_ab[j] += michaels_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta[i], A5_rho[i], time_seg[j], taus[i]);
+      A1_pred_ab[j] += biphasic_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta[i], A1_rho[i], time_seg[j], taus[i]);
+      A2_pred_ab[j] += biphasic_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta[i], A2_rho[i], time_seg[j], taus[i]);
+      A3_pred_ab[j] += biphasic_model(A3_r_a[i], A3_r_s[i], A3_r_l[i], A3_A_0[i], A3_beta[i], A3_rho[i], time_seg[j], taus[i]);
+      A4_pred_ab[j] += biphasic_model(A4_r_a[i], A4_r_s[i], A4_r_l[i], A4_A_0[i], A4_beta[i], A4_rho[i], time_seg[j], taus[i]);
+      A5_pred_ab[j] += biphasic_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta[i], A5_rho[i], time_seg[j], taus[i]);
     }
     segment(A1_ab, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A1_pred_ab, rate), rate);
     segment(A2_ab, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A2_pred_ab, rate), rate);
@@ -369,11 +369,11 @@ model {
 //     vector[N_yrep] A5_gen_ab = A5_A_0[i]*exp(-A5_r_l[i]*yrep_times);
 //
 //     for (j in 1:N_yrep) { // loop through each time point
-//       A1_gen_ab[j] += michaels_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta[i], A1_rho[i], yrep_times[j], taus[i]);
-//       A2_gen_ab[j] += michaels_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta[i], A2_rho[i], yrep_times[j], taus[i]);
-//       A3_gen_ab[j] += michaels_model(A3_r_a[i], A3_r_s[i], A3_r_l[i], A3_A_0[i], A3_beta[i], A3_rho[i], yrep_times[j], taus[i]);
-//       A4_gen_ab[j] += michaels_model(A4_r_a[i], A4_r_s[i], A4_r_l[i], A4_A_0[i], A4_beta[i], A4_rho[i], yrep_times[j], taus[i]);
-//       A5_gen_ab[j] += michaels_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta[i], A5_rho[i], yrep_times[j], taus[i]);
+//       A1_gen_ab[j] += biphasic_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta[i], A1_rho[i], yrep_times[j], taus[i]);
+//       A2_gen_ab[j] += biphasic_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta[i], A2_rho[i], yrep_times[j], taus[i]);
+//       A3_gen_ab[j] += biphasic_model(A3_r_a[i], A3_r_s[i], A3_r_l[i], A3_A_0[i], A3_beta[i], A3_rho[i], yrep_times[j], taus[i]);
+//       A4_gen_ab[j] += biphasic_model(A4_r_a[i], A4_r_s[i], A4_r_l[i], A4_A_0[i], A4_beta[i], A4_rho[i], yrep_times[j], taus[i]);
+//       A5_gen_ab[j] += biphasic_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta[i], A5_rho[i], yrep_times[j], taus[i]);
 //
 //       A1_y_rep_model[pos] = A1_gen_ab[j];
 //       A1_y_rep[pos] = gamma_rng(gamma_alpha(A1_gen_ab[j], rate), rate);
