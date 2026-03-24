@@ -1,5 +1,3 @@
-set.seed(123456)
-
 #' The function 'generate_pop_params' randomly generates population-level parameter means for the set number of hypothetical antigens
 #'
 #' @param no_antigens An integer for the number of set antigens
@@ -12,7 +10,7 @@ set.seed(123456)
 generate_pop_params <- function(no_antigens) {
   population_level_params <- tibble(A0_mu = rlnorm(no_antigens, meanlog = lognormal_mu(3000, 0.2), sdlog = 0.2),
                                     beta_mu = rlnorm(no_antigens, meanlog = lognormal_mu(5000, 0.2), sdlog = 0.2),
-                                    rho_mu = EnvStats::rlnormTrunc(no_antigens, meanlog = lognormal_mu(0.9, 0.05), sdlog = 0.05, min = 0, max = 1),
+                                    rho_mu = EnvStats::rlnormTrunc(no_antigens, meanlog = lognormal_mu(0.85, 0.05), sdlog = 0.05, min = 0, max = 1),
                                     da_mu = rlnorm(no_antigens, meanlog = lognormal_mu(21, 0.1), sdlog = 0.1),
                                     ds_mu = rlnorm(no_antigens, meanlog = lognormal_mu(3.5, 0.2), sdlog = 0.2),
                                     dl_mu = rlnorm(no_antigens, meanlog = lognormal_mu(300, 0.4), sdlog = 0.4),
@@ -63,6 +61,7 @@ generate_ind_params <- function(pop_params, no_ind) {
 #' @author Felicia Bongiovanni
 
 create_longitudinal_data <- function(ind_params, no_ind) {
+  set.seed(123)
   ind_trajectories <- list()
   # For each individual, we randomly select their total follow-up time and how many observations they have
   times <- pbmclapply(1:no_ind, function(i) {
@@ -92,9 +91,51 @@ create_longitudinal_data <- function(ind_params, no_ind) {
 }
 
 
+#' The function 'create_test_TSI_data' randomly selects a sample point for each test individual to use to estimate TSI
+#'
+#' @param ind_data A list of the antibody levels and observed times for each test individual for each antigen
+#' @param no_samples The number of samples to select (1 = cross-sectional data, >2 = longitudinal data)
+#'
+#' @return A tibble of the time points to estimate for each test individual and the antibody levels for each time point
+#' @export
+#'
+#' @author Felicia Bongiovanni
 
+create_test_TSI_data <- function(ind_data, no_samples) {
+  select_idx <- sapply(lengths(test_ind_trajectories[[1]][[1]]),
+                       function(x) {
+                         sample(2:x, no_samples)
+                       })
 
+  if (class(select_idx)[1] == "integer") {
+    TSI_data <- pbmclapply(1:length(select_idx), function(x) {
+      return(tibble(ID = x,
+                    known_TSI = test_ind_trajectories[[1]][[2]][[x]][select_idx[x]],
+                    A1_ab = test_ind_trajectories[[1]][[1]][[x]][select_idx[x]],
+                    A2_ab = test_ind_trajectories[[2]][[1]][[x]][select_idx[x]],
+                    A3_ab = test_ind_trajectories[[3]][[1]][[x]][select_idx[x]],
+                    A4_ab = test_ind_trajectories[[4]][[1]][[x]][select_idx[x]],
+                    A5_ab = test_ind_trajectories[[5]][[1]][[x]][select_idx[x]],
+      ))
+    })
 
+    TSI_data <- do.call(rbind, TSI_data)
+  } else {
+    TSI_data <- pbmclapply(1:ncol(select_idx), function(x) {
+      return(tibble(ID = x,
+                    known_TSI = test_ind_trajectories[[1]][[2]][[x]][select_idx[,x]],
+                    A1_ab = test_ind_trajectories[[1]][[1]][[x]][select_idx[,x]],
+                    A2_ab = test_ind_trajectories[[2]][[1]][[x]][select_idx[,x]],
+                    A3_ab = test_ind_trajectories[[3]][[1]][[x]][select_idx[,x]],
+                    A4_ab = test_ind_trajectories[[4]][[1]][[x]][select_idx[,x]],
+                    A5_ab = test_ind_trajectories[[5]][[1]][[x]][select_idx[,x]],
+      ))
+    })
+    TSI_data <- do.call(rbind, TSI_data)
+
+  }
+
+}
 
 
 

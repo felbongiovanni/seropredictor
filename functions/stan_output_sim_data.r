@@ -120,11 +120,13 @@ pop_means_plot <- function(stan_results, math_names) {
       xlab("Parameter values") +
       ylab("Parameter values") +
       theme_bw() +
-      theme(axis.text=element_text(size=22),
-            axis.title=element_text(size=22),
-            strip.text = element_text(size = 22),
+      theme(axis.text=element_text(size = 16),
+            axis.title=element_text(size = 18),
+            strip.text = element_text(size = 18),
             panel.grid.major = element_blank(),
-            panel.grid.minor = element_blank())
+            panel.grid.minor = element_blank()) +
+      scale_y_continuous(n.breaks = 4) +
+      scale_x_continuous(n.breaks = 4)
 
     save_path <- here::here("plots/simulated_data/")
     if (!dir.exists(save_path)) {
@@ -242,11 +244,13 @@ pop_sd_plot <- function(stan_results, math_names) {
       xlab("Parameter values") +
       ylab("Parameter values") +
       theme_bw() +
-      theme(axis.text=element_text(size=22),
-            axis.title=element_text(size=22),
-            strip.text = element_text(size = 22),
+      theme(axis.text=element_text(size=16),
+            axis.title=element_text(size=18),
+            strip.text = element_text(size = 18),
             panel.grid.major = element_blank(),
-            panel.grid.minor = element_blank())
+            panel.grid.minor = element_blank()) +
+      scale_y_continuous(n.breaks = 4) +
+      scale_x_continuous(n.breaks = 4)
 
     save_path <- here::here("plots/simulated_data/")
     if (!dir.exists(save_path)) {

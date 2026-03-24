@@ -244,7 +244,7 @@ model {
   // hyperpriors
   // antigen 1
   A1_rho_mu ~ beta(8, 2);
-  A1_dl_mu ~ lognormal(lognormal_mean(500, 0.5), 0.5);
+  A1_dl_mu ~ lognormal(lognormal_mean(400, 0.5), 0.5);
   A1_da_mu ~ lognormal(lognormal_mean(21, 0.25), 0.25);
   A1_ds_mu ~ lognormal(lognormal_mean(3.5, 0.25), 0.25);
   A1_beta_mu ~ lognormal(lognormal_mean(7500, 0.4), 0.4);
@@ -259,7 +259,7 @@ model {
 
   // antigen 2
   A2_rho_mu ~ beta(8, 2);
-  A2_dl_mu ~ lognormal(lognormal_mean(500, 0.5), 0.5);
+  A2_dl_mu ~ lognormal(lognormal_mean(400, 0.5), 0.5);
   A2_da_mu ~ lognormal(lognormal_mean(21, 0.25), 0.25);
   A2_ds_mu ~ lognormal(lognormal_mean(3.5, 0.25), 0.25);
   A2_beta_mu ~ lognormal(lognormal_mean(7500, 0.4), 0.4);
@@ -274,7 +274,7 @@ model {
 
   // antigen 3
   A3_rho_mu ~ beta(8, 2);
-  A3_dl_mu ~ lognormal(lognormal_mean(500, 0.5), 0.5);
+  A3_dl_mu ~ lognormal(lognormal_mean(400, 0.5), 0.5);
   A3_da_mu ~ lognormal(lognormal_mean(21, 0.25), 0.25);
   A3_ds_mu ~ lognormal(lognormal_mean(3.5, 0.25), 0.25);
   A3_beta_mu ~ lognormal(lognormal_mean(7500, 0.4), 0.4);
@@ -289,7 +289,7 @@ model {
 
   // antigen 4
   A4_rho_mu ~ beta(8, 2);
-  A4_dl_mu ~ lognormal(lognormal_mean(500, 0.5), 0.5);
+  A4_dl_mu ~ lognormal(lognormal_mean(400, 0.5), 0.5);
   A4_da_mu ~ lognormal(lognormal_mean(21, 0.25), 0.25);
   A4_ds_mu ~ lognormal(lognormal_mean(3.5, 0.25), 0.25);
   A4_beta_mu ~ lognormal(lognormal_mean(7500, 0.4), 0.4);
@@ -304,7 +304,7 @@ model {
 
   // antigen 5
   A5_rho_mu ~ beta(8, 2);
-  A5_dl_mu ~ lognormal(lognormal_mean(500, 0.5), 0.5);
+  A5_dl_mu ~ lognormal(lognormal_mean(400, 0.5), 0.5);
   A5_da_mu ~ lognormal(lognormal_mean(21, 0.25), 0.25);
   A5_ds_mu ~ lognormal(lognormal_mean(3.5, 0.25), 0.25);
   A5_beta_mu ~ lognormal(lognormal_mean(7500, 0.4), 0.4);

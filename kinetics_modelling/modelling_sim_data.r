@@ -1,9 +1,11 @@
+RNGkind("L'Ecuyer-CMRG")
+set.seed(12345)
+
 source(here::here("functions/setup.r"))
 source(here::here("functions/stats_functions.r"))
 source(here::here("functions/plot_hypothetical_antigens.r"))
 source(here::here("functions/create_sim_data.r"))
 source(here::here("functions/stan_output_sim_data.r"))
-
 
 # Set the number of antigens and number of individuals in the longitudinal cohort
 no_antigens <- 5
