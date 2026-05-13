@@ -2,7 +2,7 @@
 % Please edit documentation in R/stan_setup.R
 \name{prepare_stan_data}
 \alias{prepare_stan_data}
-\title{The function 'prepare_stan_data' prepares longitudinal data in the appropriate format as needed for Stan.}
+\title{This function prepares longitudinal data in the appropriate format as needed for Stan.}
 \usage{
 prepare_stan_data(dat, antigens, num, priors)
 }
@@ -19,7 +19,7 @@ prepare_stan_data(dat, antigens, num, priors)
 A list of the input data for Stan.
 }
 \description{
-The function 'prepare_stan_data' prepares longitudinal data in the appropriate format as needed for Stan.
+This function prepares longitudinal data in the appropriate format as needed for Stan.
 }
 \author{
 Felicia Bongiovanni

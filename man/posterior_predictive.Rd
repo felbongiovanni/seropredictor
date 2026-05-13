@@ -2,7 +2,7 @@
 % Please edit documentation in R/stan_output.R
 \name{posterior_predictive}
 \alias{posterior_predictive}
-\title{The function 'posterior_predictive' plots the posterior predictive distribution for an individual or individuals of interest.}
+\title{This function plots the posterior predictive distribution for an individual or individuals of interest.}
 \usage{
 posterior_predictive(
   stan_results,
@@ -30,7 +30,7 @@ posterior_predictive(
 Plots of the posterior predictive distribution overlayed with the observed data for individuals of choice.
 }
 \description{
-The function 'posterior_predictive' plots the posterior predictive distribution for an individual or individuals of interest.
+This function plots the posterior predictive distribution for an individual or individuals of interest.
 }
 \author{
 Felicia Bongiovanni

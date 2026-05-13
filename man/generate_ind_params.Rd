@@ -2,20 +2,20 @@
 % Please edit documentation in R/create_sim_data.R
 \name{generate_ind_params}
 \alias{generate_ind_params}
-\title{The function 'generate_ind_params' randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals}
+\title{This function randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals.}
 \usage{
 generate_ind_params(pop_params, no_ind)
 }
 \arguments{
-\item{pop_params}{A tibble of the population-level mean values for each model parameter (columns) for each antigen (rows)}
+\item{pop_params}{A tibble of the population-level mean values for each model parameter (columns) for each antigen (rows).}
 
-\item{no_ind}{An integer for the number of set individuals in the cohort}
+\item{no_ind}{An integer for the number of set individuals in the cohort.}
 }
 \value{
-A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists)
+A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists).
 }
 \description{
-The function 'generate_ind_params' randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals
+This function randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals.
 }
 \author{
 Felicia Bongiovanni

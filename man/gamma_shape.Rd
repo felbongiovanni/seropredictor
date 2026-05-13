@@ -2,20 +2,20 @@
 % Please edit documentation in R/stats_functions.R
 \name{gamma_shape}
 \alias{gamma_shape}
-\title{The function 'gamma_shape' calculates the value for gamma shape parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration). Note that this is for the gamma distribution parameterised by shape and rate, not by shape and scale, but can be easily adjusted for scale.}
+\title{This function calculates the value for gamma shape parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration). Note that this is for the gamma distribution parameterised by shape and rate, not by shape and scale, but can be easily adjusted for scale.}
 \usage{
 gamma_shape(mean, rate)
 }
 \arguments{
-\item{mean}{A positive real number}
+\item{mean}{A positive real number.}
 
-\item{rate}{A positive real number}
+\item{rate}{A positive real number.}
 }
 \value{
-The value of the shape parameter of the gamma distribution
+The value of the shape parameter of the gamma distribution.
 }
 \description{
-The function 'gamma_shape' calculates the value for gamma shape parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration). Note that this is for the gamma distribution parameterised by shape and rate, not by shape and scale, but can be easily adjusted for scale.
+This function calculates the value for gamma shape parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration). Note that this is for the gamma distribution parameterised by shape and rate, not by shape and scale, but can be easily adjusted for scale.
 }
 \author{
 Felicia Bongiovanni

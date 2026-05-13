@@ -2,20 +2,20 @@
 % Please edit documentation in R/stan_output_sim_data.R
 \name{pop_sd_plot}
 \alias{pop_sd_plot}
-\title{The function 'pop_sd_plot' plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.}
+\title{This function plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.}
 \usage{
 pop_sd_plot(stan_results)
 }
 \arguments{
-\item{stan_results}{A list extracted from a stanfit object}
+\item{stan_results}{A list extracted from a stanfit object.}
 
-\item{math_names}{Labels for the population-level SD parameters}
+\item{math_names}{Labels for the population-level SD parameters.}
 }
 \value{
-A saved .png plot of the the posterior values against the true values for each antigen
+A saved .png plot of the the posterior values against the true values for each antigen.
 }
 \description{
-The function 'pop_sd_plot' plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.
+This function plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.
 }
 \author{
 Felicia Bongiovanni

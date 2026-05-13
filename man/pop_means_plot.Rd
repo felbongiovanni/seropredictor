@@ -2,18 +2,18 @@
 % Please edit documentation in R/stan_output_sim_data.R
 \name{pop_means_plot}
 \alias{pop_means_plot}
-\title{The function 'pop_means_plot' plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.}
+\title{This function plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.}
 \usage{
 pop_means_plot(stan_results)
 }
 \arguments{
-\item{stan_results}{A list extracted from a stanfit object}
+\item{stan_results}{A list extracted from a stanfit object.}
 }
 \value{
-A saved .png plot of the the posterior values against the true values for each antigen
+A saved .png plot of the the posterior values against the true values for each antigen.
 }
 \description{
-The function 'pop_means_plot' plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.
+This function plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.
 }
 \author{
 Felicia Bongiovanni

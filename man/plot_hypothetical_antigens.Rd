@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_hypothetical_antigens.R
 \name{plot_hypothetical_antigens}
 \alias{plot_hypothetical_antigens}
-\title{The function 'plot_hypothetical_antigens' creates hypothetical model-predicted antibody trajectories for the generated population-level model parameters for each antigen}
+\title{This function creates hypothetical model-predicted antibody trajectories for the generated population-level model parameters for each antigen}
 \usage{
 plot_hypothetical_antigens(population_level_params)
 }
@@ -10,10 +10,10 @@ plot_hypothetical_antigens(population_level_params)
 \item{population_level_params}{A data frame of the values for each population-level parameter value. Each model parameter should be allocated a column. Each antigen should map to values for an antigen.}
 }
 \value{
-Saves a .png of the antibody trajectories to "plots/simulated_data/"
+Saves a .png of the antibody trajectories to "plots/simulated_data/".
 }
 \description{
-The function 'plot_hypothetical_antigens' creates hypothetical model-predicted antibody trajectories for the generated population-level model parameters for each antigen
+This function creates hypothetical model-predicted antibody trajectories for the generated population-level model parameters for each antigen
 }
 \author{
 Felicia Bongiovanni

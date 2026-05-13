@@ -2,7 +2,7 @@
 % Please edit documentation in R/stan_output.R
 \name{marginal_distributions}
 \alias{marginal_distributions}
-\title{The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user}
+\title{This function extracts key summary and diagnostic information from the Stan fit to provide to the user.}
 \usage{
 marginal_distributions(stan_results, params, antigens, save_path)
 }
@@ -19,7 +19,7 @@ marginal_distributions(stan_results, params, antigens, save_path)
 Density plots saved to a file location of posterior marginal distributions of parameters of choice.
 }
 \description{
-The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user
+This function extracts key summary and diagnostic information from the Stan fit to provide to the user.
 }
 \author{
 Felicia Bongiovanni

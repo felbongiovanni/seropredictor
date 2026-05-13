@@ -2,18 +2,18 @@
 % Please edit documentation in R/checks.R
 \name{check_data}
 \alias{check_data}
-\title{The function 'check_data' will check that longitudinal data is of the correct format so that it can be used in seropredictor}
+\title{This function will check that longitudinal data is of the correct format so that it can be used in seropredictor.}
 \usage{
 check_data(dat)
 }
 \arguments{
-\item{dat}{A data frame of longitudinal data}
+\item{dat}{A data frame of longitudinal data.}
 }
 \value{
-An error message if the data frame is not correctly formatted
+An error message if the data frame is not correctly formatted.
 }
 \description{
-The function 'check_data' will check that longitudinal data is of the correct format so that it can be used in seropredictor
+This function will check that longitudinal data is of the correct format so that it can be used in seropredictor.
 }
 \author{
 Felicia Bongiovanni

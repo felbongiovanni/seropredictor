@@ -2,20 +2,20 @@
 % Please edit documentation in R/stats_functions.R
 \name{lognormal_mu}
 \alias{lognormal_mu}
-\title{The function 'lognormal_mu' calculates the value for lognormal mu parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration).}
+\title{This function calculates the value for lognormal mu parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration).}
 \usage{
 lognormal_mu(mean, sigma)
 }
 \arguments{
-\item{mean}{A positive real number}
+\item{mean}{A positive real number.}
 
-\item{sigma}{A positive real number}
+\item{sigma}{A positive real number.}
 }
 \value{
-The value of the mu parameter of the log-normal distribution
+The value of the mu parameter of the log-normal distribution.
 }
 \description{
-The function 'lognormal_mu' calculates the value for lognormal mu parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration).
+This function calculates the value for lognormal mu parameter value for the distribution to be centered on the expected value (e.g., an antibody concentration).
 }
 \author{
 Felicia Bongiovanni

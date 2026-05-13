@@ -2,7 +2,7 @@
 % Please edit documentation in R/stats_functions.R
 \name{biphasic_decay_model_gamma_noise}
 \alias{biphasic_decay_model_gamma_noise}
-\title{The function 'biphasic_decay_model' calculates the boosting and bi-phasic decay of antibodies using the ODE system provided in White et al. (2014).}
+\title{This function calculates the boosting and bi-phasic decay of antibodies using the ODE system provided in White et al. (2014) and adds noise according to the gamma distribution.}
 \usage{
 biphasic_decay_model_gamma_noise(
   time,
@@ -17,29 +17,29 @@ biphasic_decay_model_gamma_noise(
 )
 }
 \arguments{
-\item{time}{A vector of positive observed times}
+\item{time}{A vector of positive observed times.}
 
-\item{tau}{A vector or integer of positive times of exposure (exposure being an infection or vaccination)}
+\item{tau}{A vector or integer of positive times of exposure (exposure being an infection or vaccination).}
 
-\item{beta}{A vector or positive real number (input must be the same length as the tau parameter) for the increase in antibodies per day post exposure}
+\item{beta}{A vector or positive real number (input must be the same length as the tau parameter) for the increase in antibodies per day post exposure.}
 
-\item{rho}{A real number between 0 and 1 for the proportion of short-lived plasma cells}
+\item{rho}{A real number between 0 and 1 for the proportion of short-lived plasma cells.}
 
-\item{d_a}{A real positive number for the half-life of antibodies}
+\item{d_a}{A real positive number for the half-life of antibodies.}
 
-\item{d_l}{A real positive number for the half-life of long-lived plasma cells}
+\item{d_l}{A real positive number for the half-life of long-lived plasma cells.}
 
-\item{d_s}{A real positive number for the half-life of short-lived plasma cells}
+\item{d_s}{A real positive number for the half-life of short-lived plasma cells.}
 
-\item{A_0}{A real positive number for the baseline (or pre-existing) antibody levels at t = 0}
+\item{A_0}{A real positive number for the baseline (or pre-existing) antibody levels at t = 0.}
 
-\item{rate}{A real positive number for the rate parameter of the gamma distribution}
+\item{rate}{A real positive number for the rate parameter of the gamma distribution.}
 }
 \value{
-A vector the same length as the time parameter of model-predicted antibody titres
+A vector the same length as the time parameter of model-predicted antibody titres.
 }
 \description{
-The function 'biphasic_decay_model' calculates the boosting and bi-phasic decay of antibodies using the ODE system provided in White et al. (2014).
+This function calculates the boosting and bi-phasic decay of antibodies using the ODE system provided in White et al. (2014) and adds noise according to the gamma distribution.
 }
 \author{
 Felicia Bongiovanni

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stan_output.R
 \name{stan_diagnostics}
 \alias{stan_diagnostics}
-\title{The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user}
+\title{This function extracts key summary and diagnostic information from the Stan fit to provide to the user.}
 \usage{
 stan_diagnostics(stan_fit)
 }
@@ -13,7 +13,7 @@ stan_diagnostics(stan_fit)
 Key diagnostic and summary information of the stanfit.
 }
 \description{
-The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user
+This function extracts key summary and diagnostic information from the Stan fit to provide to the user.
 }
 \author{
 Felicia Bongiovanni
