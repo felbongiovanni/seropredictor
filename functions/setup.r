@@ -7,7 +7,10 @@ install_packages <- function() {
                 "tidyr",
                 "EnvStats",
                 "pbmcapply",
-                "ggh4x")
+                "ggh4x",
+                "bayesplot",
+                "stringr",
+                "reshape2")
 
   missing_packages <- packages[!(packages %in% installed.packages()[, "Package"])]
 

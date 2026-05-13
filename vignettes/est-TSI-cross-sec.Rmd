@@ -1,0 +1,19 @@
+---
+title: "est-TSI-cross-sec"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{est-TSI-cross-sec}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(seropredictor)
+```

@@ -9,3 +9,4 @@
 **/*.rds
 **/results
 **/plots
+inst/doc

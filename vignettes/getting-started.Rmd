@@ -1,0 +1,94 @@
+---
+title: "Quick start guide to seropredictor"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{getting-started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Vignette outline
+
+This vignette serves as a step-by-step manual to use `seropredictor` and complements the paper. This vignette is an introduction to the package and will go over important details about data requirements and set up for the different approaches available in the package. These approaches are:
+
+1.  Modelling of antibody kinetics
+
+2.  Modelling of antibody kinetics and estimation of time-since-infection (from longitudinal data)
+
+3.  Modelling of antibody kinetics and estimation of time-since-infection (from cross-sectional data)
+
+4.  Random forest regression to estimate time-since-infection
+
+A separate vignette article is provided for each approach listed above to give detailed instructions and guide users for their own analysis.
+
+```{r setup, include = FALSE}
+# devtools::install_github("felbongiovanni/serosolver")
+# library(seropredictor)
+```
+
+# Data format
+
+For each approach listed above, longitudinal cohort data is required for analysis. It is only for estimating time-since-infection that a user can provide either longitudinal data or cross-sectional data for prediction, the modelling of antibody kinetics (used in approaches 1-3) and the random forest regression require longitudinal data. The `seropredictor` packages handles longitudinal data assuming that it is **ragged** -- that is, there will not be an equal number of samples across all individuals. Longitudinal data is expected to be given as input in with the following columns:
+
+1.  **ID:** this column can be *numeric* (if IDs are integers) or *character* (if IDs are names/labels). It is expected that each unique individual has their own ID.
+
+2.  **sample_time:** this column must be *numeric* and must include the time that each sample was taken. It is expected that individuals will have at least two samples.
+
+3.  **exposure_time:** this column must be *numeric* and must include the time that the individual experienced an exposure event (i.e., infection or vaccination). A single individual can experience multiple exposures. It is a requirement that the number of sample times exceeds the number of exposure times for each individual.
+
+4.  **4 onward are numeric and must be real numbers of antibody titres to specific antigens.** Each column should be labelled for a unique antigen. E.g., "spike", "RBD", "NP" would be columns 4-6. An example is shown below:
+
+```{r, echo = FALSE}
+longitudinal_data <- data.frame(ID = rep(1:5, c(6,5,4,8,3)),
+                                sample_time = c(0, sort(sample(0:150, 5, replace = FALSE)),
+                                                0, sort(sample(0:150, 4, replace = FALSE)),
+                                                0, sort(sample(0:150, 3, replace = FALSE)),
+                                                0, sort(sample(0:150, 7, replace = FALSE)),
+                                                0, sort(sample(0:150, 2, replace = FALSE))),
+                                exposure_time = c(0, 50, rep(NA, 4),
+                                                  0, rep(NA, 4),
+                                                  0, 100, rep(NA, 2),
+                                                  0, rep(NA, 7),
+                                                  0, rep(NA, 2)),
+                                antigen_1 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3),
+                                antigen_2 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3),
+                                antigen_3 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3))
+
+head(longitudinal_data, n = 15)
+```
+
+If taking approach (2), cross-sectional data is also required for each individual and time-point the user wants to estimate the time-since-infection for. The format of the cross-sectional data is expected to be the similar to that of the longitudinal data, just with the removal of the `exposure_time` column, as per below:
+
+
+```{r, echo = FALSE}
+cross_sec_data <- data.frame(ID = rep(1:5, c(2,1,2,1,2)),
+                                sample_time = c(sort(sample(20:150, 2, replace = FALSE)),
+                                                sort(sample(20:150, 1, replace = FALSE)),
+                                                sort(sample(20:150, 2, replace = FALSE)),
+                                                sort(sample(20:150, 1, replace = FALSE)),
+                                                sort(sample(20:150, 2, replace = FALSE))),
+                                antigen_1 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3),
+                                antigen_2 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3),
+                                antigen_3 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3))
+
+head(cross_sec_data)
+```
+
+If the sample time of the sample is unknown and the user is not looking to recover a known sample time but predict an unknown sample time, just put `NA` in the `sample_time` column.
+
+# Choice of priors
+By default, we allow users of `seropredictor` to input their own population-level priors for model parameters relating to the pre-existing level of antibody titres before exposure ($\mathrm{A_0}$), the increase in antibodies upon exposure ($\beta$), and the half-life of long-lived plasma cells ($d_l$). These parameters are the most variable across different antigens and diseases and will require careful consideration. We reason that other model parameters such as the half-life of antibodies (normally assumed to be IgG) ($d_a$) and the half-life of short-lived plasma cells ($d_s$) are well supported by the literature and are assumed to remain fairly consistent across different antigens and diseases, so we set these by default for users. Additionally, the model parameter to designate the proportion of plasma cells that are short-lived ($\rho$) is set for users. We also set priors for parameters determining standard deviations from population-level mean and measurement error. Of course, users are welcome to modify all of these within the Stan code if they feel is necessary.  
+
+We choose a lognormal distribution as the distribution for all of our priors at the population-level with the exception of $\rho$ given its bound of [0, 1]. Users will be asked by default to input into a list in R their choice of mean and standard deviation for the population-level priors of $\mathrm{A_0}, \beta$ and $d_l$ that are appropriate for a lognormal distribution. Individual-level parameters are also assumed to have a lognormal distribution and are estimated given the population-level mean of the respective parameter and the estimated standard deviation. 
+
+
+# Choice of likelihood
+
+The `seropredictor` package has been largely based on serological data measured through Luminex multiplex bead assays. 

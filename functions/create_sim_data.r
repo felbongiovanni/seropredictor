@@ -61,7 +61,6 @@ generate_ind_params <- function(pop_params, no_ind) {
 #' @author Felicia Bongiovanni
 
 create_longitudinal_data <- function(ind_params, no_ind) {
-  set.seed(123)
   ind_trajectories <- list()
   # For each individual, we randomly select their total follow-up time and how many observations they have
   times <- pbmclapply(1:no_ind, function(i) {

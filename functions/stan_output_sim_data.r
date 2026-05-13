@@ -1,37 +1,27 @@
-#' The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user
-#'
-#' @param stan_fit A stanfit object
-#'
-#' @return Key diagnostic and summary information of the stanfit
-#' @export
-#'
-#' @author Felicia Bongiovanni
-
-stan_diagnostics <- function(stan_fit) {
-  diagnostics <- rstan::summary(stan_fit)$summary
-  run_time <- get_elapsed_time(stan_fit)
-
-  message("The maximum sampling time (including warmup) for a chain was ",
-          round(max(rowSums(run_time))/60/60, 2), " hours")
-  message("The largest Rhat value was ",
-          round(max(diagnostics[,10]), 2), " and the smallest ESS was ",
-          round(min(diagnostics[,9]), 2))
-
-  return(list(diagnostics, run_time))
-}
-
-
 #' The function 'pop_means_plot' plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.
 #'
 #' @param stan_results A list extracted from a stanfit object
-#' @param math_names Labels for the population-level mean parameters
 #'
 #' @return A saved .png plot of the the posterior values against the true values for each antigen
 #' @export
 #'
 #' @author Felicia Bongiovanni
 
-pop_means_plot <- function(stan_results, math_names) {
+pop_means_plot <- function(stan_results) {
+  math_names <- as_labeller(c("A0_mu" = "mu[A[0]]",
+                              "beta_mu" = "mu[beta]",
+                              "rho_mu" = "mu[rho]",
+                              "da_mu" = "mu[d[a]]",
+                              "ds_mu" = "mu[d[s]]",
+                              "dl_mu" = "mu[d[l]]",
+                              "A0_sd" = "sigma[A[0]]",
+                              "beta_sd" = "sigma[beta]",
+                              "rho_sd" = "sigma[rho]",
+                              "da_sd" = "sigma[d[a]]",
+                              "ds_sd" = "sigma[d[s]]",
+                              "dl_sd" = "sigma[d[l]]"),
+                            default = label_parsed)
+
   for (i in 1:no_antigens) {
     pop_param_estimates <- tibble(A0_mu = stan_results[[paste0("A", i, "_A0_mu")]],
                                   beta_mu = stan_results[[paste0("A", i, "_beta_mu")]],
@@ -128,7 +118,7 @@ pop_means_plot <- function(stan_results, math_names) {
       scale_y_continuous(n.breaks = 4) +
       scale_x_continuous(n.breaks = 4)
 
-    save_path <- here::here("plots/simulated_data/")
+    save_path <- here::here("kinetics_modelling/simulated_data/results/plots/")
     if (!dir.exists(save_path)) {
       dir.create(save_path, recursive = TRUE)
       message("Directory ", save_path, " created.\n")
@@ -155,7 +145,21 @@ pop_means_plot <- function(stan_results, math_names) {
 #'
 #' @author Felicia Bongiovanni
 
-pop_sd_plot <- function(stan_results, math_names) {
+pop_sd_plot <- function(stan_results) {
+  math_names <- as_labeller(c("A0_mu" = "mu[A[0]]",
+                              "beta_mu" = "mu[beta]",
+                              "rho_mu" = "mu[rho]",
+                              "da_mu" = "mu[d[a]]",
+                              "ds_mu" = "mu[d[s]]",
+                              "dl_mu" = "mu[d[l]]",
+                              "A0_sd" = "sigma[A[0]]",
+                              "beta_sd" = "sigma[beta]",
+                              "rho_sd" = "sigma[rho]",
+                              "da_sd" = "sigma[d[a]]",
+                              "ds_sd" = "sigma[d[s]]",
+                              "dl_sd" = "sigma[d[l]]"),
+                            default = label_parsed)
+
   for (i in 1:no_antigens) {
     pop_param_estimates <- tibble(A0_sd = stan_results[[paste0("A", i, "_A0_sd")]],
                                   beta_sd = stan_results[[paste0("A", i, "_beta_sd")]],
@@ -252,7 +256,7 @@ pop_sd_plot <- function(stan_results, math_names) {
       scale_y_continuous(n.breaks = 4) +
       scale_x_continuous(n.breaks = 4)
 
-    save_path <- here::here("plots/simulated_data/")
+    save_path <- here::here("kinetics_modelling/simulated_data/results/plots/")
     if (!dir.exists(save_path)) {
       dir.create(save_path, recursive = TRUE)
       message("Directory ", save_path, " created.\n")

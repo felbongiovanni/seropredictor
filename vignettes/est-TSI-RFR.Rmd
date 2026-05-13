@@ -1,0 +1,19 @@
+---
+title: "est-TSI-RFR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{est-TSI-RFR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(seropredictor)
+```
