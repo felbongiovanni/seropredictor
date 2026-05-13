@@ -1,3 +1,8 @@
+#' This function installs and loads all necessary libraries.
+#' @export
+#'
+#' @author Felicia Bongiovanni
+#'
 install_packages <- function() {
   packages <- c("rstan",
                 "dplyr",
@@ -19,5 +24,3 @@ install_packages <- function() {
   }
   lapply(packages, library, character.only = TRUE)
 }
-
-install_packages()

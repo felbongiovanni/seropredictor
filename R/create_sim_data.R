@@ -1,8 +1,8 @@
-#' The function 'generate_pop_params' randomly generates population-level parameter means for the set number of hypothetical antigens
+#' This function randomly generates population-level parameter means for the set number of hypothetical antigens.
 #'
-#' @param no_antigens An integer for the number of set antigens
+#' @param no_antigens An integer for the number of set antigens.
 #'
-#' @return A tibble of the population-level model parameter values for each antigen
+#' @return A tibble of the population-level model parameter values for each antigen.
 #' @export
 #'
 #' @author Felicia Bongiovanni
@@ -24,12 +24,12 @@ generate_pop_params <- function(no_antigens) {
 }
 
 
-#' The function 'generate_ind_params' randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals
+#' This function randomly generates individual-level parameter means and population-level SDs for the set number of hypothetical antigens and individuals.
 #'
-#' @param pop_params A tibble of the population-level mean values for each model parameter (columns) for each antigen (rows)
-#' @param no_ind An integer for the number of set individuals in the cohort
+#' @param pop_params A tibble of the population-level mean values for each model parameter (columns) for each antigen (rows).
+#' @param no_ind An integer for the number of set individuals in the cohort.
 #'
-#' @return A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists)
+#' @return A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists).
 #' @export
 #'
 #' @author Felicia Bongiovanni
@@ -50,12 +50,12 @@ generate_ind_params <- function(pop_params, no_ind) {
 }
 
 
-#' The function 'create_longitudinal_data' randomly generates follow-up times for each individual and creates longitudinal data for them using their individual-level parameters and the bi-phasic decay model
+#' This function randomly generates follow-up times for each individual and creates longitudinal data for them using their individual-level parameters and the bi-phasic decay model.
 #'
-#' @param ind_params A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists)
-#' @param no_ind An integer for the number of set individuals in the cohort
+#' @param ind_params A list of lists of the individual-level parameter values for each individual (inner lists) for each antigen (outer lists).
+#' @param no_ind An integer for the number of set individuals in the cohort.
 #'
-#' @return A list of lists for each antigen (outer lists) of the model-predicted antibody trajectories (with added noise) and follow-up time for all individuals
+#' @return A list of lists for each antigen (outer lists) of the model-predicted antibody trajectories (with added noise) and follow-up time for all individuals.
 #' @export
 #'
 #' @author Felicia Bongiovanni
@@ -90,12 +90,12 @@ create_longitudinal_data <- function(ind_params, no_ind) {
 }
 
 
-#' The function 'create_test_TSI_data' randomly selects a sample point for each test individual to use to estimate TSI
+#' This function randomly selects a sample point for each test individual to use to estimate TSI.
 #'
-#' @param ind_data A list of the antibody levels and observed times for each test individual for each antigen
-#' @param no_samples The number of samples to select (1 = cross-sectional data, >2 = longitudinal data)
+#' @param ind_data A list of the antibody levels and observed times for each test individual for each antigen.
+#' @param no_samples The number of samples to select (1 = cross-sectional data, >2 = longitudinal data).
 #'
-#' @return A tibble of the time points to estimate for each test individual and the antibody levels for each time point
+#' @return A tibble of the time points to estimate for each test individual and the antibody levels for each time point.
 #' @export
 #'
 #' @author Felicia Bongiovanni

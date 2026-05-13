@@ -1,8 +1,8 @@
-#' The function 'check_data' will check that longitudinal data is of the correct format so that it can be used in seropredictor
+#' This function will check that longitudinal data is of the correct format so that it can be used in seropredictor.
 #'
-#' @param dat A data frame of longitudinal data
+#' @param dat A data frame of longitudinal data.
 #'
-#' @return An error message if the data frame is not correctly formatted
+#' @return An error message if the data frame is not correctly formatted.
 #' @export
 #'
 #' @author Felicia Bongiovanni

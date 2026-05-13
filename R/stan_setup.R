@@ -1,4 +1,4 @@
-#' The function 'prepare_stan_data' prepares longitudinal data in the appropriate format as needed for Stan.
+#' This function prepares longitudinal data in the appropriate format as needed for Stan.
 #'
 #' @param dat A data frame containing the longitudinal cohort data in the correct format.
 #' @param antigens A vector of the selected antigens to model the antibody response to.

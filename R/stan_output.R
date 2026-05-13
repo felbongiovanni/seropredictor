@@ -1,4 +1,4 @@
-#' The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user
+#' This function extracts key summary and diagnostic information from the Stan fit to provide to the user.
 #'
 #' @param stan_fit A stanfit object.
 #'
@@ -22,7 +22,7 @@ stan_diagnostics <- function(stan_fit) {
 }
 
 
-#' The function 'stan_diagnostics' extracts key summary and diagnostic information from the Stan fit to provide to the user
+#' This function extracts key summary and diagnostic information from the Stan fit to provide to the user.
 #'
 #' @param stan_results A list extracted from the stanfit object of all marginal posterior distributions for parameters.
 #' @param params A vector of the parameters chosen to plot the posterior marginal distributions of.
@@ -98,7 +98,7 @@ marginal_distributions <- function(stan_results, params, antigens, save_path) {
 }
 
 
-#' The function 'posterior_predictive' plots the posterior predictive distribution for an individual or individuals of interest.
+#' This function plots the posterior predictive distribution for an individual or individuals of interest.
 #'
 #' @param stan_results A list extracted from the stanfit object of all marginal posterior distributions for parameters.
 #' @param stan_data The list of data input to the stan model.

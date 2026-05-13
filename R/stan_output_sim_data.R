@@ -1,8 +1,8 @@
-#' The function 'pop_means_plot' plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.
+#' This function plots the posterior estimates for the population-level means in a grid form and plots the true simulated values on top.
 #'
-#' @param stan_results A list extracted from a stanfit object
+#' @param stan_results A list extracted from a stanfit object.
 #'
-#' @return A saved .png plot of the the posterior values against the true values for each antigen
+#' @return A saved .png plot of the the posterior values against the true values for each antigen.
 #' @export
 #'
 #' @author Felicia Bongiovanni
@@ -135,12 +135,12 @@ pop_means_plot <- function(stan_results) {
 }
 
 
-#' The function 'pop_sd_plot' plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.
+#' This function plots the posterior estimates for the population-level SDs in a grid form and plots the true simulated values on top.
 #'
-#' @param stan_results A list extracted from a stanfit object
-#' @param math_names Labels for the population-level SD parameters
+#' @param stan_results A list extracted from a stanfit object.
+#' @param math_names Labels for the population-level SD parameters.
 #'
-#' @return A saved .png plot of the the posterior values against the true values for each antigen
+#' @return A saved .png plot of the the posterior values against the true values for each antigen.
 #' @export
 #'
 #' @author Felicia Bongiovanni
