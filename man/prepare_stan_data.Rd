@@ -13,7 +13,7 @@ prepare_stan_data(dat, antigens, num, priors)
 
 \item{num}{An integer of the number of antigens selected.}
 
-\item{priors}{A list of the chosen priors for dl, A0, and beta for each antigen.}
+\item{priors}{A list of the chosen priors for d_l, A_0, and beta for each antigen.}
 }
 \value{
 A list of the input data for Stan.

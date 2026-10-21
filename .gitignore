@@ -5,8 +5,8 @@
 /data
 **/.DS_Store
 .Rapp.history
-.Rproj.user
 **/*.rds
 **/results
 **/plots
 inst/doc
+/est_TSI_RF

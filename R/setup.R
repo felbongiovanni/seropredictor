@@ -5,22 +5,20 @@
 #'
 install_packages <- function() {
   packages <- c("rstan",
-                "dplyr",
-                "purrr",
+                "tidyverse",
                 "here",
-                "ggplot2",
-                "tidyr",
                 "EnvStats",
                 "pbmcapply",
                 "ggh4x",
                 "bayesplot",
-                "stringr",
-                "reshape2")
+                "reshape2",
+                "readxl",
+                "tidymodels")
 
   missing_packages <- packages[!(packages %in% installed.packages()[, "Package"])]
 
   if (length(missing_packages) > 0) {
     install.packages(missing_packages, dependencies = TRUE)
   }
-  lapply(packages, library, character.only = TRUE)
+  invisible(lapply(packages, library, character.only = TRUE))
 }

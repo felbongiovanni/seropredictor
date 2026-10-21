@@ -37,15 +37,15 @@ generate_pop_params <- function(no_antigens) {
 generate_ind_params <- function(pop_params, no_ind) {
   # In parallel, generate all individual-level model parameters
   ind_params <- pbmclapply(1:nrow(pop_params),
-             function(i) {
-               ind_A0 <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$A0_mu[i], pop_params$A0_sd[i]), sdlog = pop_params$A0_sd[i])
-               ind_beta <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$beta_mu[i], pop_params$beta_sd[i]), sdlog = pop_params$beta_sd[i])
-               ind_rho <- EnvStats::rlnormTrunc(no_ind, meanlog = lognormal_mu(pop_params$rho_mu[i], pop_params$rho_sd[i]), sdlog = pop_params$rho_sd[i], min = 0, max = 1)
-               ind_da <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$da_mu[i], pop_params$da_sd[i]), sdlog = pop_params$da_sd[i])
-               ind_ds <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$ds_mu[i], pop_params$ds_sd[i]), sdlog = pop_params$ds_sd[i])
-               ind_dl <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$dl_mu[i], pop_params$dl_sd[i]), sdlog = pop_params$dl_sd[i])
-               return(list(A_0 = ind_A0, beta = ind_beta, rho = ind_rho, d_a = ind_da, d_s = ind_ds, d_l = ind_dl))
-             })
+                           function(i) {
+                             ind_A0 <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$A0_mu[i], pop_params$A0_sd[i]), sdlog = pop_params$A0_sd[i])
+                             ind_beta <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$beta_mu[i], pop_params$beta_sd[i]), sdlog = pop_params$beta_sd[i])
+                             ind_rho <- EnvStats::rlnormTrunc(no_ind, meanlog = lognormal_mu(pop_params$rho_mu[i], pop_params$rho_sd[i]), sdlog = pop_params$rho_sd[i], min = 0, max = 1)
+                             ind_da <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$da_mu[i], pop_params$da_sd[i]), sdlog = pop_params$da_sd[i])
+                             ind_ds <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$ds_mu[i], pop_params$ds_sd[i]), sdlog = pop_params$ds_sd[i])
+                             ind_dl <- rlnorm(no_ind, meanlog = lognormal_mu(pop_params$dl_mu[i], pop_params$dl_sd[i]), sdlog = pop_params$dl_sd[i])
+                             return(list(A_0 = ind_A0, beta = ind_beta, rho = ind_rho, d_a = ind_da, d_s = ind_ds, d_l = ind_dl))
+                           })
   return(ind_params)
 }
 
@@ -80,11 +80,11 @@ create_longitudinal_data <- function(ind_params, no_ind) {
                                  ind_params[[i]]$A_0[j])
 
       # An important step is to add noise to the model-predicted antibody titres. We do so with a gamma distribution by default.
-      gr <- 0.005
+      gr <- 0.01
       ab_noise <- rgamma(length(ab), shape = gamma_shape(ab, gr), rate = gr)
       return(ab_noise)
     })
-  ind_trajectories[[paste0("antigen_", i)]] <- list(trajectories, times)
+    ind_trajectories[[paste0("antigen_", i)]] <- list(trajectories, times)
   }
   return(ind_trajectories)
 }
@@ -109,7 +109,7 @@ create_test_TSI_data <- function(ind_data, no_samples) {
   if (class(select_idx)[1] == "integer") {
     TSI_data <- pbmclapply(1:length(select_idx), function(x) {
       return(tibble(ID = x,
-                    known_TSI = test_ind_trajectories[[1]][[2]][[x]][select_idx[x]],
+                    sample_time = test_ind_trajectories[[1]][[2]][[x]][select_idx[x]],
                     A1_ab = test_ind_trajectories[[1]][[1]][[x]][select_idx[x]],
                     A2_ab = test_ind_trajectories[[2]][[1]][[x]][select_idx[x]],
                     A3_ab = test_ind_trajectories[[3]][[1]][[x]][select_idx[x]],
@@ -122,7 +122,7 @@ create_test_TSI_data <- function(ind_data, no_samples) {
   } else {
     TSI_data <- pbmclapply(1:ncol(select_idx), function(x) {
       return(tibble(ID = x,
-                    known_TSI = test_ind_trajectories[[1]][[2]][[x]][select_idx[,x]],
+                    sample_time = test_ind_trajectories[[1]][[2]][[x]][select_idx[,x]],
                     A1_ab = test_ind_trajectories[[1]][[1]][[x]][select_idx[,x]],
                     A2_ab = test_ind_trajectories[[2]][[1]][[x]][select_idx[,x]],
                     A3_ab = test_ind_trajectories[[3]][[1]][[x]][select_idx[,x]],

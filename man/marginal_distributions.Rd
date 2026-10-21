@@ -4,7 +4,7 @@
 \alias{marginal_distributions}
 \title{This function extracts key summary and diagnostic information from the Stan fit to provide to the user.}
 \usage{
-marginal_distributions(stan_results, params, antigens, save_path)
+marginal_distributions(stan_results, params, antigens, save_path, file_name)
 }
 \arguments{
 \item{stan_results}{A list extracted from the stanfit object of all marginal posterior distributions for parameters.}

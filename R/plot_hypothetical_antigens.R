@@ -47,7 +47,7 @@ plot_hypothetical_antigens <- function(population_level_params) {
           panel.grid.minor = element_blank())
 
   # If save path does not exist for plots then create one
-  save_path <- here::here("plots/simulated_data/")
+  save_path <- here::here("case_studies/simulated_data/results/plots/")
   if (!dir.exists(save_path)) {
     dir.create(save_path, recursive = TRUE)
     message("Directory ", save_path, " created.\n")
@@ -57,7 +57,7 @@ plot_hypothetical_antigens <- function(population_level_params) {
          antigen_trajectories_plot,
          dpi = 300)
 
-  message("Saved plot of antibody trajectories to hypothetical antigens to", here::here("plots/simulated_data/"))
+  message("Saved plot of antibody trajectories to hypothetical antigens to", here::here("case_studies/simulated_data/results/plots/"))
 }
 
 

@@ -6,8 +6,8 @@
 \usage{
 biphasic_decay_model_gamma_noise(
   time,
-  tau,
-  beta,
+  tau_list,
+  beta_list,
   rho,
   d_a,
   d_l,
@@ -18,10 +18,6 @@ biphasic_decay_model_gamma_noise(
 }
 \arguments{
 \item{time}{A vector of positive observed times.}
-
-\item{tau}{A vector or integer of positive times of exposure (exposure being an infection or vaccination).}
-
-\item{beta}{A vector or positive real number (input must be the same length as the tau parameter) for the increase in antibodies per day post exposure.}
 
 \item{rho}{A real number between 0 and 1 for the proportion of short-lived plasma cells.}
 
@@ -34,6 +30,10 @@ biphasic_decay_model_gamma_noise(
 \item{A_0}{A real positive number for the baseline (or pre-existing) antibody levels at t = 0.}
 
 \item{rate}{A real positive number for the rate parameter of the gamma distribution.}
+
+\item{tau}{A vector or integer of positive times of exposure (exposure being an infection or vaccination).}
+
+\item{beta}{A vector or positive real number (input must be the same length as the tau parameter) for the increase in antibodies per day post exposure.}
 }
 \value{
 A vector the same length as the time parameter of model-predicted antibody titres.

@@ -118,7 +118,7 @@ pop_means_plot <- function(stan_results) {
       scale_y_continuous(n.breaks = 4) +
       scale_x_continuous(n.breaks = 4)
 
-    save_path <- here::here("kinetics_modelling/simulated_data/results/plots/")
+    save_path <- here::here("case_studies/simulated_data/results/plots/")
     if (!dir.exists(save_path)) {
       dir.create(save_path, recursive = TRUE)
       message("Directory ", save_path, " created.\n")
@@ -256,7 +256,7 @@ pop_sd_plot <- function(stan_results) {
       scale_y_continuous(n.breaks = 4) +
       scale_x_continuous(n.breaks = 4)
 
-    save_path <- here::here("kinetics_modelling/simulated_data/results/plots/")
+    save_path <- here::here("case_studies/simulated_data/results/plots/")
     if (!dir.exists(save_path)) {
       dir.create(save_path, recursive = TRUE)
       message("Directory ", save_path, " created.\n")
