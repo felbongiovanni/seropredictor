@@ -14,8 +14,8 @@ stan_diagnostics <- function(stan_fit) {
   message("The maximum sampling time (including warmup) for a chain was ",
           round(max(rowSums(run_time))/60, 2), " minutes")
   message("The largest Rhat value was ",
-          round(max(diagnostics[,10]), 2), " and the smallest ESS was ",
-          round(min(diagnostics[,9]), 2))
+          round(max(diagnostics[,10], na.rm = TRUE), 2), " and the smallest ESS was ",
+          round(min(diagnostics[,9], na.rm = TRUE), 2))
 
   return(list(summary_stats = diagnostics,
               comp_time = run_time))

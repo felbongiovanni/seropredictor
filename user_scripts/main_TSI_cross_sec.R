@@ -81,7 +81,8 @@ options(mc.cores = n_cores)
 control_params <- list(adapt_delta = 0.8,
                        max_treedepth = 10)
 
-stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_cross_sec/gamma_likelihood/TSI_modelling_", no_antigens, "_antigens.stan")),
+# note that by default this file path leads to the Stan script with a lognormal likelihood. For a gamma likelihood, simply change "lognormal" to "gamma"
+stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_cross_sec/lognormal_likelihood/TSI_modelling_", no_antigens, "_antigens.stan")),
                         data = stan_data,
                         iter = 20000,
                         warmup = 10000,
@@ -114,7 +115,7 @@ model_posteriors$delta %>%
   geom_density(aes(x = delta)) +
   geom_vline(data = cross_sec_data %>%
                filter(ID %in% stan_data$TSI_ids),
-             aes(xintercept = selected_time),
+             aes(xintercept = sample_time),
              linetype = "dotted",
              colour = "blue") +
   theme_bw() +

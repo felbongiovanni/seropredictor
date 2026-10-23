@@ -119,14 +119,15 @@ prepare_stan_data_TSI <- function(dat, antigens, num, priors, stan_TSI_data) {
         pull(antigens[i])
       stan_data[[paste0("A", i, "_LLD_ab")]] <- stan_TSI_data %>%
         arrange(match(ID, TSI_ids), sample_time) %>%
-        arrange(sample_time) %>%
         pull(antigens[i])
     }
-    stan_data[["LLD_size"]] <- stan_TSI_data %>%
+    stan_data[["LLD_N"]] <- nrow(stan_TSI_data)
+    stan_data[["LLD_size_data"]] <- stan_TSI_data %>%
       arrange(match(ID, TSI_ids), sample_time) %>%
       group_by(ID) %>%
       reframe(n = n()) %>%
-      pull(n)
+      pull(n) %>%
+      array(dim = length(.))
     stan_data[["LLD_times"]] <- stan_TSI_data %>%
       arrange(match(ID, TSI_ids), sample_time) %>%
       group_by(ID) %>%
@@ -139,7 +140,6 @@ prepare_stan_data_TSI <- function(dat, antigens, num, priors, stan_TSI_data) {
         pull(antigens[i])
       stan_data[[paste0("A", i, "_cross_sec_ab")]] <- stan_TSI_data %>%
         arrange(match(ID, TSI_ids), sample_time) %>%
-        arrange(sample_time) %>%
         pull(antigens[i]) %>%
         array(dim = length(.))
     }

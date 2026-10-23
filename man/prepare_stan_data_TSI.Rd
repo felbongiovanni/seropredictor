@@ -4,7 +4,7 @@
 \alias{prepare_stan_data_TSI}
 \title{This function prepares longitudinal data and cross-sectional in the appropriate format as needed for Stan to estimate TSI.}
 \usage{
-prepare_stan_data_TSI(dat, antigens, num, priors, individual, TSI, TSI_data)
+prepare_stan_data_TSI(dat, antigens, num, priors, stan_TSI_data)
 }
 \arguments{
 \item{dat}{A data frame containing the longitudinal cohort data in the correct format.}
@@ -15,11 +15,7 @@ prepare_stan_data_TSI(dat, antigens, num, priors, individual, TSI, TSI_data)
 
 \item{priors}{A list of the chosen priors for d_l, A_0, and beta for each antigen.}
 
-\item{individual}{A character of the individual to estimate time-since-infection for.}
-
-\item{TSI}{A positive number of the sample time associated with the individual cross-sectional data to estimate.}
-
-\item{TSI_data}{A data frame containing the cross-sectional or longitudinal data for individuals to estimate time-since-infection for.}
+\item{stan_TSI_data}{A data frame containing the cross-sectional or longitudinal data for individuals to estimate time-since-infection for.}
 }
 \value{
 A list of the input data for Stan.

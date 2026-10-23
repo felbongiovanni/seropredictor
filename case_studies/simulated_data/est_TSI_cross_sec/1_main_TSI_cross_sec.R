@@ -122,7 +122,7 @@ model_posteriors$delta %>%
   ggplot() +
     geom_density(aes(x = delta)) +
     geom_vline(data = filtered_TSI_data,
-               aes(xintercept = selected_time),
+               aes(xintercept = sample_time),
                linetype = "dotted",
                colour = "blue") +
     theme_bw() +

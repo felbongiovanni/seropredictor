@@ -31,9 +31,11 @@ data {
   int<lower=0> size_data[K]; // number of antibody and time points for each individual
   int<lower=0> size_tau[K]; // number of exposures for each individual
 
-  int<lower=0> LLD_size;
-  vector<lower=0>[LLD_size] LLD_times;
-  vector<lower=0>[LLD_size] A1_LLD_ab; // antigen 1 limited longitudinal data antibody titres
+  int<lower=0> LLD_N; // number of samples for all individuals to estimate TSI for
+  int<lower=0> N_ind_TSI; // number of individuals to estimate TSI for
+  int<lower=0> LLD_size_data[N_ind_TSI]; // number of sample points per individual
+  vector<lower=0>[LLD_N] LLD_times; // sample times used to estimate TSI
+  vector<lower=0>[LLD_N] A1_LLD_ab; // antigen 1 limited longitudinal data antibody titres
 
 
   # prior information
@@ -60,15 +62,15 @@ parameters {
 
   // individual-level parameters for individual estimating TSI for
   // antigen 1
-  real<lower=0> A1_beta_TSI;
-  real<lower=0,upper=1> A1_rho_TSI;
-  real<lower=1> A1_d_a_TSI;
-  real<lower=1> A1_d_l_TSI;
-  real<lower=1> A1_d_s_TSI;
-  real<lower=0> A1_A_0_TSI;
+  vector<lower=0>[N_ind_TSI] A1_beta_TSI;
+  vector<lower=0,upper=1>[N_ind_TSI] A1_rho_TSI;
+  vector<lower=1>[N_ind_TSI] A1_d_a_TSI;
+  vector<lower=1>[N_ind_TSI] A1_d_l_TSI;
+  vector<lower=1>[N_ind_TSI] A1_d_s_TSI;
+  vector<lower=0>[N_ind_TSI] A1_A_0_TSI;
 
   # parameter for TSI
-  real<lower=14,upper=730> delta;
+  vector<lower=14,upper=730>[N_ind_TSI] delta;
 
   // population-level parameters
   // antigen 1
@@ -92,25 +94,21 @@ parameters {
 
 
 transformed parameters {
-  vector<lower=0>[LLD_size] pred_TSI;
-
   vector<lower=0>[K] A1_r_a;
   vector<lower=0>[K] A1_r_l;
   vector<lower=0>[K] A1_r_s;
 
-  real<lower=0> A1_r_a_TSI;
-  real<lower=0> A1_r_l_TSI;
-  real<lower=0> A1_r_s_TSI;
-
-  pred_TSI = LLD_times + delta;
+  vector<lower=0>[N_ind_TSI] A1_r_a_TSI;
+  vector<lower=0>[N_ind_TSI] A1_r_l_TSI;
+  vector<lower=0>[N_ind_TSI] A1_r_s_TSI;
 
   A1_r_a = log(2)./A1_d_a;
   A1_r_s = log(2)./A1_d_s;
   A1_r_l = log(2)./A1_d_l;
 
-  A1_r_a_TSI = log(2)/A1_d_a_TSI;
-  A1_r_s_TSI = log(2)/A1_d_s_TSI;
-  A1_r_l_TSI = log(2)/A1_d_l_TSI;
+  A1_r_a_TSI = log(2)./A1_d_a_TSI;
+  A1_r_s_TSI = log(2)./A1_d_s_TSI;
+  A1_r_l_TSI = log(2)./A1_d_l_TSI;
 }
 
 
@@ -167,13 +165,26 @@ model {
     }
     segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A1_pred_ab, rate), rate);
   }
-  vector[LLD_size] A1_pred_LLD;
 
-  for (n in 1:LLD_size) {
-    A1_pred_LLD[n] = biphasic_model_TSI(A1_r_a_TSI, A1_r_s_TSI, A1_r_l_TSI, A1_A_0_TSI, A1_beta_TSI, A1_rho_TSI, delta, LLD_times[n]);
+  for (n in 1:N_ind_TSI) {
+    vector[LLD_size_data[n]] TSI_times = segment(LLD_times, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]);
+    vector[LLD_size_data[n]] A1_pred_LLD;
+
+    for (s in 1:LLD_size_data[n]) {
+      A1_pred_LLD[s] = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], delta[n], TSI_times[s]);
+    }
+    segment(A1_LLD_ab, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]) ~ gamma(vgamma_alpha(A1_pred_LLD, rate), rate);
   }
-  A1_LLD_ab ~ gamma(vgamma_alpha(A1_pred_LLD, rate), rate);
 }
 
 
+generated quantities {
+  vector<lower=0>[LLD_N] pred_TSI;
 
+  int pos = 1;
+  for (k in 1:N_ind_TSI) {
+    pred_TSI[pos:(pos + LLD_size_data[k] - 1)] =
+      LLD_times[pos:(pos + LLD_size_data[k] - 1)] + delta[k];
+    pos += LLD_size_data[k];
+  }
+}
