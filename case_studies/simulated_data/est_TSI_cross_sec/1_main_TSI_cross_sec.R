@@ -73,8 +73,8 @@ chosen_priors$A5_beta_SD <- 0.25
 
 
 # Step 5) prepare data in format appropriate for Stan.
-selected_id <- combo_grid$ID[c(idx, idx+2)]
-selected_time <- combo_grid$sample_time[c(idx, idx+2)]
+selected_id <- combo_grid$ID[idx]
+selected_time <- combo_grid$sample_time[idx]
 
 filtered_TSI_data <- TSI_data %>%
   filter(ID %in% selected_id,
@@ -92,16 +92,16 @@ control_params <- list(adapt_delta = 0.8,
 
 stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_cross_sec/gamma_likelihood/TSI_modelling_", no_antigens, "_antigens.stan")),
                         data = stan_data,
-                        iter = 20000,
+                        iter = 30000,
                         warmup = 10000,
                         control = control_params,
                         chains = 4,
                         save_warmup = TRUE,
                         seed = 246,
-                        init = list(list(delta = as.array(rep(100, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(150, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(200, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(300, stan_data$N_ind_TSI)))))
+                        init = list(list(alpha = as.array(rep(100, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(150, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(200, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(300, stan_data$N_ind_TSI)))))
 
 
 # Step 7) check key diagnostics of Stan fit.
@@ -113,14 +113,14 @@ model_posteriors <- rstan::extract(stan_fit)
 
 
 # Step 9) check estimate of TSI against true TSI
-model_posteriors$delta %>%
+model_posteriors$alpha %>%
   as.data.frame() %>%
   setNames(stan_data$TSI_ids) %>%
   reshape2::melt() %>%
-  setNames(c("ID", "delta")) %>%
+  setNames(c("ID", "alpha")) %>%
   merge(filtered_TSI_data, by = "ID") %>%
   ggplot() +
-    geom_density(aes(x = delta)) +
+    geom_density(aes(x = alpha)) +
     geom_vline(data = filtered_TSI_data,
                aes(xintercept = sample_time),
                linetype = "dotted",

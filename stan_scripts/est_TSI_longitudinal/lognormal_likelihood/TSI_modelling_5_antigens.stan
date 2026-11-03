@@ -3,8 +3,8 @@ functions {
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
 
-  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real delta, real time){
-    return A_0*exp(-r_l*(time + delta)) + beta * (rho * ((exp(-r_s*(time + delta))-exp(-r_a*(time + delta))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time + delta))-exp(-r_a*(time + delta))) / (r_a-r_l)));
+  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real alpha, real time){
+    return A_0*exp(-r_l*(time + alpha)) + beta * (rho * ((exp(-r_s*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_l)));
   }
 
   real lognormal_mu(real obs_mean, real sigma) {
@@ -161,7 +161,7 @@ parameters {
   vector<lower=0>[N_ind_TSI] A5_A_0_TSI;
 
   # parameter for TSI
-  vector<lower=14,upper=730>[N_ind_TSI] delta;
+  vector<lower=14,upper=730>[N_ind_TSI] alpha;
 
   // population-level parameters
   // antigen 1
@@ -328,6 +328,10 @@ transformed parameters {
 
 
 model {
+  // priors for alpha
+  // alpha ~ normal(100, 200) T[14, 730];
+  // alpha ~ gamma(2, 0.015) T[14, 730];
+
   // individual-level priors for longitudinal cohort
   // antigen 1
   A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1];
@@ -530,11 +534,11 @@ model {
     vector[LLD_size_data[n]] A5_pred_LLD;
 
     for (s in 1:LLD_size_data[n]) {
-      A1_pred_LLD[s] = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], delta[n], TSI_times[s]);
-      A2_pred_LLD[s] = biphasic_model_TSI(A2_r_a_TSI[n], A2_r_s_TSI[n], A2_r_l_TSI[n], A2_A_0_TSI[n], A2_beta_TSI[n], A2_rho_TSI[n], delta[n], TSI_times[s]);
-      A3_pred_LLD[s] = biphasic_model_TSI(A3_r_a_TSI[n], A3_r_s_TSI[n], A3_r_l_TSI[n], A3_A_0_TSI[n], A3_beta_TSI[n], A3_rho_TSI[n], delta[n], TSI_times[s]);
-      A4_pred_LLD[s] = biphasic_model_TSI(A4_r_a_TSI[n], A4_r_s_TSI[n], A4_r_l_TSI[n], A4_A_0_TSI[n], A4_beta_TSI[n], A4_rho_TSI[n], delta[n], TSI_times[s]);
-      A5_pred_LLD[s] = biphasic_model_TSI(A5_r_a_TSI[n], A5_r_s_TSI[n], A5_r_l_TSI[n], A5_A_0_TSI[n], A5_beta_TSI[n], A5_rho_TSI[n], delta[n], TSI_times[s]);
+      A1_pred_LLD[s] = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], alpha[n], TSI_times[s]);
+      A2_pred_LLD[s] = biphasic_model_TSI(A2_r_a_TSI[n], A2_r_s_TSI[n], A2_r_l_TSI[n], A2_A_0_TSI[n], A2_beta_TSI[n], A2_rho_TSI[n], alpha[n], TSI_times[s]);
+      A3_pred_LLD[s] = biphasic_model_TSI(A3_r_a_TSI[n], A3_r_s_TSI[n], A3_r_l_TSI[n], A3_A_0_TSI[n], A3_beta_TSI[n], A3_rho_TSI[n], alpha[n], TSI_times[s]);
+      A4_pred_LLD[s] = biphasic_model_TSI(A4_r_a_TSI[n], A4_r_s_TSI[n], A4_r_l_TSI[n], A4_A_0_TSI[n], A4_beta_TSI[n], A4_rho_TSI[n], alpha[n], TSI_times[s]);
+      A5_pred_LLD[s] = biphasic_model_TSI(A5_r_a_TSI[n], A5_r_s_TSI[n], A5_r_l_TSI[n], A5_A_0_TSI[n], A5_beta_TSI[n], A5_rho_TSI[n], alpha[n], TSI_times[s]);
     }
     segment(A1_LLD_ab, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]) ~ lognormal(vlognormal_mu(A1_pred_LLD, rate), rate);
     segment(A2_LLD_ab, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]) ~ lognormal(vlognormal_mu(A2_pred_LLD, rate), rate);
@@ -550,8 +554,7 @@ generated quantities {
 
   int pos = 1;
   for (k in 1:N_ind_TSI) {
-    pred_TSI[pos:(pos + LLD_size_data[k] - 1)] =
-      LLD_times[pos:(pos + LLD_size_data[k] - 1)] + delta[k];
+    pred_TSI[pos:(pos + LLD_size_data[k] - 1)] = LLD_times[pos:(pos + LLD_size_data[k] - 1)] + alpha[k];
     pos += LLD_size_data[k];
   }
 }

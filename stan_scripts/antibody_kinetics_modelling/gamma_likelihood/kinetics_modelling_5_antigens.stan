@@ -3,11 +3,11 @@ functions {
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
 
-  vector vgamma_alpha(vector mean_ab, real beta) {
+  vector vgamma_shape(vector mean_ab, real beta) {
     return mean_ab*beta;
   }
 
-  real gamma_alpha(real mean_ab, real beta) {
+  real gamma_shape(real mean_ab, real beta) {
     return mean_ab*beta;
   }
 
@@ -379,11 +379,11 @@ model {
         A5_pred_ab[j] += biphasic_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta_seg[k], A5_rho[i], time_seg[j], tau_seg[k]);
       }
     }
-    segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A1_pred_ab, rate), rate);
-    segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A2_pred_ab, rate), rate);
-    segment(A3_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A3_pred_ab, rate), rate);
-    segment(A4_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A4_pred_ab, rate), rate);
-    segment(A5_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A5_pred_ab, rate), rate);
+    segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A1_pred_ab, rate), rate);
+    segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A2_pred_ab, rate), rate);
+    segment(A3_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A3_pred_ab, rate), rate);
+    segment(A4_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A4_pred_ab, rate), rate);
+    segment(A5_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A5_pred_ab, rate), rate);
   }
 }
 

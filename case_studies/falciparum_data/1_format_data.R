@@ -5,6 +5,7 @@ install_packages()
 # Read in raw data
 falciparum_data <- read_excel("kinetics_modelling/falciparum_data/data/yman_falciparum_data.xlsx")
 
+
 # Separate different cohorts from data
 neg_controls <- falciparum_data %>%
   filter(exposure == "Neg. control")
@@ -16,10 +17,12 @@ prim_inf <- falciparum_data %>%
 prev_exp <- falciparum_data %>%
   filter(exposure == "Previously exposed")
 
+
 # Remove unnecessary columns from negative controls
 neg_controls <- neg_controls %>%
   select(antigen, MFI) %>%
   mutate_at("MFI", as.numeric)
+
 
 # Format primary infected cohort data as needed for modelling
 prim_inf <- prim_inf %>%
@@ -36,6 +39,7 @@ prim_inf <- prim_inf %>%
            "sample_time" = "t_d")) %>%
   relocate(exposure_time, .after = sample_time)
 
+
 # Format previously exposed cohort data as needed for modelling
 prev_exp <- prev_exp %>%
   select(study_idn, t_d, antigen, MFI) %>%
@@ -50,6 +54,7 @@ prev_exp <- prev_exp %>%
   rename(c("ID" = "study_idn",
            "sample_time" = "t_d")) %>%
   relocate(exposure_time, .after = sample_time)
+
 
 # Save longitudinal data
 save(prim_inf, file = here("case_studies/falciparum_data/data/prim_inf_longitudinal.rds"))

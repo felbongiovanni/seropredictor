@@ -3,15 +3,15 @@ functions {
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
 
-  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real delta){
-    return A_0*exp(-r_l*delta) + beta * (rho * ((exp(-r_s*delta)-exp(-r_a*delta)) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*delta)-exp(-r_a*delta)) / (r_a-r_l)));
+  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real alpha){
+    return A_0*exp(-r_l*alpha) + beta * (rho * ((exp(-r_s*alpha)-exp(-r_a*alpha)) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*alpha)-exp(-r_a*alpha)) / (r_a-r_l)));
   }
 
-  vector vgamma_alpha(vector mean_ab, real beta) {
+  vector vgamma_shape(vector mean_ab, real beta) {
     return mean_ab*beta;
   }
 
-  real gamma_alpha(real mean_ab, real beta) {
+  real gamma_shape(real mean_ab, real beta) {
     return mean_ab*beta;
   }
 
@@ -161,7 +161,7 @@ parameters {
   vector<lower=0>[N_ind_TSI] A5_A_0_TSI;
 
   # parameter for TSI
-  vector<lower=14,upper=730>[N_ind_TSI] delta;
+  vector<lower=14,upper=730>[N_ind_TSI] alpha;
 
   // population-level parameters
   // antigen 1
@@ -328,6 +328,10 @@ transformed parameters {
 
 
 model {
+  // priors for alpha
+  // alpha ~ normal(100, 200) T[14, 730];
+  // alpha ~ gamma(2, 0.015) T[14, 730];
+
   // individual-level priors for longitudinal cohort
   // antigen 1
   A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1];
@@ -514,24 +518,24 @@ model {
         A5_pred_ab[j] += biphasic_model(A5_r_a[i], A5_r_s[i], A5_r_l[i], A5_A_0[i], A5_beta_seg[k], A5_rho[i], time_seg[j], tau_seg[k]);
       }
     }
-    segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A1_pred_ab, rate), rate);
-    segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A2_pred_ab, rate), rate);
-    segment(A3_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A3_pred_ab, rate), rate);
-    segment(A4_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A4_pred_ab, rate), rate);
-    segment(A5_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_alpha(A5_pred_ab, rate), rate);
+    segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A1_pred_ab, rate), rate);
+    segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A2_pred_ab, rate), rate);
+    segment(A3_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A3_pred_ab, rate), rate);
+    segment(A4_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A4_pred_ab, rate), rate);
+    segment(A5_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A5_pred_ab, rate), rate);
   }
   for (n in 1:N_ind_TSI) {
-    real A1_pred_cross_sec = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], delta[n]);
-    real A2_pred_cross_sec = biphasic_model_TSI(A2_r_a_TSI[n], A2_r_s_TSI[n], A2_r_l_TSI[n], A2_A_0_TSI[n], A2_beta_TSI[n], A2_rho_TSI[n], delta[n]);
-    real A3_pred_cross_sec = biphasic_model_TSI(A3_r_a_TSI[n], A3_r_s_TSI[n], A3_r_l_TSI[n], A3_A_0_TSI[n], A3_beta_TSI[n], A3_rho_TSI[n], delta[n]);
-    real A4_pred_cross_sec = biphasic_model_TSI(A4_r_a_TSI[n], A4_r_s_TSI[n], A4_r_l_TSI[n], A4_A_0_TSI[n], A4_beta_TSI[n], A4_rho_TSI[n], delta[n]);
-    real A5_pred_cross_sec = biphasic_model_TSI(A5_r_a_TSI[n], A5_r_s_TSI[n], A5_r_l_TSI[n], A5_A_0_TSI[n], A5_beta_TSI[n], A5_rho_TSI[n], delta[n]);
+    real A1_pred_cross_sec = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], alpha[n]);
+    real A2_pred_cross_sec = biphasic_model_TSI(A2_r_a_TSI[n], A2_r_s_TSI[n], A2_r_l_TSI[n], A2_A_0_TSI[n], A2_beta_TSI[n], A2_rho_TSI[n], alpha[n]);
+    real A3_pred_cross_sec = biphasic_model_TSI(A3_r_a_TSI[n], A3_r_s_TSI[n], A3_r_l_TSI[n], A3_A_0_TSI[n], A3_beta_TSI[n], A3_rho_TSI[n], alpha[n]);
+    real A4_pred_cross_sec = biphasic_model_TSI(A4_r_a_TSI[n], A4_r_s_TSI[n], A4_r_l_TSI[n], A4_A_0_TSI[n], A4_beta_TSI[n], A4_rho_TSI[n], alpha[n]);
+    real A5_pred_cross_sec = biphasic_model_TSI(A5_r_a_TSI[n], A5_r_s_TSI[n], A5_r_l_TSI[n], A5_A_0_TSI[n], A5_beta_TSI[n], A5_rho_TSI[n], alpha[n]);
 
-    A1_cross_sec_ab[n] ~ gamma(gamma_alpha(A1_pred_cross_sec, rate), rate);
-    A2_cross_sec_ab[n] ~ gamma(gamma_alpha(A2_pred_cross_sec, rate), rate);
-    A3_cross_sec_ab[n] ~ gamma(gamma_alpha(A3_pred_cross_sec, rate), rate);
-    A4_cross_sec_ab[n] ~ gamma(gamma_alpha(A4_pred_cross_sec, rate), rate);
-    A5_cross_sec_ab[n] ~ gamma(gamma_alpha(A5_pred_cross_sec, rate), rate);
+    A1_cross_sec_ab[n] ~ gamma(gamma_shape(A1_pred_cross_sec, rate), rate);
+    A2_cross_sec_ab[n] ~ gamma(gamma_shape(A2_pred_cross_sec, rate), rate);
+    A3_cross_sec_ab[n] ~ gamma(gamma_shape(A3_pred_cross_sec, rate), rate);
+    A4_cross_sec_ab[n] ~ gamma(gamma_shape(A4_pred_cross_sec, rate), rate);
+    A5_cross_sec_ab[n] ~ gamma(gamma_shape(A5_pred_cross_sec, rate), rate);
   }
 }
 

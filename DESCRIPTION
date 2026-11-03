@@ -4,9 +4,39 @@ Title: What the Package Does (Title Case)
 Version: 0.1.0
 Authors@R: c(
     person(
-      "Jane", "Doe",
-      email = "jane@example.com",
+      "Felicia", "Bongiovanni",
+      email = "bongiovanni.f@wehi.edu.au",
       role = c("aut", "cre")
+    ),
+    person(
+      "Victor", "Yman",
+      email = "victor.yman@pasteur.fr",
+      role = c("aut")
+    ),
+    person(
+      "Lauren", "Smith",
+      email = "smith.la@wehi.edu.au",
+      role = c("aut")
+    ),
+    person(
+      "Jodie", "McVernon",
+      email = "j.mcvernon@unimelb.edu.au",
+      role = c("aut")
+    ),
+    person(
+      "Michael", "White",
+      email = "michael.white@pasteur.fr",
+      role = c("aut")
+    ),
+    person(
+      "Jennifer", "Flegg",
+      email = "jennifer.flegg@unimelb.edu.au",
+      role = c("aut")
+    ),
+    person(
+      "Ivo", "Mueller",
+      email = "mueller@wehi.edu.au",
+      role = c("aut")
     )
   )
 Description: More about what it does (maybe more than one line).
