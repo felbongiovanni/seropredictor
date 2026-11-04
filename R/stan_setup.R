@@ -373,21 +373,46 @@ prepare_stan_data_typhoid_data_TSI <- function(dat, priors, individual, TSI, TSI
   stan_data <- append(stan_data, priors)
 
   filtered_TSI_data <- TSI_data %>%
-    filter(ID == individual)
+    filter(ID == individual,
+           sample_time %in% TSI)
 
-  stan_data[["HlyE_IgG_cross_sec_ab"]] <- filtered_TSI_data %>%
-    filter(sample_time == TSI) %>%
-    pull(HlyE_IgG) + 1
-  stan_data[["HlyE_IgA_cross_sec_ab"]] <- filtered_TSI_data %>%
-    filter(sample_time == TSI) %>%
-    pull(HlyE_IgA) + 1
-  stan_data[["LPS_IgG_cross_sec_ab"]] <- filtered_TSI_data %>%
-    filter(sample_time == TSI) %>%
-    pull(LPS_IgG) + 1
-  stan_data[["LPS_IgA_cross_sec_ab"]] <- filtered_TSI_data %>%
-    filter(sample_time == TSI) %>%
-    pull(LPS_IgA) + 1
+  if (nrow(filtered_TSI_data) == 1) {
+    stan_data[["HlyE_IgG_cross_sec_ab"]] <- filtered_TSI_data %>%
+      filter(sample_time == TSI) %>%
+      pull(HlyE_IgG) + 1
+    stan_data[["HlyE_IgA_cross_sec_ab"]] <- filtered_TSI_data %>%
+      filter(sample_time == TSI) %>%
+      pull(HlyE_IgA) + 1
+    stan_data[["LPS_IgG_cross_sec_ab"]] <- filtered_TSI_data %>%
+      filter(sample_time == TSI) %>%
+      pull(LPS_IgG) + 1
+    stan_data[["LPS_IgA_cross_sec_ab"]] <- filtered_TSI_data %>%
+      filter(sample_time == TSI) %>%
+      pull(LPS_IgA) + 1
+  } else {
+    stan_data[["HlyE_IgG_LLD_ab"]] <- filtered_TSI_data %>%
+      arrange(sample_time) %>%
+      pull(HlyE_IgG) + 1
+    stan_data[["HlyE_IgA_LLD_ab"]] <- filtered_TSI_data %>%
+      arrange(sample_time) %>%
+      pull(HlyE_IgA) + 1
+    stan_data[["LPS_IgG_LLD_ab"]] <- filtered_TSI_data %>%
+      arrange(sample_time) %>%
+      pull(LPS_IgG) + 1
+    stan_data[["LPS_IgA_LLD_ab"]] <- filtered_TSI_data %>%
+      arrange(sample_time) %>%
+      pull(LPS_IgA) + 1
+
+    LLD_times <- filtered_TSI_data %>%
+      arrange(sample_time) %>%
+      pull(sample_time)
+
+    stan_data[["LLD_size"]] <- length(LLD_times)
+    stan_data[["LLD_times"]] <- LLD_times - min(LLD_times)
+  }
+
 
   return(stan_data)
 }
+
 

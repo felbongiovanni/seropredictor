@@ -3,8 +3,8 @@ functions {
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
 
-  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real delta, real time){
-    return A_0*exp(-r_l*(time + delta)) + beta * (rho * ((exp(-r_s*(time + delta))-exp(-r_a*(time + delta))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time + delta))-exp(-r_a*(time + delta))) / (r_a-r_l)));
+  real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real alpha, real time){
+    return A_0*exp(-r_l*(time + alpha)) + beta * (rho * ((exp(-r_s*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_l)));
   }
 
   real lognormal_mu(real obs_mean, real sigma) {
@@ -135,7 +135,7 @@ parameters {
   real<lower=0> LPS_IgA_A_0_TSI;
 
   # parameter for TSI
-  real<lower=14,upper=730> delta;
+  real<lower=14,upper=730> alpha;
 
   // population-level parameters
   real<lower=0> HlyE_IgG_beta_mu;
@@ -267,7 +267,8 @@ transformed parameters {
 
 
 model {
-  delta ~ normal(100, 200) T[0, ];
+  // alpha ~ normal(100, 200) T[14, 730];
+  // alpha ~ gamma(2, 0.015) T[14, 730];
 
   // individual-level priors for longitudinal cohort
   HlyE_IgG_rho_TSI ~ lognormal(lognormal_mu(HlyE_IgG_rho_mu, HlyE_IgG_rho_sd), HlyE_IgG_rho_sd) T[0,1];
@@ -330,8 +331,8 @@ model {
   // hyperpriors
   HlyE_IgG_rho_mu ~ beta(8, 2);
   HlyE_IgG_dl_mu ~ lognormal(lognormal_mu(HlyE_IgG_dl_mean, HlyE_IgG_dl_SD), HlyE_IgG_dl_SD);
-  HlyE_IgG_da_mu ~ lognormal(lognormal_mu(21, 0.2), 0.2);
-  HlyE_IgG_ds_mu ~ lognormal(lognormal_mu(3.5, 0.3), 0.3);
+  HlyE_IgG_da_mu ~ lognormal(lognormal_mu(21, 0.1), 0.1);
+  HlyE_IgG_ds_mu ~ lognormal(lognormal_mu(3.5, 0.25), 0.25);
   HlyE_IgG_beta_mu ~ lognormal(lognormal_mu(HlyE_IgG_beta_mean, HlyE_IgG_beta_SD), HlyE_IgG_beta_SD);
   HlyE_IgG_A0_mu ~ lognormal(lognormal_mu(HlyE_IgG_A0_mean, HlyE_IgG_A0_SD), HlyE_IgG_A0_SD);
 
@@ -344,8 +345,8 @@ model {
 
   LPS_IgG_rho_mu ~ beta(8, 2);
   LPS_IgG_dl_mu ~ lognormal(lognormal_mu(LPS_IgG_dl_mean, LPS_IgG_dl_SD), LPS_IgG_dl_SD);
-  LPS_IgG_da_mu ~ lognormal(lognormal_mu(21, 0.2), 0.2);
-  LPS_IgG_ds_mu ~ lognormal(lognormal_mu(3.5, 0.3), 0.3);
+  LPS_IgG_da_mu ~ lognormal(lognormal_mu(21, 0.1), 0.1);
+  LPS_IgG_ds_mu ~ lognormal(lognormal_mu(3.5, 0.25), 0.25);
   LPS_IgG_beta_mu ~ lognormal(lognormal_mu(LPS_IgG_beta_mean, LPS_IgG_beta_SD), LPS_IgG_beta_SD);
   LPS_IgG_A0_mu ~ lognormal(lognormal_mu(LPS_IgG_A0_mean, LPS_IgG_A0_SD), LPS_IgG_A0_SD);
 
@@ -358,8 +359,8 @@ model {
 
   HlyE_IgA_rho_mu ~ beta(8, 2);
   HlyE_IgA_dl_mu ~ lognormal(lognormal_mu(HlyE_IgA_dl_mean, HlyE_IgA_dl_SD), HlyE_IgA_dl_SD);
-  HlyE_IgA_da_mu ~ lognormal(lognormal_mu(6, 0.25), 0.25);
-  HlyE_IgA_ds_mu ~ lognormal(lognormal_mu(3.5, 0.3), 0.3);
+  HlyE_IgA_da_mu ~ lognormal(lognormal_mu(6, 0.2), 0.2);
+  HlyE_IgA_ds_mu ~ lognormal(lognormal_mu(3.5, 0.25), 0.25);
   HlyE_IgA_beta_mu ~ lognormal(lognormal_mu(HlyE_IgA_beta_mean, HlyE_IgA_beta_SD), HlyE_IgA_beta_SD);
   HlyE_IgA_A0_mu ~ lognormal(lognormal_mu(HlyE_IgA_A0_mean, HlyE_IgA_A0_SD), HlyE_IgA_A0_SD);
 
@@ -372,8 +373,8 @@ model {
 
   LPS_IgA_rho_mu ~ beta(8, 2);
   LPS_IgA_dl_mu ~ lognormal(lognormal_mu(LPS_IgA_dl_mean, LPS_IgA_dl_SD), LPS_IgA_dl_SD);
-  LPS_IgA_da_mu ~ lognormal(lognormal_mu(6, 0.25), 0.25);
-  LPS_IgA_ds_mu ~ lognormal(lognormal_mu(3.5, 0.3), 0.3);
+  LPS_IgA_da_mu ~ lognormal(lognormal_mu(6, 0.2), 0.2);
+  LPS_IgA_ds_mu ~ lognormal(lognormal_mu(3.5, 0.25), 0.25);
   LPS_IgA_beta_mu ~ lognormal(lognormal_mu(LPS_IgA_beta_mean, LPS_IgA_beta_SD), LPS_IgA_beta_SD);
   LPS_IgA_A0_mu ~ lognormal(lognormal_mu(LPS_IgA_A0_mean, LPS_IgA_A0_SD), LPS_IgA_A0_SD);
 
@@ -421,16 +422,24 @@ model {
   vector[LLD_size] LPS_IgA_pred_LLD;
 
   for (n in 1:LLD_size) {
-    HlyE_IgG_pred_LLD[n] = biphasic_model_TSI(HlyE_IgG_r_a_TSI, HlyE_IgG_r_s_TSI, HlyE_IgG_r_l_TSI, HlyE_IgG_A_0_TSI, HlyE_IgG_beta_TSI, HlyE_IgG_rho_TSI, delta, LLD_times[n]);
-    HlyE_IgA_pred_LLD[n] = biphasic_model_TSI(HlyE_IgA_r_a_TSI, HlyE_IgA_r_s_TSI, HlyE_IgA_r_l_TSI, HlyE_IgA_A_0_TSI, HlyE_IgA_beta_TSI, HlyE_IgA_rho_TSI, delta, LLD_times[n]);
-    LPS_IgG_pred_LLD[n] = biphasic_model_TSI(LPS_IgG_r_a_TSI, LPS_IgG_r_s_TSI, LPS_IgG_r_l_TSI, LPS_IgG_A_0_TSI, LPS_IgG_beta_TSI, LPS_IgG_rho_TSI, delta, LLD_times[n]);
-    LPS_IgA_pred_LLD[n] = biphasic_model_TSI(LPS_IgA_r_a_TSI, LPS_IgA_r_s_TSI, LPS_IgA_r_l_TSI, LPS_IgA_A_0_TSI, LPS_IgA_beta_TSI, LPS_IgA_rho_TSI, delta, LLD_times[n]);
+    HlyE_IgG_pred_LLD[n] = biphasic_model_TSI(HlyE_IgG_r_a_TSI, HlyE_IgG_r_s_TSI, HlyE_IgG_r_l_TSI, HlyE_IgG_A_0_TSI, HlyE_IgG_beta_TSI, HlyE_IgG_rho_TSI, alpha, LLD_times[n]);
+    HlyE_IgA_pred_LLD[n] = biphasic_model_TSI(HlyE_IgA_r_a_TSI, HlyE_IgA_r_s_TSI, HlyE_IgA_r_l_TSI, HlyE_IgA_A_0_TSI, HlyE_IgA_beta_TSI, HlyE_IgA_rho_TSI, alpha, LLD_times[n]);
+    LPS_IgG_pred_LLD[n] = biphasic_model_TSI(LPS_IgG_r_a_TSI, LPS_IgG_r_s_TSI, LPS_IgG_r_l_TSI, LPS_IgG_A_0_TSI, LPS_IgG_beta_TSI, LPS_IgG_rho_TSI, alpha, LLD_times[n]);
+    LPS_IgA_pred_LLD[n] = biphasic_model_TSI(LPS_IgA_r_a_TSI, LPS_IgA_r_s_TSI, LPS_IgA_r_l_TSI, LPS_IgA_A_0_TSI, LPS_IgA_beta_TSI, LPS_IgA_rho_TSI, alpha, LLD_times[n]);
   }
   HlyE_IgG_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgG_pred_LLD, log_sd), log_sd);
   HlyE_IgA_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgA_pred_LLD, log_sd), log_sd);
   LPS_IgG_LLD_ab ~ lognormal(vlognormal_mu(LPS_IgG_pred_LLD, log_sd), log_sd);
   LPS_IgA_LLD_ab ~ lognormal(vlognormal_mu(LPS_IgA_pred_LLD, log_sd), log_sd);
 }
+
+
+generated quantities {
+  vector<lower=0>[LLD_size] pred_TSI;
+
+  pred_TSI = LLD_times + alpha;
+}
+
 
 
 
