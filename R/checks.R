@@ -20,11 +20,11 @@ check_longitudinal_data <- function(dat) {
     warning("Exposure time column (3) is not labelled correctly.")
     stop()
   }
-  if (class(dat$sample_time) != "numeric") {
+  if (!class(dat$sample_time) %in% c("numeric", "integer")) {
     warning("Sample time column is not of numeric class.")
     stop()
   }
-  if (class(dat$exposure_time) != "numeric") {
+  if (!class(dat$exposure_time) %in% c("numeric", "integer")) {
     warning("Exposure time column is not of numeric class.")
     stop()
   }

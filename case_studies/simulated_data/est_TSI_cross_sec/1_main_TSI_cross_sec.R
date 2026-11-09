@@ -135,7 +135,7 @@ model_posteriors$alpha %>%
     facet_wrap(ID ~ .)
 
 
-# Step 12) save model posteriors and diagnostics.
+# Step 10) save model posteriors and diagnostics.
 save(model_diagnostics, file = here(paste0("case_studies/simulated_data/results/ind_", selected_id, "_", no_antigens, "_antigens_model_diagnostics_cross_sec_TSI.rds")))
 save(model_posteriors, file = here(paste0("case_studies/simulated_data/results/ind_", selected_id, "_", no_antigens, "_antigens_model_posteriors_cross_sec_TSI.rds")))
 
