@@ -1,8 +1,8 @@
 ---
-title: "stan-code-walkthrough"
+title: "falciparum_case_study"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{stan-code-walkthrough}
+  %\VignetteIndexEntry{falciparum_case_study}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

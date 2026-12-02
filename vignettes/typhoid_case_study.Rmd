@@ -1,8 +1,8 @@
 ---
-title: "est-TSI-RFR"
+title: "typhoid_case_study"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{est-TSI-RFR}
+  %\VignetteIndexEntry{typhoid_case_study}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

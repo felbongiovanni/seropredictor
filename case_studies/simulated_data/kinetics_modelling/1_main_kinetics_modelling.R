@@ -95,14 +95,6 @@ traceplot(stan_fit, pars = c("A1_dl_mu", "A2_dl_mu", "A3_dl_mu", "A4_dl_mu", "A5
 # the pairs plot allows us to see correlation between parameters
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 
-# Note that while the two plotting arguments above are quite necessary for checking model diagnostics, the checks below are more extensive to identify deeper model issues (if they exist) and can be seen as optional if other model diagnostics such as Rhat and effective sample size are fine.
-np <- nuts_params(stan_fit) # extract measures for further model investigation, such as step size and tree depth
-lp <- log_posterior(stan_fit) # extracts log posterior quantities
-mcmc_nuts_acceptance(np, lp) # plots the average acceptance probability and log posterior from the model fit
-mcmc_nuts_divergence(np, lp) # plots the number of divergences from the model fit
-mcmc_nuts_stepsize(np, lp) # plots the average step size used for each chain
-mcmc_nuts_treedepth(np, lp) # plots the average tree depth used for the model fit
-
 
 # Step 9) extract posteriors.
 model_posteriors <- rstan::extract(stan_fit)

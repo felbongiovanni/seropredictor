@@ -37,8 +37,9 @@ A separate vignette article is provided for each approach listed above
 to give detailed instructions and guide users for their own analysis.
 
 ```{r setup, include = FALSE}
-# devtools::install_github("felbongiovanni/serosolver")
-# library(seropredictor)
+devtools::document()
+library(seropredictor)
+install_packages()
 ```
 
 # Data format
@@ -150,29 +151,29 @@ By default, we allow users of `seropredictor` to input their own
 population-level priors for model parameters relating to the
 pre-existing level of antibody titres before exposure ($\mathrm{A_0}$),
 the increase in antibodies upon exposure ($\beta$), and the half-life of
-long-lived plasma cells ($d_l$). These parameters are the most variable
+long-lived plasma cells ($d_L$). These parameters are the most variable
 across different antigens and diseases and will require careful
 consideration. We reason that other model parameters such as the
-half-life of antibodies (normally assumed to be IgG) ($d_a$) and the
-half-life of short-lived plasma cells ($d_s$) are well supported by the
+half-life of antibodies (normally assumed to be IgG) ($d_A$) and the
+half-life of short-lived plasma cells ($d_S$) are well supported by the
 literature and are assumed to remain fairly consistent across different
 antigens and diseases, so we set these by default for users. 
 Additionally, the model parameter to designate the proportion of plasma
 cells that are short-lived ($\rho$) is set for users. Users are welcome to change these priors but it will require modification within the Stan script.
 
-We assume that the half-life of an IgG antibody ($d_a$) has a mean of 21
+We assume that the half-life of an IgG antibody ($d_A$) has a mean of 21
 days and follows a lognormal distribution parameterised by $\mu$ and
 $\sigma$, giving
-$$ d_a \sim \mathrm{LogNormal}(\log{(21)} - \frac{0.1^2}{2}, 0.1) $$ as
+$$ d_A \sim \mathrm{LogNormal}(\log{(21)} - \frac{0.1^2}{2}, 0.1) $$ as
 a prior, where $\mu = \log{(21)} - \frac{0.1^2}{2}$, to ensure the mean
 of the distribution is equal to our expected value of 21, and
 $\sigma = 0.1$. We reason that 0.1 is an appropriate standard deviation
 as the 95% quantile interval of the distribution is [17.71, 25.41],
 which accounts for antibodies that may be shorter or longer lived.
 
-We also assume the half-life of short-lived plasma cells ($d_s$) follows
+We also assume the half-life of short-lived plasma cells ($d_S$) follows
 a lognormal distribution of
-$$ d_s \sim \mathrm{LogNormal}(\log{(3.5)} - \frac{0.25^2}{2}, 0.25) $$
+$$ d_S \sim \mathrm{LogNormal}(\log{(3.5)} - \frac{0.25^2}{2}, 0.25) $$
 where the mean is expected to be 3.5 days and $\sigma = 0.25$. We reason
 that 0.25 is an appropriate standard deviation as the 95% quantile
 interval of the distribution is [2.25, 5.55], which accounts for cells
@@ -198,7 +199,7 @@ We choose a lognormal distribution as the distribution for all of our
 priors at the population-level with the exception of $\rho$ given its
 bound of [0, 1]. Users will be asked by default to input into a list in
 R their choice of mean and standard deviation for the population-level
-priors of $\mathrm{A_0}, \beta$ and $d_l$ that are appropriate for a
+priors of $\mathrm{A_0}, \beta$ and $d_L$ that are appropriate for a
 lognormal distribution. Individual-level parameters are also assumed to
 have a lognormal distribution and are estimated given the
 population-level mean of the respective parameter and the estimated
