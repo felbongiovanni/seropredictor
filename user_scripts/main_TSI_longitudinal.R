@@ -88,10 +88,10 @@ stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_longitudinal/lo
                         chains = 4,
                         save_warmup = TRUE,
                         seed = 246,
-                        init = list(list(delta = as.array(rep(100, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(150, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(200, stan_data$N_ind_TSI))),
-                                    list(delta = as.array(rep(300, stan_data$N_ind_TSI)))))
+                        init = list(list(alpha = as.array(rep(100, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(150, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(200, stan_data$N_ind_TSI))),
+                                    list(alpha = as.array(rep(300, stan_data$N_ind_TSI)))))
 
 
 # Step 7) check key diagnostics of Stan fit.
@@ -107,20 +107,22 @@ model_posteriors$pred_TSI %>%
   as.data.frame() %>%
   reshape2::melt() %>%
   mutate(ID = rep(stan_data$TSI_ids, stan_data$LLD_size_data)[match(variable, unique(variable))]) %>%
-  rename("delta" = "value") %>%
+  rename("alpha" = "value") %>%
   merge(filtered_TSI_data, by = "ID") %>%
   ggplot() +
-  geom_density(aes(x = delta)) +
+  geom_density(aes(x = alpha, fill = variable),
+               colour = "white", alpha = 0.5) +
   geom_vline(data = filtered_TSI_data,
              aes(xintercept = sample_time),
              linetype = "dotted",
-             colour = "blue") +
+             colour = "black") +
   theme_bw() +
   theme(axis.text=element_text(size=12),
         axis.title=element_text(size=14),
         strip.text = element_text(size = 12),
         panel.grid.major = element_blank(),
-        panel.grid.minor = element_blank()) +
+        panel.grid.minor = element_blank(),
+        legend.position = "none") +
   xlab("Time-since-infection (days)") +
   facet_wrap(ID ~ .)
 

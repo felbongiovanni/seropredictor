@@ -105,17 +105,19 @@ model_posteriors$pred_TSI %>%
   rename("alpha" = "value") %>%
   merge(filtered_TSI_data, by = "ID") %>%
   ggplot() +
-  geom_density(aes(x = alpha)) +
+  geom_density(aes(x = alpha, fill = variable),
+               colour = "white", alpha = 0.5) +
   geom_vline(data = filtered_TSI_data,
              aes(xintercept = sample_time),
              linetype = "dotted",
-             colour = "blue") +
+             colour = "black") +
   theme_bw() +
   theme(axis.text=element_text(size=12),
         axis.title=element_text(size=14),
         strip.text = element_text(size = 12),
         panel.grid.major = element_blank(),
-        panel.grid.minor = element_blank()) +
+        panel.grid.minor = element_blank(),
+        legend.position = "none") +
   xlab("Time-since-infection (days)") +
   facet_wrap(ID ~ .)
 
