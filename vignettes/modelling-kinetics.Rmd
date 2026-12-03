@@ -89,6 +89,7 @@ stan_data <- prepare_stan_data(longitudinal_data, selected_antigens, no_antigens
 head(stan_data)
 ```
 
+# Passing data to Stan and initialising model
 The last key things to specify are the number of chains and sampling parameters for your model run. Multiple chains are usually recommended to test convergence. By default `adapt_delta = 0.8` and `max_treedepth = 10` should be sufficient unless there are convergence issues or divergent transitions. To get a better understanding of this, please consult [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html). 
 ```{r}
 rstan_options(auto_write = FALSE, threads_per_chain = 1)

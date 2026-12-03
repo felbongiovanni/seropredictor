@@ -107,6 +107,7 @@ parameters {
   real<lower=0> A1_ds_sd;
   real<lower=0> A1_A0_sd;
 
+
   // antigen 2
   real<lower=0> A2_beta_mu;
   real<lower=0,upper=1> A2_rho_mu;
