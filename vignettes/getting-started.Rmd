@@ -1,6 +1,10 @@
 ---
 title: "Quick start guide to seropredictor"
-output: rmarkdown::html_vignette
+output:
+  BiocStyle::html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{getting-started}
   %\VignetteEncoding{UTF-8}
@@ -9,6 +13,19 @@ editor_options:
   markdown: 
     wrap: 72
 ---
+
+```{css, echo = FALSE}
+body .main-content {
+  max-width: 4000px !important;
+  width: 4000px !important;
+}
+body {
+  max-width: 4000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+```
+
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(

@@ -1,19 +1,33 @@
 ---
 title: "Guide to estimating time-since-infection with multiple serological samples"
-output: rmarkdown::html_vignette
+output:
+  BiocStyle::html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{est-TSI-longitudinal}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
+```{css, echo = FALSE}
+body .main-content {
+  max-width: 4000px !important;
+  width: 4000px !important;
+}
+body {
+  max-width: 4000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+```
+
+
 ```{r, include = FALSE}
-library(formatR)
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>",
-  tidy = TRUE,
-  tidy.opts = list(width.cutoff = 90)
+  comment = "#>"
 )
 ```
 
@@ -64,7 +78,8 @@ no_antigens <- length(selected_antigens)
 
 3) **The population-level priors for $\mathrm{A_0}$, $\beta$, and $d_L$**. 
 ```{r}
-# Initialise empty list for population-level parameters for the number of antigens specified for modelling
+# Initialise empty list for population-level parameters for the number of
+# antigens specified for modelling
 chosen_priors <- setNames(vector("list", no_antigens*6),
                           c(paste0("A", seq_len(no_antigens), "_dl_mean"),
                             paste0("A", seq_len(no_antigens), "_A0_mean"),
@@ -73,7 +88,9 @@ chosen_priors <- setNames(vector("list", no_antigens*6),
                             paste0("A", seq_len(no_antigens), "_A0_SD"),
                             paste0("A", seq_len(no_antigens), "_beta_SD")))
 
-# Choose prior values. Note that choice of SD should be on log-scale, given it will be the logarithm of scale of the lognormal distribution. The specified means will be transformed to the logarithm of location within Stan.
+# Choose prior values. Note that choice of SD should be on log-scale, given it
+# will be the logarithm of scale of the lognormal distribution. The specified
+# means will be transformed to the logarithm of location within Stan.
 chosen_priors$A1_dl_mean <- 150
 chosen_priors$A2_dl_mean <- 150
 
@@ -619,13 +636,13 @@ where `n_eff` is the effective sample size for each parameter and `Rhat` is the 
 
 Chain convergence can also be examined visually by plotting the traceplot for certain model parameters. These should look like "hairy caterpillars" if convergence is satisfactory. The y-axis is the parameter estimate and the x-axis is the sample number. Note that by default this function does not include warmup sampling.
 
-```{r, fig.width=8, fig.height=5, out.width="90%"}
+```{r, fig.width=10, fig.height=7, out.width="90%", dpi = 300}
 traceplot(stan_fit, pars = "alpha")
 ```
 
 ## Correlation between parameters
 Correlations between parameter estimates can also be examined visually with the `pairs` function. This will help to understand if the value of one parameter impacts the estimation of another and identify relationships between parameters within the model. 
-```{r, fig.width=8, fig.height=5, out.width="90%", warning=FALSE}
+```{r, fig.width=12, fig.height=9, out.width="90%", warning=FALSE, dpi = 300}
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
@@ -639,10 +656,13 @@ Parameter posterior values can be extracted from the Stan fit by simply using th
 ```{r}
 model_posteriors <- rstan::extract(stan_fit)
 
-dim(model_posteriors$A1_A0_mu) # dimensions for a population-level parameter. This will be equal to the number of sampling iterations x the number of chains
+dim(model_posteriors$A1_A0_mu) # dimensions for a population-level parameter.
+# This will be equal to the number of sampling iterations x the number of chains
 
 
-dim(model_posteriors$A1_A_0) # dimensions for an individual-level parameter. This will be equal to (the number of sampling iterations x the number of chains) x the number of individuals in the longitudinal cohort
+dim(model_posteriors$A1_A_0) # dimensions for an individual-level parameter.
+# This will be equal to (the number of sampling iterations x the number of
+# chains) x the number of individuals in the longitudinal cohort
 ```
 
 A summary of the posterior estimates for the model parameters can also be viewed directly from the Stan fit.
@@ -656,10 +676,14 @@ Marginal posterior distributions for specific parameters can be plotted using a 
 plot_params <- c("A1_dl_mu", "A2_dl_mu") # these must be written exactly as they are written in the Stan file
 save_path <- here("case_studies/simulated_data/results/plots/")
 file_name <- "marginal_dist_pop_dl_longitudinal_TSI"
-marginal_distributions(model_posteriors, plot_params, selected_antigens, save_path, file_name)
+marginal_distributions(model_posteriors, 
+                       plot_params, 
+                       selected_antigens, 
+                       save_path, 
+                       file_name)
 ```
 
-```{r, echo = FALSE, out.width="90%"}
+```{r, echo = FALSE, fig.width=12, fig.height=9, out.width="90%", dpi = 300}
 knitr::include_graphics(paste0(save_path, file_name, ".png"))
 ```
 
@@ -671,7 +695,7 @@ bayestestR::ci(model_posteriors$A1_dl_mu, 0.95) # 95% credible interval
 ```
 
 Visualisation of the posterior distributions for TSI can be plotted against the true sample time (if known) also
-```{r, warning = FALSE, fig.width=8, fig.height=5, out.width="90%", message = FALSE}
+```{r, warning = FALSE, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
 model_posteriors$pred_TSI %>%
   as.data.frame() %>%
   reshape2::melt() %>%

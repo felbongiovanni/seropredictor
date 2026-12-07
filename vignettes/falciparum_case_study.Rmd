@@ -1,19 +1,33 @@
 ---
 title: "Applying `seropredictor` to a *Plasmodium falciparum* case study"
-output: rmarkdown::html_vignette
+output:
+  BiocStyle::html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{falciparum_case_study}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
+```{css, echo = FALSE}
+body .main-content {
+  max-width: 4000px !important;
+  width: 4000px !important;
+}
+body {
+  max-width: 4000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+```
+
+
 ```{r, include = FALSE}
-library(formatR)
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>",
-  # tidy = TRUE,
-  tidy.opts = list(width.cutoff = 90)
+  comment = "#>"
 )
 ```
 
@@ -80,12 +94,14 @@ prim_inf <- prim_inf %>%
               names_from = antigen,
               values_from = MFI) %>%
   arrange(study_idn, t_d) %>%
-  mutate(exposure_time = 0) %>% # add exposure time (we assume that exposure occurs at study enrolment at t = 0)
+  mutate(exposure_time = 0) %>% # add exposure time (we assume that exposure
+  # occurs at study enrolment at t = 0)
   group_by(study_idn) %>%
   mutate(exposure_time = replace(exposure_time, duplicated(exposure_time), NA)) %>%
   rename(c("ID" = "study_idn",
            "sample_time" = "t_d")) %>% # rename columns appropriately
-  relocate(exposure_time, .after = sample_time) # ensure that exposure_time column comes after sample_time column
+  relocate(exposure_time, .after = sample_time) # ensure that exposure_time
+# column comes after sample_time column
 
 
 # Format previously exposed cohort data as needed for modelling
@@ -96,12 +112,14 @@ prev_exp <- prev_exp %>%
               names_from = antigen,
               values_from = MFI) %>%
   arrange(study_idn, t_d) %>%
-  mutate(exposure_time = 0) %>% # add exposure time (we assume that exposure occurs at study enrolment at t = 0)
+  mutate(exposure_time = 0) %>% # add exposure time (we assume that exposure
+  # occurs at study enrolment at t = 0)
   group_by(study_idn) %>%
   mutate(exposure_time = replace(exposure_time, duplicated(exposure_time), NA)) %>%
   rename(c("ID" = "study_idn",
            "sample_time" = "t_d")) %>% # rename columns appropriately
-  relocate(exposure_time, .after = sample_time) # ensure that exposure_time column comes after sample_time column
+  relocate(exposure_time, .after = sample_time) # ensure that exposure_time
+# column comes after sample_time column
 
 
 head(prim_inf)
@@ -160,7 +178,8 @@ idx <- 1 # select individual
 selected_id <- unique(prim_inf_TSI_data$ID)[idx] # select individual to estimate TSI for
 
 filtered_LD <- prim_inf %>%
-  filter(ID != selected_id) # remove that individual from the longitudinal data used to inform antibody kinetics
+  filter(ID != selected_id) # remove that individual from the longitudinal data
+# used to inform antibody kinetics
 
 filtered_TSI_data <- prim_inf_TSI_data %>%
   filter(ID == selected_id) # filter TSI data to only have samples for chosen individual
@@ -216,7 +235,7 @@ model_diagnostics <- stan_diagnostics(stan_fit)
 ```
 
 After checking diagnostics, we can examine how accurately `seropredictor` recovered the TSI for the two sample times for the selected individual. As we can see, the median posterior estimate for each sample is quite close to the true TSI and the true TSI is within the 95% credible intervals.
-```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE}
+```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
 model_posteriors <- rstan::extract(stan_fit)
 
 # True TSI:
@@ -266,6 +285,7 @@ creating a very large data frame that contained each posterior estimate for $\al
 
 ```{r, echo = FALSE}
 load(here("case_studies/falciparum_data/est_TSI_longitudinal/results/prim_inf_longitudinal_TSI_estimates.rds"))
+
 prim_inf_longitudinal_TSI_estimates <- prim_inf_longitudinal_TSI_estimates %>% 
   rename("alpha" = "delta") %>% 
   mutate(data = "Pf primary infected")
@@ -276,7 +296,7 @@ head(prim_inf_longitudinal_TSI_estimates)
 ```
 ## Accuracy in estimating TSI 
 We can then assess, across the cohort of individuals, how close the median estimated TSI is to the true TSI. As we can see, the use of the gamma prior leads to improved accuracy in recovering TSI compared to the use of the uninformative prior.
-```{r, fig.width=13, fig.height=7, out.width="95%"}
+```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
 prim_inf_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha)) %>% 
@@ -360,7 +380,7 @@ prim_inf_longitudinal_TSI_estimates %>%
 ```
 ## Relationship between TSI and uncertainty
 We can also see that there is a relationship with uncertainty in TSI estimates increasing as the median estimated TSI increases. 
-```{r, fig.width=13, fig.height=7, out.width="95%"}
+```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
 prim_inf_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha),

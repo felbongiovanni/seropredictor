@@ -1,19 +1,33 @@
 ---
 title: "Applying `seropredictor` to a typhoidal *Salmonella* case study"
-output: rmarkdown::html_vignette
+output:
+  BiocStyle::html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
 vignette: >
   %\VignetteIndexEntry{typhoid_case_study}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
+```{css, echo = FALSE}
+body .main-content {
+  max-width: 4000px !important;
+  width: 4000px !important;
+}
+body {
+  max-width: 4000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+```
+
+
 ```{r, include = FALSE}
-library(formatR)
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>",
-  tidy = TRUE,
-  tidy.opts = list(width.cutoff = 90)
+  comment = "#>"
 )
 ```
 
@@ -184,7 +198,7 @@ chosen_priors$LPS_IgA_beta_mean <- 20
 chosen_priors$LPS_IgA_beta_SD <- 0.3
 ```
 
-As we did for the [*P. falciparum case study](falciparum_case_study.html), we implement a leave-one-out approach for this case study to ensure that the individual we are estimating TSI is removed from the longitudinal data used to inform antibody kinetics. We also use a different function to prepare data for Stan, `prepare_stan_data_typhoid_data_TSI`, which performs the exact same way as the `prepare_stan_data_TSI` function used for the simulated and *P. falciparum* data, except this specifically labels antibody classes and antigens.
+As we did for the [*P. falciparum* case study](falciparum_case_study.html), we implement a leave-one-out approach for this case study to ensure that the individual we are estimating TSI is removed from the longitudinal data used to inform antibody kinetics. We also use a different function to prepare data for Stan, `prepare_stan_data_typhoid_data_TSI`, which performs the exact same way as the `prepare_stan_data_TSI` function used for the simulated and *P. falciparum* data, except this specifically labels antibody classes and antigens.
 ```{r}
 idx <- 1
 
@@ -236,7 +250,7 @@ For detailed information about the Stan code to get a better understanding of th
 As aforementioned, a significant difference for the typhoid data compared to the simulated or *P. falciparum* data is that there is not an equal number of samples across the antibody classes and antigens for each individual. Given this, we need to handle the data differently. First, we need to specify varying lengths of vectors for the antibody titres and corresponding sample times for each antibody class and antigen.
 
 ## Data block
-```{stan, eval=FALSE}
+```{stan, output.var = "data", eval=FALSE}
 data {
   int<lower=0> HlyE_IgG_N; // number of total data points for IgG antibody 
   // titres to HlyE antigen
@@ -327,7 +341,7 @@ data {
 
 ## Model block
 Another key difference, in the model block, is that we need to specify a different half-life of the IgA antibodies to the IgG antibodies. For the simulated data and *P. falciparum* cases studies we only deal with IgG antibodies. The other change is that we need separate loops to calculate the model-predicted antibody titres for each antibody class/antigen given there is a differing length of observations between them.
-```{stan, eval=FALSE}
+```{stan, output.var = "model", eval=FALSE}
 model {
   // hyperpriors for IgG antibody titres to HlyE
   HlyE_IgG_rho_mu ~ beta(8, 2);
@@ -477,7 +491,7 @@ model_diagnostics <- stan_diagnostics(stan_fit)
 ```
 
 After checking diagnostics, we can examine how accurately `seropredictor` recovered the TSI for the two sample times for the selected individual. As we can see, the median posterior estimate for each sample is quite close to the true TSI and the true TSI is within the 95% credible intervals.
-```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE}
+```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
 model_posteriors <- rstan::extract(stan_fit)
 
 # True TSI:
@@ -527,6 +541,7 @@ creating a very large data frame that contained each posterior estimate for $\al
 
 ```{r, echo = FALSE}
 load(here("case_studies/typhoid_data/est_TSI_longitudinal/results/typhoid_longitudinal_TSI_estimates.rds"))
+
 typhoid_longitudinal_TSI_estimates <- typhoid_longitudinal_TSI_estimates %>% 
   rename("alpha" = "delta") %>% 
   filter(data == "Typhoid (5-15 y.o.)")
@@ -538,7 +553,7 @@ head(typhoid_longitudinal_TSI_estimates)
 
 ## Accuracy in estimating TSI 
 We can then assess, across the cohort of individuals, how close the median estimated TSI is to the true TSI. As we can see, the use of the gamma prior leads to improved accuracy in recovering TSI compared to the use of the uninformative prior.
-```{r, fig.width=13, fig.height=7, out.width="95%"}
+```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
 typhoid_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha)) %>% 
@@ -623,7 +638,7 @@ typhoid_longitudinal_TSI_estimates %>%
 
 ## Relationship between TSI and uncertainty
 We can also see that there is a relationship with uncertainty in TSI estimates increasing as the median estimated TSI increases. 
-```{r, fig.width=13, fig.height=7, out.width="95%"}
+```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
 typhoid_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha),
