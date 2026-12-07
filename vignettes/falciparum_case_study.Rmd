@@ -140,7 +140,7 @@ selected_antigens <- c("PFSEA1", "PTEX150", "MSP1_19", "MSP10", "ASP", "MSRP4", 
 no_antigens <- length(selected_antigens)
 ```
 
-We use the **negative controls** to guide the choice of prior mean for $\mathrm{A}_0$ for each antigen. Note that, unlike for the simulated case study in [Guide to estimating time-since-infection with multiple serological samples](est-TSI-longitudinal.html), and the user provided scripts in **user_scripts/**, we do not provide prior information for $d_L$ and $\beta$ through R into Stan but set priors directly in Stan for simplicity given the large number of antigens for this case study.
+We use the **negative controls** to guide the choice of prior mean for $\mathrm{A}_0$ for each antigen. Note that, unlike for the [simulated case study](est-TSI-longitudinal.html), and the user provided scripts in **user_scripts/**, we do not provide prior information for $d_L$ and $\beta$ through R into Stan but set priors directly in Stan for simplicity given the large number of antigens for this case study.
 ```{r}
 chosen_priors <- list()
 
@@ -216,7 +216,7 @@ model_diagnostics <- stan_diagnostics(stan_fit)
 ```
 
 After checking diagnostics, we can examine how accurately `seropredictor` recovered the TSI for the two sample times for the selected individual. As we can see, the median posterior estimate for each sample is quite close to the true TSI and the true TSI is within the 95% credible intervals.
-```{r, fig.width=8, fig.height=5, out.width="90%", warning = FALSE}
+```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE}
 model_posteriors <- rstan::extract(stan_fit)
 
 # True TSI:
