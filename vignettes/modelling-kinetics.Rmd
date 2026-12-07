@@ -12,15 +12,15 @@ vignette: >
 ---
 
 ```{css, echo = FALSE}
-<!-- body .main-content { -->
-<!--   max-width: 4000px !important; -->
-<!--   width: 4000px !important; -->
-<!-- } -->
-<!-- body { -->
-<!--   max-width: 4000px !important; -->
-<!--   margin-left: auto; -->
-<!--   margin-right: auto; -->
-<!-- } -->
+body .main-content {
+  max-width: 4000px !important;
+  width: 4000px !important;
+}
+body {
+  max-width: 4000px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
 ```
 
 
