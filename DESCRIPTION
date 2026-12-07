@@ -60,3 +60,4 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+URL: https://felbongiovanni.github.io/seropredictor/
