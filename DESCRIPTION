@@ -1,6 +1,6 @@
 Package: seropredictor
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Joint estimation of antibody kinetics and time-since-infection from serological data
 Version: 0.1.0
 Authors@R: c(
     person(
@@ -39,14 +39,23 @@ Authors@R: c(
       role = c("aut")
     )
   )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
-License: What license is it under?
+Maintainer: Felicia Bongiovanni <bongiovanni.f@wehi.edu.au>
+Description: A hierarchical Bayesian framework for the inference of time-since-infection and antibody kinetics from a single serological sample or multiple serological samples
+License: GPL-3
 Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.3
 Imports: 
-    seropredictor
+    rstan,
+    tidyverse,
+    here,
+    EnvStats,
+    pbmcapply,
+    ggh4x,
+    bayesplot,
+    reshape2,
+    readxl,
+    tidymodels
 Suggests: 
     knitr,
     rmarkdown

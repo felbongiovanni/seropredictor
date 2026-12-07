@@ -3,7 +3,7 @@ install_packages()
 
 
 # Read in raw data
-falciparum_data <- read_excel("kinetics_modelling/falciparum_data/data/yman_falciparum_data.xlsx")
+falciparum_data <- read_excel(here("case_studies/falciparum_data/data/yman_falciparum_data.xlsx"))
 
 
 # Separate different cohorts from data

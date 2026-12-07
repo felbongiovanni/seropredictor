@@ -9,14 +9,16 @@ load(here("case_studies/falciparum_data/data/prev_exp_longitudinal.rds"))
 
 # Randomly select two samples (> 14 days) per individual for both cohorts to create data set to use to recover TSI
 prim_inf_TSI_data <- prim_inf %>%
-  filter(sample_time > 14) %>%
   group_by(ID) %>%
-  slice_sample(n = 2) %>%
+  filter(sample_time > 14) %>%
+  filter(n() >= 2)
+slice_sample(n = 2) %>%
   select(-exposure_time)
 
 prev_exp_TSI_data <- prev_exp %>%
-  filter(sample_time > 14) %>%
   group_by(ID) %>%
+  filter(sample_time > 14) %>%
+  filter(n() >= 2) %>%
   slice_sample(n = 2) %>%
   select(-exposure_time)
 

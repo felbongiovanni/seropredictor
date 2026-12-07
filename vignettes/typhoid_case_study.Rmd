@@ -1,5 +1,5 @@
 ---
-title: "typhoid_case_study"
+title: "Applying `seropredictor` to a typhoidal *Salmonella* case study"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{typhoid_case_study}
@@ -8,12 +8,32 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
+library(formatR)
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  tidy = TRUE,
+  tidy.opts = list(width.cutoff = 90)
 )
 ```
 
-```{r setup}
+```{r setup, include = FALSE}
+devtools::document()
 library(seropredictor)
+install_packages()
 ```
+
+# Introduction
+This vignette demonstrates the application of `seropredictor` to a publicly available dataset published by [Aiemjoy *et al.* (2022)](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext) of children and adolescents infected with typhoidal *Salmonella*. 
+
+
+
+
+
+
+
+
+
+
+
+

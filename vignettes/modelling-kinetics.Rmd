@@ -100,7 +100,7 @@ control_params <- list(adapt_delta = 0.8,
                        max_treedepth = 10)
 ```
 
-The final step is to pass this data into the appropriate Stan file. Note that the correct file will automatically be called based on the number of antigens passed in. Also note that, given for this vignette we are using the simulated data, we are using a **gamma_likelihood**. Change this to suit your modelling needs.
+The final step is to pass this data into the appropriate Stan file. Note that the correct file will automatically be called based on the number of antigens passed in. Also note that, given for this vignette we are using the simulated data, we are using a **gamma likelihood**. Change this to suit your modelling needs.
 ```{r, eval = FALSE}
 stan_fit <- rstan::stan(file = here(paste0("stan_scripts/antibody_kinetics_modelling/gamma_likelihood/kinetics_modelling_", no_antigens, "_antigens.stan")),
                         data = stan_data,
