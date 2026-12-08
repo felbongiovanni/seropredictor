@@ -677,10 +677,7 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
-![plot of chunk
-unnamed-chunk-17](typhoid_case_study-figures/unnamed-chunk-17-1.png)
-
-plot of chunk unnamed-chunk-17
+![](typhoid_case_study-figures/unnamed-chunk-17-1.png)
 
 ## Examining results for entire cohort of primary infected individuals
 
@@ -764,16 +761,12 @@ typhoid_longitudinal_TSI_estimates %>%
   facet_grid(data ~ analysis)
 ```
 
-![plot of chunk
-unnamed-chunk-20](typhoid_case_study-figures/unnamed-chunk-20-1.png)
-
-plot of chunk unnamed-chunk-20
-
-We can also calculate the continuous ranked probability score (CRPS) and
-the bias to better understand the performance of `seropredictor` in
-recovering TSI. These metrics indicate that error and bias in the
-recovery of TSI reduces with the use of the gamma prior compared to the
-uninformative prior.
+![](typhoid_case_study-figures/unnamed-chunk-20-1.png) We can also
+calculate the continuous ranked probability score (CRPS) and the bias to
+better understand the performance of `seropredictor` in recovering TSI.
+These metrics indicate that error and bias in the recovery of TSI
+reduces with the use of the gamma prior compared to the uninformative
+prior.
 
 ``` r
 
@@ -865,7 +858,4 @@ typhoid_longitudinal_TSI_estimates %>%
         panel.spacing.x = unit(5, "mm"))
 ```
 
-![plot of chunk
-unnamed-chunk-22](typhoid_case_study-figures/unnamed-chunk-22-1.png)
-
-plot of chunk unnamed-chunk-22
+![](typhoid_case_study-figures/unnamed-chunk-22-1.png)

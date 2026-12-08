@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Applying `seropredictor` to a typhoidal *Salmonella* case study • seropredictor</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -57,8 +62,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Applying `seropredictor` to a typhoidal *Salmonella* case study</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Applying `seropredictor` to a typhoidal *Salmonella* case study</h1>
             
       
 
@@ -716,11 +720,7 @@ is within the 95% credible intervals.</p>
 <span>        legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"Time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">ID</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="plot of chunk unnamed-chunk-17" width="90%"><p class="caption">
-plot of chunk unnamed-chunk-17
-</p>
-</div>
+<p><img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="" width="90%"></p>
 </div>
 <div class="section level2">
 <h2 id="examining-results-for-entire-cohort-of-primary-infected-individuals">Examining results for entire cohort of primary infected
@@ -801,13 +801,9 @@ use of the uninformative prior.</p>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_grid</span><span class="op">(</span><span class="va">data</span> <span class="op">~</span> <span class="va">analysis</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="plot of chunk unnamed-chunk-20" width="95%"><p class="caption">
-plot of chunk unnamed-chunk-20
-</p>
-</div>
-<p>We can also calculate the continuous ranked probability score (CRPS)
-and the bias to better understand the performance of
+<p><img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="" width="95%">
+We can also calculate the continuous ranked probability score (CRPS) and
+the bias to better understand the performance of
 <code>seropredictor</code> in recovering TSI. These metrics indicate
 that error and bias in the recovery of TSI reduces with the use of the
 gamma prior compared to the uninformative prior.</p>
@@ -896,11 +892,7 @@ estimates increasing as the median estimated TSI increases.</p>
 <span>        panel.grid.minor<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="plot of chunk unnamed-chunk-22" width="95%"><p class="caption">
-plot of chunk unnamed-chunk-22
-</p>
-</div>
+<p><img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="" width="95%"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

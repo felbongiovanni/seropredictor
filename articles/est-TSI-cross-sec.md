@@ -728,10 +728,7 @@ default this function does not include warmup sampling.
 traceplot(stan_fit, pars = "alpha")
 ```
 
-![plot of chunk
-unnamed-chunk-24](est-TSI-cross-sec-figures/unnamed-chunk-24-1.png)
-
-plot of chunk unnamed-chunk-24
+![](est-TSI-cross-sec-figures/unnamed-chunk-24-1.png)
 
 ### Correlation between parameters
 
@@ -745,10 +742,7 @@ relationships between parameters within the model.
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
-![plot of chunk
-unnamed-chunk-25](est-TSI-cross-sec-figures/unnamed-chunk-25-1.png)
-
-plot of chunk unnamed-chunk-25
+![](est-TSI-cross-sec-figures/unnamed-chunk-25-1.png)
 
 ### Extra diagnostic measures
 
@@ -820,10 +814,7 @@ marginal_distributions(model_posteriors,
                        file_name)
 ```
 
-![plot of chunk
-unnamed-chunk-29](../case_studies/simulated_data/results/plots/marginal_dist_pop_dl_cross_sec_TSI.png)
-
-plot of chunk unnamed-chunk-29
+![](../case_studies/simulated_data/results/plots/marginal_dist_pop_dl_cross_sec_TSI.png)
 
 Instead of visualising, you can also obtain the important summary
 statistics with some simple functions.
@@ -865,7 +856,4 @@ model_posteriors$alpha %>%
     facet_wrap(ID ~ .)
 ```
 
-![plot of chunk
-unnamed-chunk-31](est-TSI-cross-sec-figures/unnamed-chunk-31-1.png)
-
-plot of chunk unnamed-chunk-31
+![](est-TSI-cross-sec-figures/unnamed-chunk-31-1.png)

@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Joint estimation of antibody kinetics and time-since-infection from serological data • seropredictor</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -12,6 +17,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Joint estimation of antibody kinetics and time-since-infection from serological data">
 <meta name="description" content="A hierarchical Bayesian framework for the inference of time-since-infection and antibody kinetics from a single serological sample or multiple serological samples">
 <meta property="og:description" content="A hierarchical Bayesian framework for the inference of time-since-infection and antibody kinetics from a single serological sample or multiple serological samples">
+<meta property="og:image" content="https://felbongiovanni.github.io/seropredictor/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -55,9 +61,11 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="seropredictor">seropredictor<a class="anchor" aria-label="anchor" href="#seropredictor"></a>
-</h1></div>
-<p><img src="seropredictor-icon.png" align="right" width="250" alt="seropredictor logo"></p>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="seropredictor">seropredictor<a class="anchor" aria-label="anchor" href="#seropredictor"></a>
+</h1>
+</div>
+<p><img src="reference/figures/logo.png" align="right" width="300" alt="seropredictor website"></p>
 <!-- badges: start -->
 <!-- badges: end -->
 <p><code>seropredictor</code> provides a hierarchical Bayesian framework within Stan for the inference of antibody kinetics and time-since-infection from serological data. One or more serological samples can be used for inference, and the antibody response to multiple antigens can also be used. Further details on the package are available in [link to manuscript].</p>
@@ -74,12 +82,12 @@
 </h2>
 <p>There are three main R files that provide a template for users to use for antibody kinetics modelling and inference of infection timing. These are contained within the <strong>user_scripts/</strong> folder. This folder contains:</p>
 <ul>
-<li><p><strong>main_kinetics_modelling.R</strong>: a template R file for users to load their longitudinal serological data and format it to pass to Stan for model fitting. Guidance on how to do so is detailed in the <a href="modelling-kinetics.html">modelling antibody kinetics vignette</a>, which uses the simulated data as a case study.</p></li>
-<li><p><strong>main_TSI_cross_sec.R</strong>: a template R file for users to load their serological data and format it to pass to Stan for simultaneous inference of antibody kinetics and time-since-infection. This is for the inference of time-since-infection with <strong>one serological sample</strong>. Guidance on how to do so is detailed in the <a href="est-TSI-cross-sec.html">estimating time-since-infection with a single serological sample vignette</a>, which uses the simulated data as a case study.</p></li>
-<li><p><strong>main_TSI_longitudinal.R</strong>: a template R file for users to load their serological data and format it to pass to Stan for simultaneous inference of antibody kinetics and time-since-infection. This is for the inference of time-since-infection with <strong>multiple serological samples</strong>. Guidance on how to do so is detailed in the <a href="est-TSI-longitudinal.html">estimating time-since-infection with multiple serological sample vignette</a>, which uses the simulated data as a case study.</p></li>
+<li><p><strong>main_kinetics_modelling.R</strong>: a template R file for users to load their longitudinal serological data and format it to pass to Stan for model fitting. Guidance on how to do so is detailed in the <a href="https://felbongiovanni.github.io/seropredictor/articles/modelling-kinetics.html">modelling antibody kinetics vignette</a>, which uses the simulated data as a case study.</p></li>
+<li><p><strong>main_TSI_cross_sec.R</strong>: a template R file for users to load their serological data and format it to pass to Stan for simultaneous inference of antibody kinetics and time-since-infection. This is for the inference of time-since-infection with <strong>one serological sample</strong>. Guidance on how to do so is detailed in the <a href="https://felbongiovanni.github.io/seropredictor/articles/est-TSI-cross-sec.html">estimating time-since-infection with a single serological sample vignette</a>, which uses the simulated data as a case study.</p></li>
+<li><p><strong>main_TSI_longitudinal.R</strong>: a template R file for users to load their serological data and format it to pass to Stan for simultaneous inference of antibody kinetics and time-since-infection. This is for the inference of time-since-infection with <strong>multiple serological samples</strong>. Guidance on how to do so is detailed in the <a href="https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.html">estimating time-since-infection with multiple serological sample vignette</a>, which uses the simulated data as a case study.</p></li>
 </ul>
-<p>All Stan scripts are provided in the folder <strong>stan_scripts/</strong>. An understanding of the antibody kinetics model used for fitting and choice of priors and likelihoods is detailed in the <a href="getting-started.html">getting started vignette</a>.</p>
-<p>We also provide guided vignettes with case studies of the application of <code>seropredictor</code> to a <a href="falciparum_case_study.html"><em>Plasmodium falciparum</em> case study</a> and <a href="typhoid_case_study.html">typhoidal <em>Salmonella</em> case study</a>. These vignettes use the example of using <strong>two serological samples</strong> for inference of time-since-infection.</p>
+<p>All Stan scripts are provided in the folder <strong>stan_scripts/</strong>. An understanding of the antibody kinetics model used for fitting and choice of priors and likelihoods is detailed in the <a href="https://felbongiovanni.github.io/seropredictor/articles/getting-started.html">getting started vignette</a>.</p>
+<p>We also provide guided vignettes with case studies of the application of <code>seropredictor</code> to a <a href="https://felbongiovanni.github.io/seropredictor/articles/falciparum_case_study.html"><em>Plasmodium falciparum</em> case study</a> and <a href="https://felbongiovanni.github.io/seropredictor/articles/typhoid_case_study.html">typhoidal <em>Salmonella</em> case study</a>. These vignettes use the example of using <strong>two serological samples</strong> for inference of time-since-infection.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="license">

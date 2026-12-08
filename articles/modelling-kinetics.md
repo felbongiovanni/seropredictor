@@ -603,10 +603,7 @@ default this function does not include warmup sampling.
 traceplot(stan_fit, pars = c("A1_dl_mu", "A2_dl_mu", "rate"))
 ```
 
-![plot of chunk
-unnamed-chunk-20](modelling-kinetics-figures/unnamed-chunk-20-1.png)
-
-plot of chunk unnamed-chunk-20
+![](modelling-kinetics-figures/unnamed-chunk-20-1.png)
 
 ### Correlation between parameters
 
@@ -620,17 +617,11 @@ relationships between parameters within the model.
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
-![plot of chunk
-unnamed-chunk-21](modelling-kinetics-figures/unnamed-chunk-21-1.png)
-
-plot of chunk unnamed-chunk-21
-
-### Extra diagnostic measures
-
-More extensive diagnostic measures and investigation can be conducted
-with packages such a `bayesplot`, which can provide information about
-divergent transitions and sample acceptance criteria. More details can
-be found
+![](modelling-kinetics-figures/unnamed-chunk-21-1.png) \## Extra
+diagnostic measures More extensive diagnostic measures and investigation
+can be conducted with packages such a `bayesplot`, which can provide
+information about divergent transitions and sample acceptance criteria.
+More details can be found
 [here](https://mc-stan.org/bayesplot/articles/visual-mcmc-diagnostics.html#energy-and-bayesian-fraction-of-missing-information).
 Given these are complex diagnostic measures that should not be required
 for simple troubleshooting/diagnostic checks, we will not go into detail
@@ -695,10 +686,7 @@ marginal_distributions(model_posteriors,
                        file_name)
 ```
 
-![plot of chunk
-unnamed-chunk-25](../case_studies/simulated_data/results/plots/marginal_dist_pop_dl.png)
-
-plot of chunk unnamed-chunk-25
+![](../case_studies/simulated_data/results/plots/marginal_dist_pop_dl.png)
 
 Instead of visualising, you can also obtain the important summary
 statistics with some simple functions.

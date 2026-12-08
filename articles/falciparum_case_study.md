@@ -383,10 +383,7 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
-![plot of chunk
-unnamed-chunk-14](falciparum_case_study-figures/unnamed-chunk-14-1.png)
-
-plot of chunk unnamed-chunk-14
+![](falciparum_case_study-figures/unnamed-chunk-14-1.png)
 
 ## Examining results for entire cohort of primary infected individuals
 
@@ -470,17 +467,12 @@ prim_inf_longitudinal_TSI_estimates %>%
   facet_grid(data ~ analysis)
 ```
 
-![plot of chunk
-unnamed-chunk-17](falciparum_case_study-figures/unnamed-chunk-17-1.png)
-
-plot of chunk unnamed-chunk-17
-
-We can also calculate the continuous ranked probability score (CRPS) and
-the bias to better understand the performance of `seropredictor` in
-recovering TSI. These metrics indicate that error in the recovery of TSI
-reduces with the use of the gamma prior compared to the uninformative
-prior. However, there is higher bias in TSI estimates with the use of
-the gamma prior.
+![](falciparum_case_study-figures/unnamed-chunk-17-1.png) We can also
+calculate the continuous ranked probability score (CRPS) and the bias to
+better understand the performance of `seropredictor` in recovering TSI.
+These metrics indicate that error in the recovery of TSI reduces with
+the use of the gamma prior compared to the uninformative prior. However,
+there is higher bias in TSI estimates with the use of the gamma prior.
 
 ``` r
 
@@ -572,7 +564,4 @@ prim_inf_longitudinal_TSI_estimates %>%
         panel.spacing.x = unit(5, "mm"))
 ```
 
-![plot of chunk
-unnamed-chunk-19](falciparum_case_study-figures/unnamed-chunk-19-1.png)
-
-plot of chunk unnamed-chunk-19
+![](falciparum_case_study-figures/unnamed-chunk-19-1.png)
