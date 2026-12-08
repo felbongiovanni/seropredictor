@@ -10,7 +10,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{css, echo = FALSE}
+<style type="text/css">
 body .main-content {
   max-width: 4000px !important;
   width: 4000px !important;
@@ -20,21 +20,12 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
-```
+</style>
 
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
 
-```{r setup, include = FALSE}
-# devtools::document()
-library(seropredictor)
-install_packages()
-```
+
+
 
 # Introduction
 This vignette demonstrates the application of `seropredictor` to a publicly available dataset published by [Aiemjoy *et al.* (2022)](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext) of children and adolescents infected with typhoidal *Salmonella*. Files related to this case study can be found in **case_studies/typhoid_data/**. 
@@ -42,13 +33,78 @@ This vignette demonstrates the application of `seropredictor` to a publicly avai
 # Preparing data
 ## Formatting data appropriately
 The dataset downloaded from the [Aiemjoy *et al.* (2022)](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext) is in a wide-format. 
-```{r}
+
+``` r
 typhoid_data_raw <- read.csv(here("case_studies/typhoid_data/data/TypoidCaseData_github_09.30.21.csv"))
 head(typhoid_data_raw)
+#>   index_id  age    Country bldculres Hospitalized reinf_obs HlyE_IgA_visit1 HlyE_IgA_visit2 HlyE_IgA_visit3
+#> 1   indx01  3.1 Bangladesh     typhi          Yes        NA       68.513514        9.540230              NA
+#> 2   indx02  7.5 Bangladesh     typhi          Yes        NA       14.131274        5.019011              NA
+#> 3   indx03  7.4 Bangladesh     typhi          Yes        NA       88.725869        7.870722              NA
+#> 4   indx04 11.2 Bangladesh     typhi           No        NA        3.243243        6.149425              NA
+#> 5   indx05  5.0 Bangladesh     typhi           No        NA        5.386100        6.379310              NA
+#> 6   indx06 11.5 Bangladesh     typhi           No        NA       18.416988        8.908046              NA
+#>   HlyE_IgA_visit4 HlyE_IgA_visit5 HlyE_IgA_visit6 HlyE_IgA_visit7 HlyE_IgG_visit1 HlyE_IgG_visit2 HlyE_IgG_visit3
+#> 1              NA              NA              NA              NA      106.290984        28.06324              NA
+#> 2              NA              NA              NA              NA        6.393443        20.34653              NA
+#> 3              NA              NA              NA              NA      272.827869        99.43069              NA
+#> 4              NA              NA              NA              NA       14.938525        30.79051              NA
+#> 5              NA              NA              NA              NA       42.295082        28.89328              NA
+#> 6              NA              NA              NA              NA       73.217213        60.90909              NA
+#>   HlyE_IgG_visit4 HlyE_IgG_visit5 HlyE_IgG_visit6 HlyE_IgG_visit7 LPS_IgA_visit1 LPS_IgA_visit2 LPS_IgA_visit3
+#> 1              NA              NA              NA              NA     310.728155      2.0400000             NA
+#> 2              NA              NA              NA              NA      31.699029      0.2380952             NA
+#> 3              NA              NA              NA              NA     109.757282      8.6904762             NA
+#> 4              NA              NA              NA              NA      58.786408     13.3200000             NA
+#> 5              NA              NA              NA              NA       2.281553      3.1200000             NA
+#> 6              NA              NA              NA              NA      79.466019     10.4400000             NA
+#>   LPS_IgA_visit4 LPS_IgA_visit5 LPS_IgA_visit6 LPS_IgA_visit7 LPS_IgG_visit1 LPS_IgG_visit2 LPS_IgG_visit3
+#> 1             NA             NA             NA             NA      228.08411       9.035088             NA
+#> 2             NA             NA             NA             NA       44.20561       2.030075             NA
+#> 3             NA             NA             NA             NA      348.50467      26.503759             NA
+#> 4             NA             NA             NA             NA      114.53271      28.421053             NA
+#> 5             NA             NA             NA             NA       30.00000      33.830409             NA
+#> 6             NA             NA             NA             NA       98.41121      21.140351             NA
+#>   LPS_IgG_visit4 LPS_IgG_visit5 LPS_IgG_visit6 LPS_IgG_visit7 MP_IgA_visit1 MP_IgA_visit2 MP_IgA_visit3 MP_IgA_visit4
+#> 1             NA             NA             NA             NA            NA            NA            NA            NA
+#> 2             NA             NA             NA             NA            NA            NA            NA            NA
+#> 3             NA             NA             NA             NA            NA            NA            NA            NA
+#> 4             NA             NA             NA             NA            NA            NA            NA            NA
+#> 5             NA             NA             NA             NA            NA            NA            NA            NA
+#> 6             NA             NA             NA             NA            NA            NA            NA            NA
+#>   MP_IgA_visit5 MP_IgA_visit6 MP_IgA_visit7 MP_IgG_visit1 MP_IgG_visit2 MP_IgG_visit3 MP_IgG_visit4 MP_IgG_visit5
+#> 1            NA            NA            NA            NA            NA            NA            NA            NA
+#> 2            NA            NA            NA            NA            NA            NA            NA            NA
+#> 3            NA            NA            NA            NA            NA            NA            NA            NA
+#> 4            NA            NA            NA            NA            NA            NA            NA            NA
+#> 5            NA            NA            NA            NA            NA            NA            NA            NA
+#> 6            NA            NA            NA            NA            NA            NA            NA            NA
+#>   MP_IgG_visit6 MP_IgG_visit7 Vi_IgG_visit1 Vi_IgG_visit2 Vi_IgG_visit3 Vi_IgG_visit4 Vi_IgG_visit5 Vi_IgG_visit6
+#> 1            NA            NA            NA            NA            NA            NA            NA            NA
+#> 2            NA            NA            NA            NA            NA            NA            NA            NA
+#> 3            NA            NA            NA            NA            NA            NA            NA            NA
+#> 4            NA            NA            NA            NA            NA            NA            NA            NA
+#> 5            NA            NA            NA            NA            NA            NA            NA            NA
+#> 6            NA            NA            NA            NA            NA            NA            NA            NA
+#>   Vi_IgG_visit7 TimeInDays_visit1 TimeInDays_visit2 TimeInDays_visit3 TimeInDays_visit4 TimeInDays_visit5
+#> 1            NA                 4               856                NA                NA                NA
+#> 2            NA                 4              1162                NA                NA                NA
+#> 3            NA                 5              1119                NA                NA                NA
+#> 4            NA                 4              1036                NA                NA                NA
+#> 5            NA                 2              1016                NA                NA                NA
+#> 6            NA                 3               984                NA                NA                NA
+#>   TimeInDays_visit6 TimeInDays_visit7
+#> 1                NA                NA
+#> 2                NA                NA
+#> 3                NA                NA
+#> 4                NA                NA
+#> 5                NA                NA
+#> 6                NA                NA
 ```
 
 First, we filter out individuals that did not have a third visit, for Typhi blood cultures, and separate individuals by age group.
-```{r}
+
+``` r
 typhoid_data <- typhoid_data_raw %>%
   filter(!is.na(TimeInDays_visit3),
          bldculres == "typhi") %>%
@@ -58,7 +114,8 @@ typhoid_data <- typhoid_data_raw %>%
 ```
 
 We then reformat the data into the correct format for `seropredictor` by renaming columns appropriately and removing unnecessary columns. Most importantly, we remove any rows if there are no IgG or IgA antibody titres for the LPS antigen or the HlyE antigen. 
-```{r}
+
+``` r
 longitudinal_data <- typhoid_data %>%
   pivot_longer(-c(index_id, age, Country, bldculres, Hospitalized, reinf_obs, age_range),
                names_to = c(".value", "visit"),
@@ -76,7 +133,8 @@ longitudinal_data <- typhoid_data %>%
 ```
 
 We follow the same procedure outlined by [Aiemjoy *et al.* (2022)](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext) to filter out individuals suspected of having a reinfection during the study period. That is, if antibody levels increased 3-fold, an individual was suspected as having a reinfection and removed.
-```{r}
+
+``` r
 reinf_ids <- longitudinal_data %>%
   group_by(ID) %>%
   arrange(ID, sample_time) %>%
@@ -90,7 +148,8 @@ longitudinal_data <- longitudinal_data %>%
 ```
 
 We can then create the two cohorts stratified by age.
-```{r}
+
+``` r
 longitudinal_data_5_yo <- longitudinal_data %>%
   filter(Country == "Bangladesh",
          age_range == "< 5 yo") %>%
@@ -103,7 +162,8 @@ longitudinal_data_5_15_yo <- longitudinal_data %>%
 ```
 
 After creating our longitudinal data that will be needed for informing antibody kinetics, we can then create data for TSI estimation.
-```{r}
+
+``` r
 TSI_data <- typhoid_data_raw %>%
   group_by(index_id) %>%
   filter(bldculres == "typhi") %>%
@@ -166,7 +226,8 @@ For the purposes of demonstrating this case study, we will move forward using th
 A key difference between this typhoid case study and the *P. falciparum* and simulated data case studies is that the typhoid data contains data for different antibody classes; IgG and IgA. We also have a very limited number of antigens to work with as there is only HlyE and LPS. Therefore, we use all the information available (both antibody classes and antigens) and do not select only certain antigens to use. 
 
 We chose our priors for our analysis, keeping in mind that the antibody titres in this dataset are measured in **optical density** from ELISAs. And instead of having a generic label such as "A1" (meaning antigen 1) as we did for the simulated data and *P. falciparum* data, we allocate prior values to specific antibody classes and antigens to avoid confusion for this case study.
-```{r}
+
+``` r
 chosen_priors <- list()
 
 chosen_priors$HlyE_IgG_dl_mean <- 250
@@ -198,7 +259,8 @@ chosen_priors$LPS_IgA_beta_SD <- 0.3
 ```
 
 As we did for the [*P. falciparum* case study](falciparum_case_study.html), we implement a leave-one-out approach for this case study to ensure that the individual we are estimating TSI is removed from the longitudinal data used to inform antibody kinetics. We also use a different function to prepare data for Stan, `prepare_stan_data_typhoid_data_TSI`, which performs the exact same way as the `prepare_stan_data_TSI` function used for the simulated and *P. falciparum* data, except this specifically labels antibody classes and antigens.
-```{r}
+
+``` r
 idx <- 1
 
 selected_id <- unique(TSI_data_5_15_yo$ID)[idx]
@@ -212,13 +274,31 @@ filtered_longitudinal_data <- longitudinal_data_5_15_yo %>%
 stan_data <- prepare_stan_data_typhoid_data_TSI(filtered_longitudinal_data, chosen_priors, selected_id, NA, filtered_TSI_data)
 
 head(stan_data)
+#> $HlyE_IgG_N
+#> [1] 286
+#> 
+#> $HlyE_IgA_N
+#> [1] 293
+#> 
+#> $LPS_IgG_N
+#> [1] 271
+#> 
+#> $LPS_IgA_N
+#> [1] 284
+#> 
+#> $K
+#> [1] 81
+#> 
+#> $N_tau
+#> [1] 81
 ```
 
 Another important distinction for this case study is that **the number of samples across the different antigens and antibody classes is not the same for each individual**. This is due to there being missing observations for individuals, which was not an issue for the simulated and *P. falciparum* data. 
 
 # Passing data to Stan and initialising model
 The last key things to specify are the number of chains and sampling parameters for your model run. Multiple chains are usually recommended to test convergence. We increase the value of `adapt_delta` to 0.95 and `max_treedepth` to 12 for sufficient sampling.
-```{r}
+
+``` r
 rstan_options(auto_write = FALSE, threads_per_chain = 1)
 n_chains <- 4
 n_cores <- n_chains
@@ -228,7 +308,8 @@ control_params <- list(adapt_delta = 0.95,
 ```
 
 The final step is to pass this data into the appropriate Stan file. Note that, for this case study, we are using a **lognormal likelihood**. We also set different starting points to estimate the TSI ($\alpha$) in the "init" argument. This is to ensure that we effectively explore possible TSI estimates and to test model convergence.
-```{r, eval = FALSE}
+
+``` r
 stan_fit <- rstan::stan(file = here("case_studies/typhoid_data/est_TSI_longitudinal/est_TSI_2_antigens_2_Ig_longitudinal.stan"),
                         data = stan_data,
                         iter = 30000,
@@ -249,7 +330,8 @@ For detailed information about the Stan code to get a better understanding of th
 As aforementioned, a significant difference for the typhoid data compared to the simulated or *P. falciparum* data is that there is not an equal number of samples across the antibody classes and antigens for each individual. Given this, we need to handle the data differently. First, we need to specify varying lengths of vectors for the antibody titres and corresponding sample times for each antibody class and antigen.
 
 ## Data block
-```{stan, output.var = "data", eval=FALSE}
+
+``` stan
 data {
   int<lower=0> HlyE_IgG_N; // number of total data points for IgG antibody 
   // titres to HlyE antigen
@@ -340,7 +422,8 @@ data {
 
 ## Model block
 Another key difference, in the model block, is that we need to specify a different half-life of the IgA antibodies to the IgG antibodies. For the simulated data and *P. falciparum* cases studies we only deal with IgG antibodies. The other change is that we need separate loops to calculate the model-predicted antibody titres for each antibody class/antigen given there is a differing length of observations between them.
-```{stan, output.var = "model", eval=FALSE}
+
+``` stan
 model {
   // hyperpriors for IgG antibody titres to HlyE
   HlyE_IgG_rho_mu ~ beta(8, 2);
@@ -422,7 +505,6 @@ model {
     vector[HlyE_IgA_size_data[i]] HlyE_IgA_pred_ab = HlyE_IgA_A_0[i]*exp(-HlyE_IgA_r_l[i]*HlyE_IgA_time_seg);
     vector[LPS_IgA_size_data[i]] LPS_IgA_pred_ab = LPS_IgA_A_0[i]*exp(-LPS_IgA_r_l[i]*LPS_IgA_time_seg);
 
-
     for (j in 1:num_elements(HlyE_IgG_time_seg)) { // calculate the
     // model-predicted antibody titres for IgG titres to HlyE
       HlyE_IgG_pred_ab[j] += biphasic_model(HlyE_IgG_r_a[i], HlyE_IgG_r_s[i], HlyE_IgG_r_l[i], HlyE_IgG_A_0[i], HlyE_IgG_beta[i], HlyE_IgG_rho[i], HlyE_IgG_time_seg[j], taus[i]);
@@ -481,29 +563,39 @@ model {
 
 # Modelling results
 First, we check the diagnostics of the model fit to ensure adequate effective sample size and convergence across the four chains. 
-```{r, echo = FALSE}
-load(here("case_studies/typhoid_data/est_TSI_longitudinal/results/indx107_longitudinal_TSI_model_fit.rds"))
-```
 
-```{r}
+
+
+``` r
 model_diagnostics <- stan_diagnostics(stan_fit)
+#> The maximum sampling time (including warmup) for a chain was 26.54 minutes
+#> The largest Rhat value was 1 and the smallest ESS was 1374.48
 ```
 
 After checking diagnostics, we can examine how accurately `seropredictor` recovered the TSI for the two sample times for the selected individual. As we can see, the median posterior estimate for each sample is quite close to the true TSI and the true TSI is within the 95% credible intervals.
-```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
+
+``` r
 model_posteriors <- rstan::extract(stan_fit)
 
 # True TSI:
 filtered_TSI_data$sample_time
+#> [1]  30 188
 
 # Mean TSI for each sample:
 colMeans(model_posteriors$pred_TSI)
+#> [1]  79.34319 237.34319
 
 # Median TSI for each sample:
 matrixStats::colMedians(model_posteriors$pred_TSI)
+#> [1]  52.60803 210.60803
 
 # 95% credible interval for each sample: 
 apply(model_posteriors$pred_TSI, 2, bayestestR::ci)
+#> [[1]]
+#> 95% ETI: [15.98, 287.66]
+#> 
+#> [[2]]
+#> 95% ETI: [173.98, 445.66]
 
 model_posteriors$pred_TSI %>%
   as.data.frame() %>%
@@ -529,6 +621,11 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
+<div class="figure">
+<img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="plot of chunk unnamed-chunk-17" width="90%" />
+<p class="caption">plot of chunk unnamed-chunk-17</p>
+</div>
+
 # Examining results for entire cohort of primary infected individuals
 We completed the modelling process outlined above for the 67 eligible individuals to estimate TSI for across three different prior scenarios for the TSI:
 
@@ -538,21 +635,27 @@ We completed the modelling process outlined above for the 67 eligible individual
 
 creating a very large data frame that contained each posterior estimate for $\alpha$ for each individual across the different prior analyses.
 
-```{r, echo = FALSE}
-load(here("case_studies/typhoid_data/est_TSI_longitudinal/results/typhoid_longitudinal_TSI_estimates.rds"))
 
-typhoid_longitudinal_TSI_estimates <- typhoid_longitudinal_TSI_estimates %>% 
-  rename("alpha" = "delta") %>% 
-  filter(data == "Typhoid (5-15 y.o.)")
-```
 
-```{r}
+
+``` r
 head(typhoid_longitudinal_TSI_estimates)
+#> # A tibble: 6 × 5
+#> # Groups:   ID [1]
+#>   alpha ID      analysis     data                sample_time
+#>   <dbl> <chr>   <chr>        <chr>                     <int>
+#> 1  116. indx107 Normal prior Typhoid (5-15 y.o.)          94
+#> 2  210. indx107 Normal prior Typhoid (5-15 y.o.)         188
+#> 3  131. indx107 Normal prior Typhoid (5-15 y.o.)          94
+#> 4  225. indx107 Normal prior Typhoid (5-15 y.o.)         188
+#> 5  234. indx107 Normal prior Typhoid (5-15 y.o.)          94
+#> 6  328. indx107 Normal prior Typhoid (5-15 y.o.)         188
 ```
 
 ## Accuracy in estimating TSI 
 We can then assess, across the cohort of individuals, how close the median estimated TSI is to the true TSI. As we can see, the use of the gamma prior leads to improved accuracy in recovering TSI compared to the use of the uninformative prior.
-```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
+
+``` r
 typhoid_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha)) %>% 
@@ -596,10 +699,15 @@ typhoid_longitudinal_TSI_estimates %>%
         plot.tag = element_text(size = 20, face = "bold"),
         panel.spacing.x = unit(5, "mm")) +
   facet_grid(data ~ analysis)
-
 ```
+
+<div class="figure">
+<img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="plot of chunk unnamed-chunk-20" width="95%" />
+<p class="caption">plot of chunk unnamed-chunk-20</p>
+</div>
 We can also calculate the continuous ranked probability score (CRPS) and the bias to better understand the performance of `seropredictor` in recovering TSI. These metrics indicate that error and bias in the recovery of TSI reduces with the use of the gamma prior compared to the uninformative prior.
-```{r}
+
+``` r
 # continuous ranked probability score
 typhoid_longitudinal_TSI_estimates %>% 
   mutate(TSI_class = cut(sample_time,
@@ -617,6 +725,15 @@ typhoid_longitudinal_TSI_estimates %>%
   ) %>% 
   ungroup() %>% 
   arrange(crps)
+#> # A tibble: 6 × 3
+#>   TSI_class    analysis             crps
+#>   <fct>        <chr>               <dbl>
+#> 1 >= 12 months Gamma prior          25.6
+#> 2 < 12 months  Gamma prior          28.8
+#> 3 >= 12 months Normal prior         36.0
+#> 4 < 12 months  Normal prior         42.2
+#> 5 >= 12 months Uninformative prior  49.1
+#> 6 < 12 months  Uninformative prior  59.7
 
 # bias score
 typhoid_longitudinal_TSI_estimates %>% 
@@ -633,11 +750,21 @@ typhoid_longitudinal_TSI_estimates %>%
     bias = mean(bias)
   ) %>% 
   arrange(bias)
+#> # A tibble: 6 × 3
+#>   TSI_class    analysis             bias
+#>   <fct>        <chr>               <dbl>
+#> 1 < 12 months  Gamma prior         0.248
+#> 2 < 12 months  Normal prior        0.274
+#> 3 < 12 months  Uninformative prior 0.303
+#> 4 >= 12 months Gamma prior         0.365
+#> 5 >= 12 months Normal prior        0.385
+#> 6 >= 12 months Uninformative prior 0.417
 ```
 
 ## Relationship between TSI and uncertainty
 We can also see that there is a relationship with uncertainty in TSI estimates increasing as the median estimated TSI increases. 
-```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
+
+``` r
 typhoid_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha),
@@ -664,8 +791,12 @@ typhoid_longitudinal_TSI_estimates %>%
         panel.grid.minor=element_blank(),
         plot.tag = element_text(size = 20, face = "bold"),
         panel.spacing.x = unit(5, "mm"))
-
 ```
+
+<div class="figure">
+<img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="plot of chunk unnamed-chunk-22" width="95%" />
+<p class="caption">plot of chunk unnamed-chunk-22</p>
+</div>
 
 
 

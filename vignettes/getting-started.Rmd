@@ -13,7 +13,7 @@ editor_options:
     wrap: 72
 ---
 
-```{css, echo = FALSE}
+<style type="text/css">
 body .main-content {
   max-width: 4000px !important;
   width: 4000px !important;
@@ -23,15 +23,10 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
-```
+</style>
 
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
+
 
 # Vignette outline
 
@@ -52,11 +47,7 @@ are:
 A separate vignette article is provided for each approach listed above
 to give detailed instructions and guide users for their own analysis.
 
-```{r setup, include = FALSE}
-# devtools::document()
-library(seropredictor)
-install_packages()
-```
+
 
 # Data format
 
@@ -87,23 +78,24 @@ the following columns:
     antigen. E.g., "spike", "RBD", "NP" would be columns 4-6. An example
     is shown below:
 
-```{r, echo = FALSE}
-longitudinal_data <- data.frame(ID = rep(1:5, c(6,5,4,8,3)),
-                                sample_time = c(0, sort(sample(0:150, 5, replace = FALSE)),
-                                                0, sort(sample(0:150, 4, replace = FALSE)),
-                                                0, sort(sample(0:150, 3, replace = FALSE)),
-                                                0, sort(sample(0:150, 7, replace = FALSE)),
-                                                0, sort(sample(0:150, 2, replace = FALSE))),
-                                exposure_time = c(0, 50, rep(NA, 4),
-                                                  0, rep(NA, 4),
-                                                  0, 100, rep(NA, 2),
-                                                  0, rep(NA, 7),
-                                                  0, rep(NA, 2)),
-                                antigen_1 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3),
-                                antigen_2 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3),
-                                antigen_3 = rlnorm(sum(c(6,5,4,8,3)), meanlog = log(10000), sdlog = 0.3))
 
-head(longitudinal_data, n = 15)
+```
+#>    ID sample_time exposure_time antigen_1 antigen_2 antigen_3
+#> 1   1           0             0 15535.453  5557.466 13334.722
+#> 2   1          80            50  7627.524  9275.777 14842.781
+#> 3   1         101            NA 10377.523 11606.078  5502.686
+#> 4   1         107            NA  9585.267 11416.747 10527.450
+#> 5   1         109            NA  8737.044  8671.440 11216.023
+#> 6   1         123            NA  8611.276  6835.108  7846.801
+#> 7   2           0             0  8459.859 15414.296  6638.642
+#> 8   2          51            NA  8232.652 13403.898 22493.137
+#> 9   2          79            NA  9351.359  7985.011  8423.011
+#> 10  2         106            NA 15826.163 13045.013 10284.602
+#> 11  2         126            NA  8395.351  5015.845  9091.467
+#> 12  3           0             0  9756.275 11970.545 10817.220
+#> 13  3          36           100 14061.555 13666.643 12062.113
+#> 14  3         100            NA 14095.496  9545.729  8219.115
+#> 15  3         148            NA 13006.762  9652.064 15770.084
 ```
 
 If taking approach (2) or (3), additional data is also required for each
@@ -112,18 +104,15 @@ time-since-infection for. There can either be a single sample (cross-sectional) 
 expected to be the similar to that of the longitudinal data, just with
 the removal of the `exposure_time` column, as per below:
 
-```{r, echo = FALSE}
-cross_sec_data <- data.frame(ID = rep(1:5, c(2,1,2,1,2)),
-                                sample_time = c(sort(sample(20:150, 2, replace = FALSE)),
-                                                sort(sample(20:150, 1, replace = FALSE)),
-                                                sort(sample(20:150, 2, replace = FALSE)),
-                                                sort(sample(20:150, 1, replace = FALSE)),
-                                                sort(sample(20:150, 2, replace = FALSE))),
-                                antigen_1 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3),
-                                antigen_2 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3),
-                                antigen_3 = rlnorm(sum(c(2,1,2,1,2)), meanlog = log(10000), sdlog = 0.3))
 
-head(cross_sec_data)
+```
+#>   ID sample_time antigen_1 antigen_2 antigen_3
+#> 1  1         117 10539.778 10926.740  9641.433
+#> 2  1         141 16246.169  9401.642  8747.352
+#> 3  2         147 11903.804 10061.892  9453.179
+#> 4  3          63  9239.959 10808.319 10767.392
+#> 5  3         115 13660.488  8499.578 10256.108
+#> 6  4         138  8369.518 13993.555 10224.749
 ```
 
 If the sample time of the sample is unknown and the user is not looking

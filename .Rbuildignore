@@ -7,3 +7,5 @@
 ^pkgdown$
 ^\.github$
 ^README\.Rmd$
+precompute.R
+^vignettes/.*\.orig$

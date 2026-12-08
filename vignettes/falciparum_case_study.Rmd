@@ -10,7 +10,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{css, echo = FALSE}
+<style type="text/css">
 body .main-content {
   max-width: 4000px !important;
   width: 4000px !important;
@@ -20,21 +20,12 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
-```
+</style>
 
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
 
-```{r setup, include = FALSE}
-# devtools::document()
-library(seropredictor)
-install_packages()
-```
+
+
 
 # Introduction
 This vignette demonstrates the application of `seropredictor` to a publicly available dataset published by [Yman *et al.* (2022)](https://www.nature.com/articles/s41467-021-27863-8) of adult travellers infected with *Plasmodium falciparum*. The objective of the case study is to test the performance of `seropredictor` in recovering time-since-infection (TSI) based on randomly selecting two sample times for each individual to treat as "unknown". Files related to this case study can be found in **case_studies/falciparum_data/**. First, we must ensure our data is in the correct format.
@@ -43,12 +34,22 @@ This vignette demonstrates the application of `seropredictor` to a publicly avai
 ## Formatting data appropriately
 The dataset downloaded from the [Yman *et al.* (2022)](https://www.nature.com/articles/s41467-021-27863-8) is in the long-format. 
 
-```{r, warning = FALSE}
+
+``` r
 falciparum_data <- read_excel(here("case_studies/falciparum_data/data/yman_falciparum_data.xlsx"))
 
 falciparum_data %>% 
   select(study_idn, exposure, antigen, t_d, MFI, log_MFI) %>% 
   head()
+#> # A tibble: 6 × 6
+#>   study_idn exposure           antigen   t_d MFI                log_MFI           
+#>   <chr>     <chr>              <chr>   <dbl> <chr>              <chr>             
+#> 1 trav_2    Previously exposed AARP       41 291.0000000000001  5.673323267171493 
+#> 2 trav_2    Previously exposed AMA1       41 56145.95958202235  10.93571          
+#> 3 trav_2    Previously exposed ASP        41 17067.088291841334 9.744907226654414 
+#> 4 trav_2    Previously exposed CLAG3.2    41 2029.6846337479465 7.615635707133808 
+#> 5 trav_2    Previously exposed EBA140     41 1679.5520438814158 7.426282396295617 
+#> 6 trav_2    Previously exposed EBA175     41 39946.351161120416 10.595292611882195
 ```
 
 It also contains three exposure types: 
@@ -60,7 +61,8 @@ It also contains three exposure types:
 We need to separate each of these exposure types. We will use the negative controls to help inform our prior for pre-existing antibody levels ($\mathrm{A}_0$) and model the primary infected and previously exposed cohorts separately. Given we need each antigen to have its own column, we need to convert the data into a wide-format. 
 
 First, we separate the different cohorts. For the negative controls, we don't mind if individuals only have a single sample. For the primary infected and previously exposed cohorts, we need individuals to have more than one sample to get reliable estimates of antibody kinetics and to test the performance of TSI estimation when using multiple samples.
-```{r}
+
+``` r
 # Separate the negative controls
 neg_controls <- falciparum_data %>%
   filter(exposure == "Neg. control")
@@ -84,7 +86,8 @@ prev_exp <- falciparum_data %>%
 ```
 
 After separating the cohorts, we convert the data for the primary infected and previously exposed cohorts into the appropriate wide-format for Stan later.
-```{r}
+
+``` r
 # Format primary infected cohort data as needed for modelling
 prim_inf <- prim_inf %>%
   select(study_idn, t_d, antigen, MFI) %>% # select relevant columns
@@ -122,12 +125,30 @@ prev_exp <- prev_exp %>%
 
 
 head(prim_inf)
+#> # A tibble: 6 × 114
+#> # Groups:   ID [2]
+#>   ID      sample_time exposure_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1
+#>   <chr>         <dbl>         <dbl> <dbl>  <dbl>  <dbl>   <dbl>  <dbl>  <dbl>  <dbl>      <dbl>  <dbl> <dbl>  <dbl>
+#> 1 trav_11          23             0 425.  56146. 56146.   2519.   576. 51662.  2887.     11558. 51937. 5357. 53560.
+#> 2 trav_11          85            NA   8.5 56146. 18319.   2615.   220. 16635.  1284.      4428. 17586. 5142. 56146.
+#> 3 trav_11         184            NA 153   50881.  8627.   1654.   168.  5045.   918.      4019. 13107. 2795. 56146.
+#> 4 trav_11         361            NA 342.  22579.  7076.   1914.   173.  3166.  1080.      3273. 10503. 2321. 29660.
+#> 5 trav_12           0             0 187    5929.  4809.   1585.   212.  1997.  1028.      1717.  5002. 1768.  2249.
+#> 6 trav_12          13            NA 110.  11581. 56146.   2452.   378.  3385.  1097.      2606. 56146. 3317.  5616.
+#> # ℹ 100 more variables: MSP10 <dbl>, MSP11 <dbl>, MSP1_19 <dbl>, MSP1_Block2_3D7_full <dbl>,
+#> #   MSP1_Block2_3D7_repeat <dbl>, MSP1_Block2_K1_flank <dbl>, MSP1_Block2_MAD20_full <dbl>,
+#> #   MSP1_Block2_MAD20_repeat <dbl>, MSP1_Block2_PaloAlto_repeat <dbl>, MSP1_Block2_R033 <dbl>,
+#> #   MSP1_Block2_Wellcome_full <dbl>, MSP1_Block2_Wellcome_repeat <dbl>, MSP2 <dbl>, MSP2_CH15019DBL2 <dbl>,
+#> #   MSP2_CHO <dbl>, MSP2_DD2 <dbl>, MSP3 <dbl>, MSP3.5 <dbl>, MSP3.6 <dbl>, MSP3_3D7 <dbl>, MSP3_K1 <dbl>, MSP4 <dbl>,
+#> #   MSP5 <dbl>, MSP6 <dbl>, MSP7 <dbl>, MSP8 <dbl>, MSP9 <dbl>, MSPDBL2_C_terminal <dbl>, MSPDBL2_N_terminal <dbl>,
+#> #   MSPDBL_C_terminal <dbl>, MSPDBL_N_terminal <dbl>, MSRP1 <dbl>, MSRP2 <dbl>, MSRP3 <dbl>, MSRP4 <dbl>, …
 ```
 
 Note that for our analysis we use the observed **MFI antibody titres** not **log-transformed MFI**. This is because we will be using a **lognormal distribution for our likelihood** for the model-predicted antibody titres.
 
 We then created separate datasets with the randomly selected sample times for the individuals we estimated TSI for. We ensured that we had two sample times greater than 14 days for each individual. If an individual did not have two sample times greater than 14 days, we did not estimate the TSI for them.
-```{r}
+
+``` r
 set.seed(4568)
 
 prim_inf_TSI_data <- prim_inf %>%
@@ -145,6 +166,23 @@ prev_exp_TSI_data <- prev_exp %>%
   select(-exposure_time)
 
 head(prim_inf_TSI_data)
+#> # A tibble: 6 × 113
+#> # Groups:   ID [3]
+#>   ID      sample_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1  MSP10  MSP11
+#>   <chr>         <dbl> <dbl>  <dbl>  <dbl>   <dbl>  <dbl>  <dbl>  <dbl>      <dbl>  <dbl> <dbl>  <dbl>  <dbl>  <dbl>
+#> 1 trav_11         184  153  50881.  8627.   1654.  168.   5045.   918.      4019. 13107. 2795. 56146. 17230.  6248.
+#> 2 trav_11         361  342. 22579.  7076.   1914.  173.   3166.  1080.      3273. 10503. 2321. 29660. 15354.  4499.
+#> 3 trav_21          91  185.  4624.  5106.   1441.  110.   1164.   789.      1573. 18393. 1600.  5782.  8355.  3402.
+#> 4 trav_21          32  392   5260.  8931.   1293.  161.   1234.   763.      1250. 54889. 1226.  9406. 24532.  7845.
+#> 5 trav_28          89  142.  6200. 21830.   2287.  184.   1335.   852.      2019. 56146. 1728.  7166. 56146. 14296.
+#> 6 trav_28         395  134.  4879.  3427.   1707.   46.0  1212.  1126.      1874.  4050. 1553.  4692.  5843.  5836.
+#> # ℹ 98 more variables: MSP1_19 <dbl>, MSP1_Block2_3D7_full <dbl>, MSP1_Block2_3D7_repeat <dbl>,
+#> #   MSP1_Block2_K1_flank <dbl>, MSP1_Block2_MAD20_full <dbl>, MSP1_Block2_MAD20_repeat <dbl>,
+#> #   MSP1_Block2_PaloAlto_repeat <dbl>, MSP1_Block2_R033 <dbl>, MSP1_Block2_Wellcome_full <dbl>,
+#> #   MSP1_Block2_Wellcome_repeat <dbl>, MSP2 <dbl>, MSP2_CH15019DBL2 <dbl>, MSP2_CHO <dbl>, MSP2_DD2 <dbl>, MSP3 <dbl>,
+#> #   MSP3.5 <dbl>, MSP3.6 <dbl>, MSP3_3D7 <dbl>, MSP3_K1 <dbl>, MSP4 <dbl>, MSP5 <dbl>, MSP6 <dbl>, MSP7 <dbl>,
+#> #   MSP8 <dbl>, MSP9 <dbl>, MSPDBL2_C_terminal <dbl>, MSPDBL2_N_terminal <dbl>, MSPDBL_C_terminal <dbl>,
+#> #   MSPDBL_N_terminal <dbl>, MSRP1 <dbl>, MSRP2 <dbl>, MSRP3 <dbl>, MSRP4 <dbl>, MSRP5 <dbl>, MTRAP <dbl>, …
 ```
 
 ## Preparing data for Stan 
@@ -152,13 +190,15 @@ For the purposes of illustrating the preparation of data for Stan, we will move 
 
 Our results indicated that the use of the antibody response to the eight antigens PFSEA1, PTEX150, MSP1_19, MSP10, ASP, MSRP4, AMA1, PF10_0166 led to the best performance in TSI recovery for the primary infected cohort. We will use those antigens for this case study.
 
-```{r}
+
+``` r
 selected_antigens <- c("PFSEA1", "PTEX150", "MSP1_19", "MSP10", "ASP", "MSRP4", "AMA1", "PF10_0166")
 no_antigens <- length(selected_antigens)
 ```
 
 We use the **negative controls** to guide the choice of prior mean for $\mathrm{A}_0$ for each antigen. Note that, unlike for the [simulated case study](est-TSI-longitudinal.html), and the user provided scripts in **user_scripts/**, we do not provide prior information for $d_L$ and $\beta$ through R into Stan but set priors directly in Stan for simplicity given the large number of antigens for this case study.
-```{r}
+
+``` r
 chosen_priors <- list()
 
 for (i in 1:no_antigens) {
@@ -171,7 +211,8 @@ for (i in 1:no_antigens) {
 
 A key distinction for this case study is that we need to **remove the individual we estimate TSI for from the longitudinal data used to inform antibody kinetics**. This is because we need to perform a leave-one-out approach given we do not have separate datasets for individuals used to inform antibody kinetics and individuals to estimate TSI for, like we created for the simulated data. If you think of it in a "train" and "test" perspective, we cannot "train" (inform antibody kinetics) and "test" (estimate TSI) with the same individual.
 
-```{r} 
+
+``` r
 idx <- 1 # select individual
 
 selected_id <- unique(prim_inf_TSI_data$ID)[idx] # select individual to estimate TSI for
@@ -189,7 +230,8 @@ stan_data <- prepare_stan_data_TSI(filtered_LD, selected_antigens, no_antigens, 
 
 # Passing data to Stan and initialising model
 The last key things to specify are the number of chains and sampling parameters for your model run. Multiple chains are usually recommended to test convergence. By default `adapt_delta = 0.8` and `max_treedepth = 10` should be sufficient unless there are convergence issues or divergent transitions. To get a better understanding of this, please consult [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html). 
-```{r}
+
+``` r
 rstan_options(auto_write = FALSE, threads_per_chain = 1)
 n_chains <- 4
 n_cores <- n_chains
@@ -199,7 +241,8 @@ control_params <- list(adapt_delta = 0.8,
 ```
 
 The final step is to pass this data into the appropriate Stan file. Note that the correct file will automatically be called based on the number of antigens passed in. Also note that, for this case study we are using a **lognormal likelihood**. We also set different starting points to estimate the TSI ($\alpha$) in the "init" argument. This is to ensure that we effectively explore possible TSI estimates and to test model convergence.
-```{r, eval = FALSE}
+
+``` r
 stan_fit <- rstan::stan(file = here(paste0("case_studies/falciparum_data/est_TSI_longitudinal/Pf_TSI_modelling_", no_antigens, "_antigens.stan")),
                         data = stan_data,
                         iter = 30000,
@@ -225,29 +268,39 @@ Stan files used for this case study are available in the **case_studies/falcipar
 
 # Modelling results
 First, we check the diagnostics of the model fit to ensure adequate effective sample size and convergence across the four chains. 
-```{r, echo = FALSE}
-load(here("case_studies/falciparum_data/est_TSI_longitudinal/results/prim_inf_8_antigens_trav_11_fit.rds"))
-```
 
-```{r}
+
+
+``` r
 model_diagnostics <- stan_diagnostics(stan_fit)
+#> The maximum sampling time (including warmup) for a chain was 9.31 minutes
+#> The largest Rhat value was 1 and the smallest ESS was 8905.33
 ```
 
 After checking diagnostics, we can examine how accurately `seropredictor` recovered the TSI for the two sample times for the selected individual. As we can see, the median posterior estimate for each sample is quite close to the true TSI and the true TSI is within the 95% credible intervals.
-```{r, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
+
+``` r
 model_posteriors <- rstan::extract(stan_fit)
 
 # True TSI:
 filtered_TSI_data$sample_time
+#> [1] 184 361
 
 # Mean TSI for each sample:
 colMeans(model_posteriors$pred_TSI)
+#> [1] 210.45 387.45
 
 # Median TSI for each sample:
 matrixStats::colMedians(model_posteriors$pred_TSI)
+#> [1] 198.2518 375.2518
 
 # 95% credible interval for each sample: 
 apply(model_posteriors$pred_TSI, 2, bayestestR::ci)
+#> [[1]]
+#> 95% ETI: [72.98, 416.99]
+#> 
+#> [[2]]
+#> 95% ETI: [249.98, 593.99]
 
 model_posteriors$pred_TSI %>%
   as.data.frame() %>%
@@ -273,6 +326,11 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
+<div class="figure">
+<img src="falciparum_case_study-figures/unnamed-chunk-14-1.png" alt="plot of chunk unnamed-chunk-14" width="90%" />
+<p class="caption">plot of chunk unnamed-chunk-14</p>
+</div>
+
 # Examining results for entire cohort of primary infected individuals
 We completed the modelling process outlined above for the 14 eligible individuals to estimate TSI for across three different prior scenarios for the TSI:
 
@@ -282,20 +340,26 @@ We completed the modelling process outlined above for the 14 eligible individual
 
 creating a very large data frame that contained each posterior estimate for $\alpha$ for each individual across the different prior analyses.
 
-```{r, echo = FALSE}
-load(here("case_studies/falciparum_data/est_TSI_longitudinal/results/prim_inf_longitudinal_TSI_estimates.rds"))
 
-prim_inf_longitudinal_TSI_estimates <- prim_inf_longitudinal_TSI_estimates %>% 
-  rename("alpha" = "delta") %>% 
-  mutate(data = "Pf primary infected")
-```
 
-```{r}
+
+``` r
 head(prim_inf_longitudinal_TSI_estimates)
+#> # A tibble: 6 × 5
+#> # Groups:   ID, analysis, data [1]
+#>   alpha ID      analysis            data                sample_time
+#>   <dbl> <chr>   <chr>               <chr>                     <int>
+#> 1  269. trav_11 Uninformative prior Pf primary infected         184
+#> 2  446. trav_11 Uninformative prior Pf primary infected         361
+#> 3  283. trav_11 Uninformative prior Pf primary infected         184
+#> 4  460. trav_11 Uninformative prior Pf primary infected         361
+#> 5  341. trav_11 Uninformative prior Pf primary infected         184
+#> 6  518. trav_11 Uninformative prior Pf primary infected         361
 ```
 ## Accuracy in estimating TSI 
 We can then assess, across the cohort of individuals, how close the median estimated TSI is to the true TSI. As we can see, the use of the gamma prior leads to improved accuracy in recovering TSI compared to the use of the uninformative prior.
-```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
+
+``` r
 prim_inf_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha)) %>% 
@@ -339,10 +403,15 @@ prim_inf_longitudinal_TSI_estimates %>%
         plot.tag = element_text(size = 20, face = "bold"),
         panel.spacing.x = unit(5, "mm")) +
   facet_grid(data ~ analysis)
-
 ```
+
+<div class="figure">
+<img src="falciparum_case_study-figures/unnamed-chunk-17-1.png" alt="plot of chunk unnamed-chunk-17" width="95%" />
+<p class="caption">plot of chunk unnamed-chunk-17</p>
+</div>
 We can also calculate the continuous ranked probability score (CRPS) and the bias to better understand the performance of `seropredictor` in recovering TSI. These metrics indicate that error in the recovery of TSI reduces with the use of the gamma prior compared to the uninformative prior. However, there is higher bias in TSI estimates with the use of the gamma prior.
-```{r}
+
+``` r
 # continuous ranked probability score
 prim_inf_longitudinal_TSI_estimates %>% 
   mutate(TSI_class = cut(sample_time,
@@ -360,6 +429,15 @@ prim_inf_longitudinal_TSI_estimates %>%
   ) %>% 
   ungroup() %>% 
   arrange(crps)
+#> # A tibble: 6 × 3
+#>   TSI_class    analysis             crps
+#>   <fct>        <chr>               <dbl>
+#> 1 < 12 months  Gamma prior          16.2
+#> 2 < 12 months  Normal prior         17.8
+#> 3 < 12 months  Uninformative prior  19.9
+#> 4 >= 12 months Gamma prior          28.3
+#> 5 >= 12 months Normal prior         34.7
+#> 6 >= 12 months Uninformative prior  37.5
 
 # bias score
 prim_inf_longitudinal_TSI_estimates %>% 
@@ -376,10 +454,20 @@ prim_inf_longitudinal_TSI_estimates %>%
     bias = mean(bias)
   ) %>% 
   arrange(bias)
+#> # A tibble: 6 × 3
+#>   TSI_class    analysis                bias
+#>   <fct>        <chr>                  <dbl>
+#> 1 < 12 months  Gamma prior         -0.0456 
+#> 2 < 12 months  Normal prior        -0.0156 
+#> 3 < 12 months  Uninformative prior  0.00920
+#> 4 >= 12 months Uninformative prior  0.369  
+#> 5 >= 12 months Normal prior         0.370  
+#> 6 >= 12 months Gamma prior          0.426
 ```
 ## Relationship between TSI and uncertainty
 We can also see that there is a relationship with uncertainty in TSI estimates increasing as the median estimated TSI increases. 
-```{r, fig.width=13, fig.height=7, out.width="95%", dpi = 300}
+
+``` r
 prim_inf_longitudinal_TSI_estimates %>% 
   group_by(ID, analysis, sample_time, data) %>% 
   reframe(med = median(alpha),
@@ -406,8 +494,12 @@ prim_inf_longitudinal_TSI_estimates %>%
         panel.grid.minor=element_blank(),
         plot.tag = element_text(size = 20, face = "bold"),
         panel.spacing.x = unit(5, "mm"))
-
 ```
+
+<div class="figure">
+<img src="falciparum_case_study-figures/unnamed-chunk-19-1.png" alt="plot of chunk unnamed-chunk-19" width="95%" />
+<p class="caption">plot of chunk unnamed-chunk-19</p>
+</div>
 
 
 
