@@ -1,0 +1,36 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# seropredictor
+
+<img src="seropredictor-icon.png" align="right" width="250" alt="seropredictor logo">
+
+
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+`seropredictor` provides a hierarchical Bayesian framework within Stan for the inference of antibody kinetics and time-since-infection from serological data. One or more serological samples can be used for inference, and the antibody response to multiple antigens can also be used. Further details on the package are available in [link to manuscript].
+
+## How to install the package nstallation
+
+You can install the development version of seropredictor from [GitHub](https://github.com/felbongiovanni/seropredictor) with:
+
+``` r
+# install.packages("pak")
+pak::pak("felbongiovanni/seropredictor")
+```
+
+
