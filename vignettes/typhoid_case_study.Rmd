@@ -621,10 +621,7 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="plot of chunk unnamed-chunk-17" width="90%" />
-<p class="caption">plot of chunk unnamed-chunk-17</p>
-</div>
+<img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="" width="90%" />
 
 # Examining results for entire cohort of primary infected individuals
 We completed the modelling process outlined above for the 67 eligible individuals to estimate TSI for across three different prior scenarios for the TSI:
@@ -701,10 +698,7 @@ typhoid_longitudinal_TSI_estimates %>%
   facet_grid(data ~ analysis)
 ```
 
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="plot of chunk unnamed-chunk-20" width="95%" />
-<p class="caption">plot of chunk unnamed-chunk-20</p>
-</div>
+<img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="" width="95%" />
 We can also calculate the continuous ranked probability score (CRPS) and the bias to better understand the performance of `seropredictor` in recovering TSI. These metrics indicate that error and bias in the recovery of TSI reduces with the use of the gamma prior compared to the uninformative prior.
 
 ``` r
@@ -793,10 +787,7 @@ typhoid_longitudinal_TSI_estimates %>%
         panel.spacing.x = unit(5, "mm"))
 ```
 
-<div class="figure">
-<img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="plot of chunk unnamed-chunk-22" width="95%" />
-<p class="caption">plot of chunk unnamed-chunk-22</p>
-</div>
+<img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="" width="95%" />
 
 
 

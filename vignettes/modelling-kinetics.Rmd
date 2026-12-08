@@ -546,10 +546,7 @@ Chain convergence can also be examined visually by plotting the traceplot for ce
 traceplot(stan_fit, pars = c("A1_dl_mu", "A2_dl_mu", "rate"))
 ```
 
-<div class="figure">
-<img src="modelling-kinetics-figures/unnamed-chunk-20-1.png" alt="plot of chunk unnamed-chunk-20" width="90%" />
-<p class="caption">plot of chunk unnamed-chunk-20</p>
-</div>
+<img src="modelling-kinetics-figures/unnamed-chunk-20-1.png" alt="" width="90%" />
 
 ## Correlation between parameters
 Correlations between parameter estimates can also be examined visually with the `pairs` function. This will help to understand if the value of one parameter impacts the estimation of another and identify relationships between parameters within the model. 
@@ -558,10 +555,7 @@ Correlations between parameter estimates can also be examined visually with the 
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
-<div class="figure">
-<img src="modelling-kinetics-figures/unnamed-chunk-21-1.png" alt="plot of chunk unnamed-chunk-21" width="90%" />
-<p class="caption">plot of chunk unnamed-chunk-21</p>
-</div>
+<img src="modelling-kinetics-figures/unnamed-chunk-21-1.png" alt="" width="90%" />
 ## Extra diagnostic measures
 More extensive diagnostic measures and investigation can be conducted with packages such a `bayesplot`, which can provide information about divergent transitions and sample acceptance criteria. More details can be found [here](https://mc-stan.org/bayesplot/articles/visual-mcmc-diagnostics.html#energy-and-bayesian-fraction-of-missing-information). Given these are complex diagnostic measures that should not be required for simple troubleshooting/diagnostic checks, we will not go into detail about them.
 
@@ -611,10 +605,7 @@ marginal_distributions(model_posteriors,
                        file_name)
 ```
 
-<div class="figure">
-<img src="../case_studies/simulated_data/results/plots/marginal_dist_pop_dl.png" alt="plot of chunk unnamed-chunk-25" width="90%" />
-<p class="caption">plot of chunk unnamed-chunk-25</p>
-</div>
+<img src="../case_studies/simulated_data/results/plots/marginal_dist_pop_dl.png" alt="" width="90%" />
 
 Instead of visualising, you can also obtain the important summary statistics with some simple functions.
 

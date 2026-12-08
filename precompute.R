@@ -7,7 +7,7 @@ knit_one <- function(f) {
   on.exit(setwd(old))
   name <- sub("\\.Rmd\\.orig$", "", basename(f))
   message("Knitting ", name)
-  knitr::opts_chunk$set(fig.path = paste0(name, "-figures/"))
+  knitr::opts_chunk$set(fig.path = paste0(name, "-figures/"), fig.cap = "")
   knitr::knit(basename(f), output = paste0(name, ".Rmd"), envir = new.env())
 }
 
