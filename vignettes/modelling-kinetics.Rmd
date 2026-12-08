@@ -36,7 +36,7 @@ This vignette is to help guide users through the workflow of fitting model param
 
 
 ```{r setup, include = FALSE}
-devtools::document()
+# devtools::document()
 library(seropredictor)
 install_packages()
 ```
