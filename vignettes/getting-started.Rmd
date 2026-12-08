@@ -1,10 +1,9 @@
 ---
 title: "Quick start guide to seropredictor"
 output:
-  BiocStyle::html_document:
+  rmarkdown::html_vignette:
     toc: true
-    toc_float: true
-    toc_depth: 3
+    number_sections: true
 vignette: >
   %\VignetteIndexEntry{getting-started}
   %\VignetteEncoding{UTF-8}

@@ -1,10 +1,9 @@
 ---
 title: "Applying `seropredictor` to a *Plasmodium falciparum* case study"
 output:
-  BiocStyle::html_document:
+  rmarkdown::html_vignette:
     toc: true
-    toc_float: true
-    toc_depth: 3
+    number_sections: true
 vignette: >
   %\VignetteIndexEntry{falciparum_case_study}
   %\VignetteEngine{knitr::rmarkdown}
