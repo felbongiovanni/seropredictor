@@ -1,0 +1,14 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  est-TSI-cross-sec: est-TSI-cross-sec.html
+  est-TSI-longitudinal: est-TSI-longitudinal.html
+  falciparum_case_study: falciparum_case_study.html
+  getting-started: getting-started.html
+  modelling-kinetics: modelling-kinetics.html
+  typhoid_case_study: typhoid_case_study.html
+last_built: 2026-12-08T11:42Z
+urls:
+  reference: https://felbongiovanni.github.io/seropredictor/reference
+  article: https://felbongiovanni.github.io/seropredictor/articles
