@@ -7,7 +7,7 @@ publicly available dataset published by [Aiemjoy *et al.*
 (2022)](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext)
 of children and adolescents infected with typhoidal *Salmonella*. Files
 related to this case study can be found in
-**case_studies/typhoid_data/**.
+[**case_studies/typhoid_data**](https://github.com/felbongiovanni/seropredictor/tree/main/case_studies/typhoid_data).
 
 ## Preparing data
 
@@ -21,69 +21,55 @@ is in a wide-format.
 
 typhoid_data_raw <- read.csv(here("case_studies/typhoid_data/data/TypoidCaseData_github_09.30.21.csv"))
 head(typhoid_data_raw)
-#>   index_id  age    Country bldculres Hospitalized reinf_obs HlyE_IgA_visit1 HlyE_IgA_visit2 HlyE_IgA_visit3
-#> 1   indx01  3.1 Bangladesh     typhi          Yes        NA       68.513514        9.540230              NA
-#> 2   indx02  7.5 Bangladesh     typhi          Yes        NA       14.131274        5.019011              NA
-#> 3   indx03  7.4 Bangladesh     typhi          Yes        NA       88.725869        7.870722              NA
-#> 4   indx04 11.2 Bangladesh     typhi           No        NA        3.243243        6.149425              NA
-#> 5   indx05  5.0 Bangladesh     typhi           No        NA        5.386100        6.379310              NA
-#> 6   indx06 11.5 Bangladesh     typhi           No        NA       18.416988        8.908046              NA
-#>   HlyE_IgA_visit4 HlyE_IgA_visit5 HlyE_IgA_visit6 HlyE_IgA_visit7 HlyE_IgG_visit1 HlyE_IgG_visit2 HlyE_IgG_visit3
-#> 1              NA              NA              NA              NA      106.290984        28.06324              NA
-#> 2              NA              NA              NA              NA        6.393443        20.34653              NA
-#> 3              NA              NA              NA              NA      272.827869        99.43069              NA
-#> 4              NA              NA              NA              NA       14.938525        30.79051              NA
-#> 5              NA              NA              NA              NA       42.295082        28.89328              NA
-#> 6              NA              NA              NA              NA       73.217213        60.90909              NA
-#>   HlyE_IgG_visit4 HlyE_IgG_visit5 HlyE_IgG_visit6 HlyE_IgG_visit7 LPS_IgA_visit1 LPS_IgA_visit2 LPS_IgA_visit3
-#> 1              NA              NA              NA              NA     310.728155      2.0400000             NA
-#> 2              NA              NA              NA              NA      31.699029      0.2380952             NA
-#> 3              NA              NA              NA              NA     109.757282      8.6904762             NA
-#> 4              NA              NA              NA              NA      58.786408     13.3200000             NA
-#> 5              NA              NA              NA              NA       2.281553      3.1200000             NA
-#> 6              NA              NA              NA              NA      79.466019     10.4400000             NA
-#>   LPS_IgA_visit4 LPS_IgA_visit5 LPS_IgA_visit6 LPS_IgA_visit7 LPS_IgG_visit1 LPS_IgG_visit2 LPS_IgG_visit3
-#> 1             NA             NA             NA             NA      228.08411       9.035088             NA
-#> 2             NA             NA             NA             NA       44.20561       2.030075             NA
-#> 3             NA             NA             NA             NA      348.50467      26.503759             NA
-#> 4             NA             NA             NA             NA      114.53271      28.421053             NA
-#> 5             NA             NA             NA             NA       30.00000      33.830409             NA
-#> 6             NA             NA             NA             NA       98.41121      21.140351             NA
-#>   LPS_IgG_visit4 LPS_IgG_visit5 LPS_IgG_visit6 LPS_IgG_visit7 MP_IgA_visit1 MP_IgA_visit2 MP_IgA_visit3 MP_IgA_visit4
-#> 1             NA             NA             NA             NA            NA            NA            NA            NA
-#> 2             NA             NA             NA             NA            NA            NA            NA            NA
-#> 3             NA             NA             NA             NA            NA            NA            NA            NA
-#> 4             NA             NA             NA             NA            NA            NA            NA            NA
-#> 5             NA             NA             NA             NA            NA            NA            NA            NA
-#> 6             NA             NA             NA             NA            NA            NA            NA            NA
-#>   MP_IgA_visit5 MP_IgA_visit6 MP_IgA_visit7 MP_IgG_visit1 MP_IgG_visit2 MP_IgG_visit3 MP_IgG_visit4 MP_IgG_visit5
-#> 1            NA            NA            NA            NA            NA            NA            NA            NA
-#> 2            NA            NA            NA            NA            NA            NA            NA            NA
-#> 3            NA            NA            NA            NA            NA            NA            NA            NA
-#> 4            NA            NA            NA            NA            NA            NA            NA            NA
-#> 5            NA            NA            NA            NA            NA            NA            NA            NA
-#> 6            NA            NA            NA            NA            NA            NA            NA            NA
-#>   MP_IgG_visit6 MP_IgG_visit7 Vi_IgG_visit1 Vi_IgG_visit2 Vi_IgG_visit3 Vi_IgG_visit4 Vi_IgG_visit5 Vi_IgG_visit6
-#> 1            NA            NA            NA            NA            NA            NA            NA            NA
-#> 2            NA            NA            NA            NA            NA            NA            NA            NA
-#> 3            NA            NA            NA            NA            NA            NA            NA            NA
-#> 4            NA            NA            NA            NA            NA            NA            NA            NA
-#> 5            NA            NA            NA            NA            NA            NA            NA            NA
-#> 6            NA            NA            NA            NA            NA            NA            NA            NA
-#>   Vi_IgG_visit7 TimeInDays_visit1 TimeInDays_visit2 TimeInDays_visit3 TimeInDays_visit4 TimeInDays_visit5
-#> 1            NA                 4               856                NA                NA                NA
-#> 2            NA                 4              1162                NA                NA                NA
-#> 3            NA                 5              1119                NA                NA                NA
-#> 4            NA                 4              1036                NA                NA                NA
-#> 5            NA                 2              1016                NA                NA                NA
-#> 6            NA                 3               984                NA                NA                NA
-#>   TimeInDays_visit6 TimeInDays_visit7
-#> 1                NA                NA
-#> 2                NA                NA
-#> 3                NA                NA
-#> 4                NA                NA
-#> 5                NA                NA
-#> 6                NA                NA
+#>   index_id  age    Country bldculres Hospitalized reinf_obs HlyE_IgA_visit1 HlyE_IgA_visit2 HlyE_IgA_visit3 HlyE_IgA_visit4 HlyE_IgA_visit5
+#> 1   indx01  3.1 Bangladesh     typhi          Yes        NA       68.513514        9.540230              NA              NA              NA
+#> 2   indx02  7.5 Bangladesh     typhi          Yes        NA       14.131274        5.019011              NA              NA              NA
+#> 3   indx03  7.4 Bangladesh     typhi          Yes        NA       88.725869        7.870722              NA              NA              NA
+#> 4   indx04 11.2 Bangladesh     typhi           No        NA        3.243243        6.149425              NA              NA              NA
+#> 5   indx05  5.0 Bangladesh     typhi           No        NA        5.386100        6.379310              NA              NA              NA
+#> 6   indx06 11.5 Bangladesh     typhi           No        NA       18.416988        8.908046              NA              NA              NA
+#>   HlyE_IgA_visit6 HlyE_IgA_visit7 HlyE_IgG_visit1 HlyE_IgG_visit2 HlyE_IgG_visit3 HlyE_IgG_visit4 HlyE_IgG_visit5 HlyE_IgG_visit6 HlyE_IgG_visit7
+#> 1              NA              NA      106.290984        28.06324              NA              NA              NA              NA              NA
+#> 2              NA              NA        6.393443        20.34653              NA              NA              NA              NA              NA
+#> 3              NA              NA      272.827869        99.43069              NA              NA              NA              NA              NA
+#> 4              NA              NA       14.938525        30.79051              NA              NA              NA              NA              NA
+#> 5              NA              NA       42.295082        28.89328              NA              NA              NA              NA              NA
+#> 6              NA              NA       73.217213        60.90909              NA              NA              NA              NA              NA
+#>   LPS_IgA_visit1 LPS_IgA_visit2 LPS_IgA_visit3 LPS_IgA_visit4 LPS_IgA_visit5 LPS_IgA_visit6 LPS_IgA_visit7 LPS_IgG_visit1 LPS_IgG_visit2 LPS_IgG_visit3
+#> 1     310.728155      2.0400000             NA             NA             NA             NA             NA      228.08411       9.035088             NA
+#> 2      31.699029      0.2380952             NA             NA             NA             NA             NA       44.20561       2.030075             NA
+#> 3     109.757282      8.6904762             NA             NA             NA             NA             NA      348.50467      26.503759             NA
+#> 4      58.786408     13.3200000             NA             NA             NA             NA             NA      114.53271      28.421053             NA
+#> 5       2.281553      3.1200000             NA             NA             NA             NA             NA       30.00000      33.830409             NA
+#> 6      79.466019     10.4400000             NA             NA             NA             NA             NA       98.41121      21.140351             NA
+#>   LPS_IgG_visit4 LPS_IgG_visit5 LPS_IgG_visit6 LPS_IgG_visit7 MP_IgA_visit1 MP_IgA_visit2 MP_IgA_visit3 MP_IgA_visit4 MP_IgA_visit5 MP_IgA_visit6
+#> 1             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#> 2             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#> 3             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#> 4             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#> 5             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#> 6             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA
+#>   MP_IgA_visit7 MP_IgG_visit1 MP_IgG_visit2 MP_IgG_visit3 MP_IgG_visit4 MP_IgG_visit5 MP_IgG_visit6 MP_IgG_visit7 Vi_IgG_visit1 Vi_IgG_visit2
+#> 1            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#> 2            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#> 3            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#> 4            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#> 5            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#> 6            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA
+#>   Vi_IgG_visit3 Vi_IgG_visit4 Vi_IgG_visit5 Vi_IgG_visit6 Vi_IgG_visit7 TimeInDays_visit1 TimeInDays_visit2 TimeInDays_visit3 TimeInDays_visit4
+#> 1            NA            NA            NA            NA            NA                 4               856                NA                NA
+#> 2            NA            NA            NA            NA            NA                 4              1162                NA                NA
+#> 3            NA            NA            NA            NA            NA                 5              1119                NA                NA
+#> 4            NA            NA            NA            NA            NA                 4              1036                NA                NA
+#> 5            NA            NA            NA            NA            NA                 2              1016                NA                NA
+#> 6            NA            NA            NA            NA            NA                 3               984                NA                NA
+#>   TimeInDays_visit5 TimeInDays_visit6 TimeInDays_visit7
+#> 1                NA                NA                NA
+#> 2                NA                NA                NA
+#> 3                NA                NA                NA
+#> 4                NA                NA                NA
+#> 5                NA                NA                NA
+#> 6                NA                NA                NA
 ```
 
 First, we filter out individuals that did not have a third visit, for
@@ -270,7 +256,7 @@ chosen_priors$LPS_IgA_beta_SD <- 0.3
 ```
 
 As we did for the [*P. falciparum* case
-study](https://felbongiovanni.github.io/seropredictor/articles/falciparum_case_study.md),
+study](https://felbongiovanni.github.io/seropredictor/articles/falciparum_case_study.html),
 we implement a leave-one-out approach for this case study to ensure that
 the individual we are estimating TSI is removed from the longitudinal
 data used to inform antibody kinetics. We also use a different function
@@ -361,9 +347,9 @@ stan_fit <- rstan::stan(file = here("case_studies/typhoid_data/est_TSI_longitudi
 ## Stan code walk-through
 
 For detailed information about the Stan code to get a better
-understanding of the model fitting process, please see [Guide to
+understanding of the model fitting process, please see [guide to
 estimating time-since-infection with multiple serological
-samples](https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.md).
+samples](https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.html).
 We will only point out significant differences below, therefore, not all
 code blocks will be described.
 
@@ -379,61 +365,61 @@ antigen.
 
 ``` stan
 data {
-  int<lower=0> HlyE_IgG_N; // number of total data points for IgG antibody 
+  int<lower=0> HlyE_IgG_N; // number of total data points for IgG antibody
   // titres to HlyE antigen
-  
+
   int<lower=0> HlyE_IgA_N; // number of total data points for IgA antibody
   // titres to HlyE antigen
-  
+
   int<lower=0> LPS_IgG_N; // number of total data points for IgG antibody
   // titres to LPS antigen
-  
-  int<lower=0> LPS_IgA_N; // number of total data points for IgA antibody 
+
+  int<lower=0> LPS_IgA_N; // number of total data points for IgA antibody
   // titres to LPS antigen
-  
+
   int<lower=0> K; // total number of individuals
-  
-  int<lower=0> N_tau; // total number of exposures. Although the number of 
+
+  int<lower=0> N_tau; // total number of exposures. Although the number of
   // samples changes for individuals, the number of exposures does not
-  
+
   vector<lower=0>[HlyE_IgG_N] HlyE_IgG_y; // antibody data for IgG titres to HlyE
-  
+
   vector<lower=0>[HlyE_IgA_N] HlyE_IgA_y; // antibody data for IgA titres to HlyE
-  
+
   vector<lower=0>[LPS_IgG_N] LPS_IgG_y; // antibody data for IgG titres to LPS
-  
+
   vector<lower=0>[LPS_IgA_N] LPS_IgA_y; // antibody data for IgA titres to LPS
-  
+
   vector<lower=0>[HlyE_IgG_N] HlyE_IgG_times; // time points for the IgG observations to HlyE
-  
+
   vector<lower=0>[HlyE_IgA_N] HlyE_IgA_times; // time points for the IgA observations to HlyE
-  
+
   vector<lower=0>[LPS_IgG_N] LPS_IgG_times; // time points for the IgG observations to LPS
-  
+
   vector<lower=0>[LPS_IgA_N] LPS_IgA_times; // time points for the IgA observations to LPS
-  
+
   vector<lower=0>[N_tau] taus; // all exposure times
-  
+
   int<lower=0> HlyE_IgG_size_data[K]; // number of IgG antibody titres and time points for each individual to HlyE
-  
+
   int<lower=0> HlyE_IgA_size_data[K]; // number of IgA antibody titres and time points for each individual to HlyE
-  
+
   int<lower=0> LPS_IgG_size_data[K]; // number of IgG antibody titres and time points for each individual to LPS
-  
+
   int<lower=0> LPS_IgA_size_data[K]; // number of IgA antibody titres and time points for each individual to LPS
-  
+
   int<lower=0> size_tau[K]; // number of exposures for each individual
-  
+
   int<lower=0> LLD_size; // number of samples used to estimate TSI
-  
+
   vector<lower=0>[LLD_size] LLD_times; // observed times to use for TSI estimation
-  
+
   vector<lower=0>[LLD_size] HlyE_IgG_LLD_ab; // IgG antibody titres to HlyE used to estimate TSI
-  
+
   vector<lower=0>[LLD_size] HlyE_IgA_LLD_ab; // IgA antibody titres to HlyE used to estimate TSI
-  
+
   vector<lower=0>[LLD_size] LPS_IgG_LLD_ab; // IgG antibody titres to LPS used to estimate TSI
-  
+
   vector<lower=0>[LLD_size] LPS_IgA_LLD_ab; // IgA antibody titres to LPS used to estimate TSI
 
   # prior information
@@ -542,7 +528,7 @@ model {
 
 
   for (i in 1:K) { // loop through each individual
-  
+
     // need to get the observed times for each individual separately for each
     // antibody class/antigen given the different sizes of vectors
     vector[HlyE_IgG_size_data[i]] HlyE_IgG_time_seg = segment(HlyE_IgG_times, sum(HlyE_IgG_size_data[:i-1])+1, HlyE_IgG_size_data[i]);
@@ -561,22 +547,22 @@ model {
     // model-predicted antibody titres for IgG titres to HlyE
       HlyE_IgG_pred_ab[j] += biphasic_model(HlyE_IgG_r_a[i], HlyE_IgG_r_s[i], HlyE_IgG_r_l[i], HlyE_IgG_A_0[i], HlyE_IgG_beta[i], HlyE_IgG_rho[i], HlyE_IgG_time_seg[j], taus[i]);
     }
-    
+
     for (j in 1:num_elements(HlyE_IgA_time_seg)) { // calculate the
     // model-predicted antibody titres for IgA titres to HlyE
       HlyE_IgA_pred_ab[j] += biphasic_model(HlyE_IgA_r_a[i], HlyE_IgA_r_s[i], HlyE_IgA_r_l[i], HlyE_IgA_A_0[i], HlyE_IgA_beta[i], HlyE_IgA_rho[i], HlyE_IgA_time_seg[j], taus[i]);
     }
-    
+
     for (j in 1:num_elements(LPS_IgG_time_seg)) { // calculate the
     // model-predicted antibody titres for IgG titres to LPS
       LPS_IgG_pred_ab[j] += biphasic_model(LPS_IgG_r_a[i], LPS_IgG_r_s[i], LPS_IgG_r_l[i], LPS_IgG_A_0[i], LPS_IgG_beta[i], LPS_IgG_rho[i], LPS_IgG_time_seg[j], taus[i]);
     }
-    
+
     for (j in 1:num_elements(LPS_IgA_time_seg)) { // calculate the
     // model-predicted antibody titres for IgA titres to LPS
       LPS_IgA_pred_ab[j] += biphasic_model(LPS_IgA_r_a[i], LPS_IgA_r_s[i], LPS_IgA_r_l[i], LPS_IgA_A_0[i], LPS_IgA_beta[i], LPS_IgA_rho[i], LPS_IgA_time_seg[j], taus[i]);
     }
-    
+
     // calculate the likelihood for the model-predicted antibody levels for
     // individual i across both antigens and antibody classes
     segment(HlyE_IgG_y, sum(HlyE_IgG_size_data[:i-1])+1, HlyE_IgG_size_data[i]) ~ lognormal(vlognormal_mu(HlyE_IgG_pred_ab, log_sd), log_sd);
@@ -584,7 +570,7 @@ model {
     segment(HlyE_IgA_y, sum(HlyE_IgA_size_data[:i-1])+1, HlyE_IgA_size_data[i]) ~ lognormal(vlognormal_mu(HlyE_IgA_pred_ab, log_sd), log_sd);
     segment(LPS_IgA_y, sum(LPS_IgA_size_data[:i-1])+1, LPS_IgA_size_data[i]) ~ lognormal(vlognormal_mu(LPS_IgA_pred_ab, log_sd), log_sd);
   }
-  
+
   // create vector for model-predicted antibody titres for TSI estimation
   vector[LLD_size] HlyE_IgG_pred_LLD;
   vector[LLD_size] HlyE_IgA_pred_LLD;
@@ -595,14 +581,14 @@ model {
   // model-predicted antibody titre
   for (n in 1:LLD_size) {
     HlyE_IgG_pred_LLD[n] = biphasic_model_TSI(HlyE_IgG_r_a_TSI, HlyE_IgG_r_s_TSI, HlyE_IgG_r_l_TSI, HlyE_IgG_A_0_TSI, HlyE_IgG_beta_TSI, HlyE_IgG_rho_TSI, alpha, LLD_times[n]);
-    
+
     HlyE_IgA_pred_LLD[n] = biphasic_model_TSI(HlyE_IgA_r_a_TSI, HlyE_IgA_r_s_TSI, HlyE_IgA_r_l_TSI, HlyE_IgA_A_0_TSI, HlyE_IgA_beta_TSI, HlyE_IgA_rho_TSI, alpha, LLD_times[n]);
-    
+
     LPS_IgG_pred_LLD[n] = biphasic_model_TSI(LPS_IgG_r_a_TSI, LPS_IgG_r_s_TSI, LPS_IgG_r_l_TSI, LPS_IgG_A_0_TSI, LPS_IgG_beta_TSI, LPS_IgG_rho_TSI, alpha, LLD_times[n]);
-    
+
     LPS_IgA_pred_LLD[n] = biphasic_model_TSI(LPS_IgA_r_a_TSI, LPS_IgA_r_s_TSI, LPS_IgA_r_l_TSI, LPS_IgA_A_0_TSI, LPS_IgA_beta_TSI, LPS_IgA_rho_TSI, alpha, LLD_times[n]);
   }
-  
+
   // calculate the likelihood across both antigens and antibody classes
   HlyE_IgG_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgG_pred_LLD, log_sd), log_sd);
   HlyE_IgA_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgA_pred_LLD, log_sd), log_sd);
@@ -645,7 +631,7 @@ colMeans(model_posteriors$pred_TSI)
 matrixStats::colMedians(model_posteriors$pred_TSI)
 #> [1]  52.60803 210.60803
 
-# 95% credible interval for each sample: 
+# 95% credible interval for each sample:
 apply(model_posteriors$pred_TSI, 2, bayestestR::ci)
 #> [[1]]
 #> 95% ETI: [15.98, 287.66]
@@ -660,7 +646,7 @@ model_posteriors$pred_TSI %>%
   rename("alpha" = "value") %>%
   merge(filtered_TSI_data, by = "ID") %>%
   ggplot() +
-  geom_density(aes(x = alpha, fill = variable), 
+  geom_density(aes(x = alpha, fill = variable),
                colour = "white", alpha = 0.5) +
   geom_vline(data = filtered_TSI_data,
              aes(xintercept = sample_time),
@@ -677,7 +663,7 @@ model_posteriors$pred_TSI %>%
   facet_wrap(ID ~ .)
 ```
 
-![](typhoid_case_study-figures/unnamed-chunk-17-1.png)
+![](typhoid_case_study-figures/unnamed-chunk-16-1.png)
 
 ## Examining results for entire cohort of primary infected individuals
 
@@ -716,32 +702,32 @@ use of the uninformative prior.
 
 ``` r
 
-typhoid_longitudinal_TSI_estimates %>% 
-  group_by(ID, analysis, sample_time, data) %>% 
-  reframe(med = median(alpha)) %>% 
+typhoid_longitudinal_TSI_estimates %>%
+  group_by(ID, analysis, sample_time, data) %>%
+  reframe(med = median(alpha)) %>%
   mutate(analysis = factor(analysis, levels = c("Uninformative prior",
                                                 "Normal prior",
-                                                "Gamma prior"))) %>% 
+                                                "Gamma prior"))) %>%
   ggplot() +
-  geom_line(aes(x = sample_time, 
-                y = sample_time, 
-                linetype = "Reference\nline for\ntrue TSI"), 
+  geom_line(aes(x = sample_time,
+                y = sample_time,
+                linetype = "Reference\nline for\ntrue TSI"),
             linewidth = 1) +
-  geom_point(aes(x = sample_time, 
-                 y = med, 
-                 group = ID, 
-                 shape = "Posterior\nmedian\nof TSI"), 
-             colour = "blue", 
-             size = 4, 
+  geom_point(aes(x = sample_time,
+                 y = med,
+                 group = ID,
+                 shape = "Posterior\nmedian\nof TSI"),
+             colour = "blue",
+             size = 4,
              alpha = 0.3) +
-  geom_segment(aes(x = sample_time, 
-                   xend = sample_time, 
-                   y = sample_time, 
-                   yend = med, 
+  geom_segment(aes(x = sample_time,
+                   xend = sample_time,
+                   y = sample_time,
+                   yend = med,
                    group = ID),
-               linetype = "dashed", 
-               colour = "blue", 
-               alpha = 0.3) + 
+               linetype = "dashed",
+               colour = "blue",
+               alpha = 0.3) +
   scale_y_continuous(n.breaks = 7) +
   scale_x_continuous(n.breaks = 8) +
   xlab("True time-since-infection (days)") +
@@ -751,7 +737,7 @@ typhoid_longitudinal_TSI_estimates %>%
         axis.title.y=element_text(margin = margin(r = 10)),
         axis.title=element_text(size=17),
         legend.box.margin = margin(r = 20),
-        strip.text = element_text(size=17), 
+        strip.text = element_text(size=17),
         legend.text=element_text(size=17),
         legend.title=element_blank(),
         panel.grid.major=element_blank(),
@@ -761,31 +747,32 @@ typhoid_longitudinal_TSI_estimates %>%
   facet_grid(data ~ analysis)
 ```
 
-![](typhoid_case_study-figures/unnamed-chunk-20-1.png) We can also
-calculate the continuous ranked probability score (CRPS) and the bias to
-better understand the performance of `seropredictor` in recovering TSI.
-These metrics indicate that error and bias in the recovery of TSI
-reduces with the use of the gamma prior compared to the uninformative
-prior.
+![](typhoid_case_study-figures/unnamed-chunk-19-1.png)
+
+We can also calculate the continuous ranked probability score (CRPS) and
+the bias to better understand the performance of `seropredictor` in
+recovering TSI. These metrics indicate that error and bias in the
+recovery of TSI reduces with the use of the gamma prior compared to the
+uninformative prior.
 
 ``` r
 
 # continuous ranked probability score
-typhoid_longitudinal_TSI_estimates %>% 
+typhoid_longitudinal_TSI_estimates %>%
   mutate(TSI_class = cut(sample_time,
                          breaks = c(0, 365, Inf),
                          labels = c("< 12 months",
-                                    ">= 12 months"))) %>% 
+                                    ">= 12 months"))) %>%
   group_by(data, analysis, ID, sample_time, TSI_class) %>%
   reframe(
     crps_score = scoringRules::crps_sample(
-      y = unique(sample_time), 
-      dat = alpha)) %>% 
-  group_by(TSI_class, analysis) %>% 
+      y = unique(sample_time),
+      dat = alpha)) %>%
+  group_by(TSI_class, analysis) %>%
   reframe(
     crps = mean(crps_score)
-  ) %>% 
-  ungroup() %>% 
+  ) %>%
+  ungroup() %>%
   arrange(crps)
 #> # A tibble: 6 × 3
 #>   TSI_class    analysis             crps
@@ -798,19 +785,19 @@ typhoid_longitudinal_TSI_estimates %>%
 #> 6 < 12 months  Uninformative prior  59.7
 
 # bias score
-typhoid_longitudinal_TSI_estimates %>% 
+typhoid_longitudinal_TSI_estimates %>%
   mutate(TSI_class = cut(sample_time,
                          breaks = c(0, 365, Inf),
                          labels = c("< 12 months",
-                                    ">= 12 months"))) %>% 
-  group_by(data, analysis, ID, sample_time, TSI_class) %>% 
+                                    ">= 12 months"))) %>%
+  group_by(data, analysis, ID, sample_time, TSI_class) %>%
   reframe(bias = scoringutils::bias_sample(observed = unique(sample_time),
-                                    predicted = matrix(alpha, nrow = 1))) %>% 
-  ungroup() %>% 
+                                    predicted = matrix(alpha, nrow = 1))) %>%
+  ungroup() %>%
   group_by(TSI_class, analysis) %>%
   reframe(
     bias = mean(bias)
-  ) %>% 
+  ) %>%
   arrange(bias)
 #> # A tibble: 6 × 3
 #>   TSI_class    analysis             bias
@@ -830,15 +817,15 @@ estimates increasing as the median estimated TSI increases.
 
 ``` r
 
-typhoid_longitudinal_TSI_estimates %>% 
-  group_by(ID, analysis, sample_time, data) %>% 
+typhoid_longitudinal_TSI_estimates %>%
+  group_by(ID, analysis, sample_time, data) %>%
   reframe(med = median(alpha),
-          CI_width = unlist(bayestestR::ci(alpha))[3] - unlist(bayestestR::ci(alpha))[2]) %>% 
+          CI_width = unlist(bayestestR::ci(alpha))[3] - unlist(bayestestR::ci(alpha))[2]) %>%
   mutate(analysis = factor(analysis, levels = c("Uninformative prior",
                                                 "Normal prior",
-                                                "Gamma prior"))) %>% 
-  ggplot() + 
-  geom_point(aes(x = med, 
+                                                "Gamma prior"))) %>%
+  ggplot() +
+  geom_point(aes(x = med,
                  y = CI_width),
              size = 2) +
   facet_wrap(analysis ~ .) +
@@ -849,7 +836,7 @@ typhoid_longitudinal_TSI_estimates %>%
         axis.title.y=element_text(margin = margin(r = 10)),
         axis.title=element_text(size=17),
         legend.box.margin = margin(r = 20),
-        strip.text = element_text(size=17), 
+        strip.text = element_text(size=17),
         legend.text=element_text(size=17),
         legend.title=element_blank(),
         panel.grid.major=element_blank(),
@@ -858,4 +845,4 @@ typhoid_longitudinal_TSI_estimates %>%
         panel.spacing.x = unit(5, "mm"))
 ```
 
-![](typhoid_case_study-figures/unnamed-chunk-22-1.png)
+![](typhoid_case_study-figures/unnamed-chunk-21-1.png)

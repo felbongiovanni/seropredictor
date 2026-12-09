@@ -62,7 +62,8 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Applying `seropredictor` to a typhoidal *Salmonella* case study</h1>
+
+      <h1>Applying `seropredictor` to a typhoidal *Salmonella* case study</h1>
             
       
 
@@ -71,17 +72,6 @@
 
     
     
-<style type="text/css">
-body .main-content {
-  max-width: 4000px !important;
-  width: 4000px !important;
-}
-body {
-  max-width: 4000px !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-</style>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -90,7 +80,7 @@ body {
 <a href="https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00114-8/fulltext" class="external-link">Aiemjoy
 <em>et al.</em> (2022)</a> of children and adolescents infected with
 typhoidal <em>Salmonella</em>. Files related to this case study can be
-found in <strong>case_studies/typhoid_data/</strong>.</p>
+found in <a href="https://github.com/felbongiovanni/seropredictor/tree/main/case_studies/typhoid_data" class="external-link"><strong>case_studies/typhoid_data</strong></a>.</p>
 </div>
 <div class="section level2">
 <h2 id="preparing-data">Preparing data<a class="anchor" aria-label="anchor" href="#preparing-data"></a>
@@ -103,69 +93,55 @@ found in <strong>case_studies/typhoid_data/</strong>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">typhoid_data_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu">here</span><span class="op">(</span><span class="st">"case_studies/typhoid_data/data/TypoidCaseData_github_09.30.21.csv"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">typhoid_data_raw</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   index_id  age    Country bldculres Hospitalized reinf_obs HlyE_IgA_visit1 HlyE_IgA_visit2 HlyE_IgA_visit3</span></span>
-<span><span class="co">#&gt; 1   indx01  3.1 Bangladesh     typhi          Yes        NA       68.513514        9.540230              NA</span></span>
-<span><span class="co">#&gt; 2   indx02  7.5 Bangladesh     typhi          Yes        NA       14.131274        5.019011              NA</span></span>
-<span><span class="co">#&gt; 3   indx03  7.4 Bangladesh     typhi          Yes        NA       88.725869        7.870722              NA</span></span>
-<span><span class="co">#&gt; 4   indx04 11.2 Bangladesh     typhi           No        NA        3.243243        6.149425              NA</span></span>
-<span><span class="co">#&gt; 5   indx05  5.0 Bangladesh     typhi           No        NA        5.386100        6.379310              NA</span></span>
-<span><span class="co">#&gt; 6   indx06 11.5 Bangladesh     typhi           No        NA       18.416988        8.908046              NA</span></span>
-<span><span class="co">#&gt;   HlyE_IgA_visit4 HlyE_IgA_visit5 HlyE_IgA_visit6 HlyE_IgA_visit7 HlyE_IgG_visit1 HlyE_IgG_visit2 HlyE_IgG_visit3</span></span>
-<span><span class="co">#&gt; 1              NA              NA              NA              NA      106.290984        28.06324              NA</span></span>
-<span><span class="co">#&gt; 2              NA              NA              NA              NA        6.393443        20.34653              NA</span></span>
-<span><span class="co">#&gt; 3              NA              NA              NA              NA      272.827869        99.43069              NA</span></span>
-<span><span class="co">#&gt; 4              NA              NA              NA              NA       14.938525        30.79051              NA</span></span>
-<span><span class="co">#&gt; 5              NA              NA              NA              NA       42.295082        28.89328              NA</span></span>
-<span><span class="co">#&gt; 6              NA              NA              NA              NA       73.217213        60.90909              NA</span></span>
-<span><span class="co">#&gt;   HlyE_IgG_visit4 HlyE_IgG_visit5 HlyE_IgG_visit6 HlyE_IgG_visit7 LPS_IgA_visit1 LPS_IgA_visit2 LPS_IgA_visit3</span></span>
-<span><span class="co">#&gt; 1              NA              NA              NA              NA     310.728155      2.0400000             NA</span></span>
-<span><span class="co">#&gt; 2              NA              NA              NA              NA      31.699029      0.2380952             NA</span></span>
-<span><span class="co">#&gt; 3              NA              NA              NA              NA     109.757282      8.6904762             NA</span></span>
-<span><span class="co">#&gt; 4              NA              NA              NA              NA      58.786408     13.3200000             NA</span></span>
-<span><span class="co">#&gt; 5              NA              NA              NA              NA       2.281553      3.1200000             NA</span></span>
-<span><span class="co">#&gt; 6              NA              NA              NA              NA      79.466019     10.4400000             NA</span></span>
-<span><span class="co">#&gt;   LPS_IgA_visit4 LPS_IgA_visit5 LPS_IgA_visit6 LPS_IgA_visit7 LPS_IgG_visit1 LPS_IgG_visit2 LPS_IgG_visit3</span></span>
-<span><span class="co">#&gt; 1             NA             NA             NA             NA      228.08411       9.035088             NA</span></span>
-<span><span class="co">#&gt; 2             NA             NA             NA             NA       44.20561       2.030075             NA</span></span>
-<span><span class="co">#&gt; 3             NA             NA             NA             NA      348.50467      26.503759             NA</span></span>
-<span><span class="co">#&gt; 4             NA             NA             NA             NA      114.53271      28.421053             NA</span></span>
-<span><span class="co">#&gt; 5             NA             NA             NA             NA       30.00000      33.830409             NA</span></span>
-<span><span class="co">#&gt; 6             NA             NA             NA             NA       98.41121      21.140351             NA</span></span>
-<span><span class="co">#&gt;   LPS_IgG_visit4 LPS_IgG_visit5 LPS_IgG_visit6 LPS_IgG_visit7 MP_IgA_visit1 MP_IgA_visit2 MP_IgA_visit3 MP_IgA_visit4</span></span>
-<span><span class="co">#&gt; 1             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 2             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 3             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 4             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 5             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 6             NA             NA             NA             NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt;   MP_IgA_visit5 MP_IgA_visit6 MP_IgA_visit7 MP_IgG_visit1 MP_IgG_visit2 MP_IgG_visit3 MP_IgG_visit4 MP_IgG_visit5</span></span>
-<span><span class="co">#&gt; 1            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 2            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 3            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 4            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 5            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 6            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt;   MP_IgG_visit6 MP_IgG_visit7 Vi_IgG_visit1 Vi_IgG_visit2 Vi_IgG_visit3 Vi_IgG_visit4 Vi_IgG_visit5 Vi_IgG_visit6</span></span>
-<span><span class="co">#&gt; 1            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 2            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 3            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 4            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 5            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt; 6            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
-<span><span class="co">#&gt;   Vi_IgG_visit7 TimeInDays_visit1 TimeInDays_visit2 TimeInDays_visit3 TimeInDays_visit4 TimeInDays_visit5</span></span>
-<span><span class="co">#&gt; 1            NA                 4               856                NA                NA                NA</span></span>
-<span><span class="co">#&gt; 2            NA                 4              1162                NA                NA                NA</span></span>
-<span><span class="co">#&gt; 3            NA                 5              1119                NA                NA                NA</span></span>
-<span><span class="co">#&gt; 4            NA                 4              1036                NA                NA                NA</span></span>
-<span><span class="co">#&gt; 5            NA                 2              1016                NA                NA                NA</span></span>
-<span><span class="co">#&gt; 6            NA                 3               984                NA                NA                NA</span></span>
-<span><span class="co">#&gt;   TimeInDays_visit6 TimeInDays_visit7</span></span>
-<span><span class="co">#&gt; 1                NA                NA</span></span>
-<span><span class="co">#&gt; 2                NA                NA</span></span>
-<span><span class="co">#&gt; 3                NA                NA</span></span>
-<span><span class="co">#&gt; 4                NA                NA</span></span>
-<span><span class="co">#&gt; 5                NA                NA</span></span>
-<span><span class="co">#&gt; 6                NA                NA</span></span></code></pre></div>
+<span><span class="co">#&gt;   index_id  age    Country bldculres Hospitalized reinf_obs HlyE_IgA_visit1 HlyE_IgA_visit2 HlyE_IgA_visit3 HlyE_IgA_visit4 HlyE_IgA_visit5</span></span>
+<span><span class="co">#&gt; 1   indx01  3.1 Bangladesh     typhi          Yes        NA       68.513514        9.540230              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 2   indx02  7.5 Bangladesh     typhi          Yes        NA       14.131274        5.019011              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 3   indx03  7.4 Bangladesh     typhi          Yes        NA       88.725869        7.870722              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 4   indx04 11.2 Bangladesh     typhi           No        NA        3.243243        6.149425              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 5   indx05  5.0 Bangladesh     typhi           No        NA        5.386100        6.379310              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 6   indx06 11.5 Bangladesh     typhi           No        NA       18.416988        8.908046              NA              NA              NA</span></span>
+<span><span class="co">#&gt;   HlyE_IgA_visit6 HlyE_IgA_visit7 HlyE_IgG_visit1 HlyE_IgG_visit2 HlyE_IgG_visit3 HlyE_IgG_visit4 HlyE_IgG_visit5 HlyE_IgG_visit6 HlyE_IgG_visit7</span></span>
+<span><span class="co">#&gt; 1              NA              NA      106.290984        28.06324              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 2              NA              NA        6.393443        20.34653              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 3              NA              NA      272.827869        99.43069              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 4              NA              NA       14.938525        30.79051              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 5              NA              NA       42.295082        28.89328              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt; 6              NA              NA       73.217213        60.90909              NA              NA              NA              NA              NA</span></span>
+<span><span class="co">#&gt;   LPS_IgA_visit1 LPS_IgA_visit2 LPS_IgA_visit3 LPS_IgA_visit4 LPS_IgA_visit5 LPS_IgA_visit6 LPS_IgA_visit7 LPS_IgG_visit1 LPS_IgG_visit2 LPS_IgG_visit3</span></span>
+<span><span class="co">#&gt; 1     310.728155      2.0400000             NA             NA             NA             NA             NA      228.08411       9.035088             NA</span></span>
+<span><span class="co">#&gt; 2      31.699029      0.2380952             NA             NA             NA             NA             NA       44.20561       2.030075             NA</span></span>
+<span><span class="co">#&gt; 3     109.757282      8.6904762             NA             NA             NA             NA             NA      348.50467      26.503759             NA</span></span>
+<span><span class="co">#&gt; 4      58.786408     13.3200000             NA             NA             NA             NA             NA      114.53271      28.421053             NA</span></span>
+<span><span class="co">#&gt; 5       2.281553      3.1200000             NA             NA             NA             NA             NA       30.00000      33.830409             NA</span></span>
+<span><span class="co">#&gt; 6      79.466019     10.4400000             NA             NA             NA             NA             NA       98.41121      21.140351             NA</span></span>
+<span><span class="co">#&gt;   LPS_IgG_visit4 LPS_IgG_visit5 LPS_IgG_visit6 LPS_IgG_visit7 MP_IgA_visit1 MP_IgA_visit2 MP_IgA_visit3 MP_IgA_visit4 MP_IgA_visit5 MP_IgA_visit6</span></span>
+<span><span class="co">#&gt; 1             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 2             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 3             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 4             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 5             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 6             NA             NA             NA             NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt;   MP_IgA_visit7 MP_IgG_visit1 MP_IgG_visit2 MP_IgG_visit3 MP_IgG_visit4 MP_IgG_visit5 MP_IgG_visit6 MP_IgG_visit7 Vi_IgG_visit1 Vi_IgG_visit2</span></span>
+<span><span class="co">#&gt; 1            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 2            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 3            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 4            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 5            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt; 6            NA            NA            NA            NA            NA            NA            NA            NA            NA            NA</span></span>
+<span><span class="co">#&gt;   Vi_IgG_visit3 Vi_IgG_visit4 Vi_IgG_visit5 Vi_IgG_visit6 Vi_IgG_visit7 TimeInDays_visit1 TimeInDays_visit2 TimeInDays_visit3 TimeInDays_visit4</span></span>
+<span><span class="co">#&gt; 1            NA            NA            NA            NA            NA                 4               856                NA                NA</span></span>
+<span><span class="co">#&gt; 2            NA            NA            NA            NA            NA                 4              1162                NA                NA</span></span>
+<span><span class="co">#&gt; 3            NA            NA            NA            NA            NA                 5              1119                NA                NA</span></span>
+<span><span class="co">#&gt; 4            NA            NA            NA            NA            NA                 4              1036                NA                NA</span></span>
+<span><span class="co">#&gt; 5            NA            NA            NA            NA            NA                 2              1016                NA                NA</span></span>
+<span><span class="co">#&gt; 6            NA            NA            NA            NA            NA                 3               984                NA                NA</span></span>
+<span><span class="co">#&gt;   TimeInDays_visit5 TimeInDays_visit6 TimeInDays_visit7</span></span>
+<span><span class="co">#&gt; 1                NA                NA                NA</span></span>
+<span><span class="co">#&gt; 2                NA                NA                NA</span></span>
+<span><span class="co">#&gt; 3                NA                NA                NA</span></span>
+<span><span class="co">#&gt; 4                NA                NA                NA</span></span>
+<span><span class="co">#&gt; 5                NA                NA                NA</span></span>
+<span><span class="co">#&gt; 6                NA                NA                NA</span></span></code></pre></div>
 <p>First, we filter out individuals that did not have a third visit, for
 Typhi blood cultures, and separate individuals by age group.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -328,7 +304,7 @@ classes and antigens to avoid confusion for this case study.</p>
 <span><span class="va">chosen_priors</span><span class="op">$</span><span class="va">HlyE_IgA_beta_SD</span> <span class="op">&lt;-</span> <span class="fl">0.3</span></span>
 <span><span class="va">chosen_priors</span><span class="op">$</span><span class="va">LPS_IgA_beta_mean</span> <span class="op">&lt;-</span> <span class="fl">20</span></span>
 <span><span class="va">chosen_priors</span><span class="op">$</span><span class="va">LPS_IgA_beta_SD</span> <span class="op">&lt;-</span> <span class="fl">0.3</span></span></code></pre></div>
-<p>As we did for the <a href="falciparum_case_study.html"><em>P.
+<p>As we did for the <a href="https://felbongiovanni.github.io/seropredictor/articles/falciparum_case_study.html"><em>P.
 falciparum</em> case study</a>, we implement a leave-one-out approach
 for this case study to ensure that the individual we are estimating TSI
 is removed from the longitudinal data used to inform antibody kinetics.
@@ -415,10 +391,10 @@ possible TSI estimates and to test model convergence.</p>
 <h2 id="stan-code-walk-through">Stan code walk-through<a class="anchor" aria-label="anchor" href="#stan-code-walk-through"></a>
 </h2>
 <p>For detailed information about the Stan code to get a better
-understanding of the model fitting process, please see <a href="est-TSI-longitudinal.html">Guide to estimating
-time-since-infection with multiple serological samples</a>. We will only
-point out significant differences below, therefore, not all code blocks
-will be described.</p>
+understanding of the model fitting process, please see <a href="https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.html">guide
+to estimating time-since-infection with multiple serological
+samples</a>. We will only point out significant differences below,
+therefore, not all code blocks will be described.</p>
 <p>As aforementioned, a significant difference for the typhoid data
 compared to the simulated or <em>P. falciparum</em> data is that there
 is not an equal number of samples across the antibody classes and
@@ -430,61 +406,61 @@ class and antigen.</p>
 <h3 id="data-block">Data block<a class="anchor" aria-label="anchor" href="#data-block"></a>
 </h3>
 <div class="sourceCode" id="cb11"><pre class="sourceCode stan"><code class="sourceCode stan"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="kw">data</span> {</span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgG_N; <span class="co">// number of total data points for IgG antibody </span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgG_N; <span class="co">// number of total data points for IgG antibody</span></span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="co">// titres to HlyE antigen</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  </span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a></span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgA_N; <span class="co">// number of total data points for IgA antibody</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="co">// titres to HlyE antigen</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  </span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a></span>
 <span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgG_N; <span class="co">// number of total data points for IgG antibody</span></span>
 <span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  <span class="co">// titres to LPS antigen</span></span>
-<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  </span>
-<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgA_N; <span class="co">// number of total data points for IgA antibody </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgA_N; <span class="co">// number of total data points for IgA antibody</span></span>
 <span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>  <span class="co">// titres to LPS antigen</span></span>
-<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>  </span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a></span>
 <span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; K; <span class="co">// total number of individuals</span></span>
-<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>  </span>
-<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N_tau; <span class="co">// total number of exposures. Although the number of </span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N_tau; <span class="co">// total number of exposures. Although the number of</span></span>
 <span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a>  <span class="co">// samples changes for individuals, the number of exposures does not</span></span>
-<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a>  </span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a></span>
 <span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[HlyE_IgG_N] HlyE_IgG_y; <span class="co">// antibody data for IgG titres to HlyE</span></span>
-<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>  </span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a></span>
 <span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[HlyE_IgA_N] HlyE_IgA_y; <span class="co">// antibody data for IgA titres to HlyE</span></span>
-<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a>  </span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a></span>
 <span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LPS_IgG_N] LPS_IgG_y; <span class="co">// antibody data for IgG titres to LPS</span></span>
-<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a>  </span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a></span>
 <span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LPS_IgA_N] LPS_IgA_y; <span class="co">// antibody data for IgA titres to LPS</span></span>
-<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a>  </span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a></span>
 <span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[HlyE_IgG_N] HlyE_IgG_times; <span class="co">// time points for the IgG observations to HlyE</span></span>
-<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a>  </span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a></span>
 <span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[HlyE_IgA_N] HlyE_IgA_times; <span class="co">// time points for the IgA observations to HlyE</span></span>
-<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a>  </span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a></span>
 <span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LPS_IgG_N] LPS_IgG_times; <span class="co">// time points for the IgG observations to LPS</span></span>
-<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a>  </span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a></span>
 <span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LPS_IgA_N] LPS_IgA_times; <span class="co">// time points for the IgA observations to LPS</span></span>
-<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a>  </span>
+<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a></span>
 <span id="cb11-35"><a href="#cb11-35" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] taus; <span class="co">// all exposure times</span></span>
-<span id="cb11-36"><a href="#cb11-36" tabindex="-1"></a>  </span>
+<span id="cb11-36"><a href="#cb11-36" tabindex="-1"></a></span>
 <span id="cb11-37"><a href="#cb11-37" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgG_size_data[K]; <span class="co">// number of IgG antibody titres and time points for each individual to HlyE</span></span>
-<span id="cb11-38"><a href="#cb11-38" tabindex="-1"></a>  </span>
+<span id="cb11-38"><a href="#cb11-38" tabindex="-1"></a></span>
 <span id="cb11-39"><a href="#cb11-39" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgA_size_data[K]; <span class="co">// number of IgA antibody titres and time points for each individual to HlyE</span></span>
-<span id="cb11-40"><a href="#cb11-40" tabindex="-1"></a>  </span>
+<span id="cb11-40"><a href="#cb11-40" tabindex="-1"></a></span>
 <span id="cb11-41"><a href="#cb11-41" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgG_size_data[K]; <span class="co">// number of IgG antibody titres and time points for each individual to LPS</span></span>
-<span id="cb11-42"><a href="#cb11-42" tabindex="-1"></a>  </span>
+<span id="cb11-42"><a href="#cb11-42" tabindex="-1"></a></span>
 <span id="cb11-43"><a href="#cb11-43" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgA_size_data[K]; <span class="co">// number of IgA antibody titres and time points for each individual to LPS</span></span>
-<span id="cb11-44"><a href="#cb11-44" tabindex="-1"></a>  </span>
+<span id="cb11-44"><a href="#cb11-44" tabindex="-1"></a></span>
 <span id="cb11-45"><a href="#cb11-45" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau[K]; <span class="co">// number of exposures for each individual</span></span>
-<span id="cb11-46"><a href="#cb11-46" tabindex="-1"></a>  </span>
+<span id="cb11-46"><a href="#cb11-46" tabindex="-1"></a></span>
 <span id="cb11-47"><a href="#cb11-47" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LLD_size; <span class="co">// number of samples used to estimate TSI</span></span>
-<span id="cb11-48"><a href="#cb11-48" tabindex="-1"></a>  </span>
+<span id="cb11-48"><a href="#cb11-48" tabindex="-1"></a></span>
 <span id="cb11-49"><a href="#cb11-49" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] LLD_times; <span class="co">// observed times to use for TSI estimation</span></span>
-<span id="cb11-50"><a href="#cb11-50" tabindex="-1"></a>  </span>
+<span id="cb11-50"><a href="#cb11-50" tabindex="-1"></a></span>
 <span id="cb11-51"><a href="#cb11-51" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] HlyE_IgG_LLD_ab; <span class="co">// IgG antibody titres to HlyE used to estimate TSI</span></span>
-<span id="cb11-52"><a href="#cb11-52" tabindex="-1"></a>  </span>
+<span id="cb11-52"><a href="#cb11-52" tabindex="-1"></a></span>
 <span id="cb11-53"><a href="#cb11-53" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] HlyE_IgA_LLD_ab; <span class="co">// IgA antibody titres to HlyE used to estimate TSI</span></span>
-<span id="cb11-54"><a href="#cb11-54" tabindex="-1"></a>  </span>
+<span id="cb11-54"><a href="#cb11-54" tabindex="-1"></a></span>
 <span id="cb11-55"><a href="#cb11-55" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] LPS_IgG_LLD_ab; <span class="co">// IgG antibody titres to LPS used to estimate TSI</span></span>
-<span id="cb11-56"><a href="#cb11-56" tabindex="-1"></a>  </span>
+<span id="cb11-56"><a href="#cb11-56" tabindex="-1"></a></span>
 <span id="cb11-57"><a href="#cb11-57" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] LPS_IgA_LLD_ab; <span class="co">// IgA antibody titres to LPS used to estimate TSI</span></span>
 <span id="cb11-58"><a href="#cb11-58" tabindex="-1"></a></span>
 <span id="cb11-59"><a href="#cb11-59" tabindex="-1"></a>  <span class="co"># prior information</span></span>
@@ -592,7 +568,7 @@ observations between them.</p>
 <span id="cb12-64"><a href="#cb12-64" tabindex="-1"></a></span>
 <span id="cb12-65"><a href="#cb12-65" tabindex="-1"></a></span>
 <span id="cb12-66"><a href="#cb12-66" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span>:K) { <span class="co">// loop through each individual</span></span>
-<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a>  </span>
+<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a></span>
 <span id="cb12-68"><a href="#cb12-68" tabindex="-1"></a>    <span class="co">// need to get the observed times for each individual separately for each</span></span>
 <span id="cb12-69"><a href="#cb12-69" tabindex="-1"></a>    <span class="co">// antibody class/antigen given the different sizes of vectors</span></span>
 <span id="cb12-70"><a href="#cb12-70" tabindex="-1"></a>    <span class="dt">vector</span>[HlyE_IgG_size_data[i]] HlyE_IgG_time_seg = segment(HlyE_IgG_times, sum(HlyE_IgG_size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, HlyE_IgG_size_data[i]);</span>
@@ -611,22 +587,22 @@ observations between them.</p>
 <span id="cb12-83"><a href="#cb12-83" tabindex="-1"></a>    <span class="co">// model-predicted antibody titres for IgG titres to HlyE</span></span>
 <span id="cb12-84"><a href="#cb12-84" tabindex="-1"></a>      HlyE_IgG_pred_ab[j] += biphasic_model(HlyE_IgG_r_a[i], HlyE_IgG_r_s[i], HlyE_IgG_r_l[i], HlyE_IgG_A_0[i], HlyE_IgG_beta[i], HlyE_IgG_rho[i], HlyE_IgG_time_seg[j], taus[i]);</span>
 <span id="cb12-85"><a href="#cb12-85" tabindex="-1"></a>    }</span>
-<span id="cb12-86"><a href="#cb12-86" tabindex="-1"></a>    </span>
+<span id="cb12-86"><a href="#cb12-86" tabindex="-1"></a></span>
 <span id="cb12-87"><a href="#cb12-87" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span>:num_elements(HlyE_IgA_time_seg)) { <span class="co">// calculate the</span></span>
 <span id="cb12-88"><a href="#cb12-88" tabindex="-1"></a>    <span class="co">// model-predicted antibody titres for IgA titres to HlyE</span></span>
 <span id="cb12-89"><a href="#cb12-89" tabindex="-1"></a>      HlyE_IgA_pred_ab[j] += biphasic_model(HlyE_IgA_r_a[i], HlyE_IgA_r_s[i], HlyE_IgA_r_l[i], HlyE_IgA_A_0[i], HlyE_IgA_beta[i], HlyE_IgA_rho[i], HlyE_IgA_time_seg[j], taus[i]);</span>
 <span id="cb12-90"><a href="#cb12-90" tabindex="-1"></a>    }</span>
-<span id="cb12-91"><a href="#cb12-91" tabindex="-1"></a>    </span>
+<span id="cb12-91"><a href="#cb12-91" tabindex="-1"></a></span>
 <span id="cb12-92"><a href="#cb12-92" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span>:num_elements(LPS_IgG_time_seg)) { <span class="co">// calculate the</span></span>
 <span id="cb12-93"><a href="#cb12-93" tabindex="-1"></a>    <span class="co">// model-predicted antibody titres for IgG titres to LPS</span></span>
 <span id="cb12-94"><a href="#cb12-94" tabindex="-1"></a>      LPS_IgG_pred_ab[j] += biphasic_model(LPS_IgG_r_a[i], LPS_IgG_r_s[i], LPS_IgG_r_l[i], LPS_IgG_A_0[i], LPS_IgG_beta[i], LPS_IgG_rho[i], LPS_IgG_time_seg[j], taus[i]);</span>
 <span id="cb12-95"><a href="#cb12-95" tabindex="-1"></a>    }</span>
-<span id="cb12-96"><a href="#cb12-96" tabindex="-1"></a>    </span>
+<span id="cb12-96"><a href="#cb12-96" tabindex="-1"></a></span>
 <span id="cb12-97"><a href="#cb12-97" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span>:num_elements(LPS_IgA_time_seg)) { <span class="co">// calculate the</span></span>
 <span id="cb12-98"><a href="#cb12-98" tabindex="-1"></a>    <span class="co">// model-predicted antibody titres for IgA titres to LPS</span></span>
 <span id="cb12-99"><a href="#cb12-99" tabindex="-1"></a>      LPS_IgA_pred_ab[j] += biphasic_model(LPS_IgA_r_a[i], LPS_IgA_r_s[i], LPS_IgA_r_l[i], LPS_IgA_A_0[i], LPS_IgA_beta[i], LPS_IgA_rho[i], LPS_IgA_time_seg[j], taus[i]);</span>
 <span id="cb12-100"><a href="#cb12-100" tabindex="-1"></a>    }</span>
-<span id="cb12-101"><a href="#cb12-101" tabindex="-1"></a>    </span>
+<span id="cb12-101"><a href="#cb12-101" tabindex="-1"></a></span>
 <span id="cb12-102"><a href="#cb12-102" tabindex="-1"></a>    <span class="co">// calculate the likelihood for the model-predicted antibody levels for</span></span>
 <span id="cb12-103"><a href="#cb12-103" tabindex="-1"></a>    <span class="co">// individual i across both antigens and antibody classes</span></span>
 <span id="cb12-104"><a href="#cb12-104" tabindex="-1"></a>    segment(HlyE_IgG_y, sum(HlyE_IgG_size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, HlyE_IgG_size_data[i]) ~ lognormal(vlognormal_mu(HlyE_IgG_pred_ab, log_sd), log_sd);</span>
@@ -634,7 +610,7 @@ observations between them.</p>
 <span id="cb12-106"><a href="#cb12-106" tabindex="-1"></a>    segment(HlyE_IgA_y, sum(HlyE_IgA_size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, HlyE_IgA_size_data[i]) ~ lognormal(vlognormal_mu(HlyE_IgA_pred_ab, log_sd), log_sd);</span>
 <span id="cb12-107"><a href="#cb12-107" tabindex="-1"></a>    segment(LPS_IgA_y, sum(LPS_IgA_size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, LPS_IgA_size_data[i]) ~ lognormal(vlognormal_mu(LPS_IgA_pred_ab, log_sd), log_sd);</span>
 <span id="cb12-108"><a href="#cb12-108" tabindex="-1"></a>  }</span>
-<span id="cb12-109"><a href="#cb12-109" tabindex="-1"></a>  </span>
+<span id="cb12-109"><a href="#cb12-109" tabindex="-1"></a></span>
 <span id="cb12-110"><a href="#cb12-110" tabindex="-1"></a>  <span class="co">// create vector for model-predicted antibody titres for TSI estimation</span></span>
 <span id="cb12-111"><a href="#cb12-111" tabindex="-1"></a>  <span class="dt">vector</span>[LLD_size] HlyE_IgG_pred_LLD;</span>
 <span id="cb12-112"><a href="#cb12-112" tabindex="-1"></a>  <span class="dt">vector</span>[LLD_size] HlyE_IgA_pred_LLD;</span>
@@ -645,14 +621,14 @@ observations between them.</p>
 <span id="cb12-117"><a href="#cb12-117" tabindex="-1"></a>  <span class="co">// model-predicted antibody titre</span></span>
 <span id="cb12-118"><a href="#cb12-118" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:LLD_size) {</span>
 <span id="cb12-119"><a href="#cb12-119" tabindex="-1"></a>    HlyE_IgG_pred_LLD[n] = biphasic_model_TSI(HlyE_IgG_r_a_TSI, HlyE_IgG_r_s_TSI, HlyE_IgG_r_l_TSI, HlyE_IgG_A_0_TSI, HlyE_IgG_beta_TSI, HlyE_IgG_rho_TSI, alpha, LLD_times[n]);</span>
-<span id="cb12-120"><a href="#cb12-120" tabindex="-1"></a>    </span>
+<span id="cb12-120"><a href="#cb12-120" tabindex="-1"></a></span>
 <span id="cb12-121"><a href="#cb12-121" tabindex="-1"></a>    HlyE_IgA_pred_LLD[n] = biphasic_model_TSI(HlyE_IgA_r_a_TSI, HlyE_IgA_r_s_TSI, HlyE_IgA_r_l_TSI, HlyE_IgA_A_0_TSI, HlyE_IgA_beta_TSI, HlyE_IgA_rho_TSI, alpha, LLD_times[n]);</span>
-<span id="cb12-122"><a href="#cb12-122" tabindex="-1"></a>    </span>
+<span id="cb12-122"><a href="#cb12-122" tabindex="-1"></a></span>
 <span id="cb12-123"><a href="#cb12-123" tabindex="-1"></a>    LPS_IgG_pred_LLD[n] = biphasic_model_TSI(LPS_IgG_r_a_TSI, LPS_IgG_r_s_TSI, LPS_IgG_r_l_TSI, LPS_IgG_A_0_TSI, LPS_IgG_beta_TSI, LPS_IgG_rho_TSI, alpha, LLD_times[n]);</span>
-<span id="cb12-124"><a href="#cb12-124" tabindex="-1"></a>    </span>
+<span id="cb12-124"><a href="#cb12-124" tabindex="-1"></a></span>
 <span id="cb12-125"><a href="#cb12-125" tabindex="-1"></a>    LPS_IgA_pred_LLD[n] = biphasic_model_TSI(LPS_IgA_r_a_TSI, LPS_IgA_r_s_TSI, LPS_IgA_r_l_TSI, LPS_IgA_A_0_TSI, LPS_IgA_beta_TSI, LPS_IgA_rho_TSI, alpha, LLD_times[n]);</span>
 <span id="cb12-126"><a href="#cb12-126" tabindex="-1"></a>  }</span>
-<span id="cb12-127"><a href="#cb12-127" tabindex="-1"></a>  </span>
+<span id="cb12-127"><a href="#cb12-127" tabindex="-1"></a></span>
 <span id="cb12-128"><a href="#cb12-128" tabindex="-1"></a>  <span class="co">// calculate the likelihood across both antigens and antibody classes</span></span>
 <span id="cb12-129"><a href="#cb12-129" tabindex="-1"></a>  HlyE_IgG_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgG_pred_LLD, log_sd), log_sd);</span>
 <span id="cb12-130"><a href="#cb12-130" tabindex="-1"></a>  HlyE_IgA_LLD_ab ~ lognormal(vlognormal_mu(HlyE_IgA_pred_LLD, log_sd), log_sd);</span>
@@ -690,7 +666,7 @@ is within the 95% credible intervals.</p>
 <span><span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowMedians.html" class="external-link">colMedians</a></span><span class="op">(</span><span class="va">model_posteriors</span><span class="op">$</span><span class="va">pred_TSI</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  52.60803 210.60803</span></span>
 <span></span>
-<span><span class="co"># 95% credible interval for each sample: </span></span>
+<span><span class="co"># 95% credible interval for each sample:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">model_posteriors</span><span class="op">$</span><span class="va">pred_TSI</span>, <span class="fl">2</span>, <span class="fu">bayestestR</span><span class="fu">::</span><span class="va">ci</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; 95% ETI: [15.98, 287.66]</span></span>
@@ -705,7 +681,7 @@ is within the 95% credible intervals.</p>
 <span>  <span class="fu">rename</span><span class="op">(</span><span class="st">"alpha"</span> <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">filtered_TSI_data</span>, by <span class="op">=</span> <span class="st">"ID"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_density</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">alpha</span>, fill <span class="op">=</span> <span class="va">variable</span><span class="op">)</span>, </span>
+<span>  <span class="fu">geom_density</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">alpha</span>, fill <span class="op">=</span> <span class="va">variable</span><span class="op">)</span>,</span>
 <span>               colour <span class="op">=</span> <span class="st">"white"</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_vline</span><span class="op">(</span>data <span class="op">=</span> <span class="va">filtered_TSI_data</span>,</span>
 <span>             <span class="fu">aes</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">sample_time</span><span class="op">)</span>,</span>
@@ -720,7 +696,7 @@ is within the 95% credible intervals.</p>
 <span>        legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"Time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">ID</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span></span></code></pre></div>
-<p><img src="typhoid_case_study-figures/unnamed-chunk-17-1.png" alt="" width="90%"></p>
+<p><img src="typhoid_case_study-figures/unnamed-chunk-16-1.png" alt="" width="95%"></p>
 </div>
 <div class="section level2">
 <h2 id="examining-results-for-entire-cohort-of-primary-infected-individuals">Examining results for entire cohort of primary infected
@@ -758,32 +734,32 @@ median estimated TSI is to the true TSI. As we can see, the use of the
 gamma prior leads to improved accuracy in recovering TSI compared to the
 use of the uninformative prior.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<code class="sourceCode R"><span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">analysis</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Uninformative prior"</span>,</span>
 <span>                                                <span class="st">"Normal prior"</span>,</span>
-<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                y <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                linetype <span class="op">=</span> <span class="st">"Reference\nline for\ntrue TSI"</span><span class="op">)</span>, </span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                y <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                linetype <span class="op">=</span> <span class="st">"Reference\nline for\ntrue TSI"</span><span class="op">)</span>,</span>
 <span>            linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                 y <span class="op">=</span> <span class="va">med</span>, </span>
-<span>                 group <span class="op">=</span> <span class="va">ID</span>, </span>
-<span>                 shape <span class="op">=</span> <span class="st">"Posterior\nmedian\nof TSI"</span><span class="op">)</span>, </span>
-<span>             colour <span class="op">=</span> <span class="st">"blue"</span>, </span>
-<span>             size <span class="op">=</span> <span class="fl">4</span>, </span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                 y <span class="op">=</span> <span class="va">med</span>,</span>
+<span>                 group <span class="op">=</span> <span class="va">ID</span>,</span>
+<span>                 shape <span class="op">=</span> <span class="st">"Posterior\nmedian\nof TSI"</span><span class="op">)</span>,</span>
+<span>             colour <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>             size <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>             alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_segment</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   xend <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   y <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   yend <span class="op">=</span> <span class="va">med</span>, </span>
+<span>  <span class="fu">geom_segment</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   xend <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   y <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   yend <span class="op">=</span> <span class="va">med</span>,</span>
 <span>                   group <span class="op">=</span> <span class="va">ID</span><span class="op">)</span>,</span>
-<span>               linetype <span class="op">=</span> <span class="st">"dashed"</span>, </span>
-<span>               colour <span class="op">=</span> <span class="st">"blue"</span>, </span>
-<span>               alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>               linetype <span class="op">=</span> <span class="st">"dashed"</span>,</span>
+<span>               colour <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>               alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>n.breaks <span class="op">=</span> <span class="fl">7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>n.breaks <span class="op">=</span> <span class="fl">8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"True time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -793,7 +769,7 @@ use of the uninformative prior.</p>
 <span>        axis.title.y<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>        axis.title<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.box.margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
-<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>, </span>
+<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.text<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.title<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.major<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
@@ -801,29 +777,29 @@ use of the uninformative prior.</p>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_grid</span><span class="op">(</span><span class="va">data</span> <span class="op">~</span> <span class="va">analysis</span><span class="op">)</span></span></code></pre></div>
-<p><img src="typhoid_case_study-figures/unnamed-chunk-20-1.png" alt="" width="95%">
-We can also calculate the continuous ranked probability score (CRPS) and
-the bias to better understand the performance of
+<p><img src="typhoid_case_study-figures/unnamed-chunk-19-1.png" alt="" width="95%"></p>
+<p>We can also calculate the continuous ranked probability score (CRPS)
+and the bias to better understand the performance of
 <code>seropredictor</code> in recovering TSI. These metrics indicate
 that error and bias in the recovery of TSI reduces with the use of the
 gamma prior compared to the uninformative prior.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># continuous ranked probability score</span></span>
-<span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
+<span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>TSI_class <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">sample_time</span>,</span>
 <span>                         breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">365</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
 <span>                         labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt; 12 months"</span>,</span>
-<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    crps_score <span class="op">=</span> <span class="fu">scoringRules</span><span class="fu">::</span><span class="fu">crps_sample</span><span class="op">(</span></span>
-<span>      y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>, </span>
-<span>      dat <span class="op">=</span> <span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>      y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>,</span>
+<span>      dat <span class="op">=</span> <span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    crps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">crps_score</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">crps</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   TSI_class    analysis             crps</span></span>
@@ -836,19 +812,19 @@ gamma prior compared to the uninformative prior.</p>
 <span><span class="co">#&gt; 6 &lt; 12 months  Uninformative prior  59.7</span></span>
 <span></span>
 <span><span class="co"># bias score</span></span>
-<span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
+<span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>TSI_class <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">sample_time</span>,</span>
 <span>                         breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">365</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
 <span>                         labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt; 12 months"</span>,</span>
-<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span>bias <span class="op">=</span> <span class="fu">scoringutils</span><span class="fu">::</span><span class="fu">bias_sample</span><span class="op">(</span>observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>,</span>
-<span>                                    predicted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">alpha</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    predicted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">alpha</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bias</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">bias</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   TSI_class    analysis             bias</span></span>
@@ -866,15 +842,15 @@ gamma prior compared to the uninformative prior.</p>
 <p>We can also see that there is a relationship with uncertainty in TSI
 estimates increasing as the median estimated TSI increases.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<code class="sourceCode R"><span><span class="va">typhoid_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span>,</span>
-<span>          CI_width <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>          CI_width <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">analysis</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Uninformative prior"</span>,</span>
 <span>                                                <span class="st">"Normal prior"</span>,</span>
-<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">med</span>, </span>
+<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">med</span>,</span>
 <span>                 y <span class="op">=</span> <span class="va">CI_width</span><span class="op">)</span>,</span>
 <span>             size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">analysis</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span> <span class="op">+</span></span>
@@ -885,14 +861,14 @@ estimates increasing as the median estimated TSI increases.</p>
 <span>        axis.title.y<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>        axis.title<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.box.margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
-<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>, </span>
+<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.text<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.title<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.major<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.minor<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="typhoid_case_study-figures/unnamed-chunk-22-1.png" alt="" width="95%"></p>
+<p><img src="typhoid_case_study-figures/unnamed-chunk-21-1.png" alt="" width="95%"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -914,7 +890,12 @@ estimates increasing as the median estimated TSI increases.</p>
 
 
 
-
-
-  </body>
+  <script>
+document.querySelectorAll(".page-header h1, .dropdown-item, dt a").forEach(function (el) {
+  el.innerHTML = el.innerHTML
+    .replace(/\*([^*]+)\*/g, function (match, text) { return "<em>" + text + "</em>"; })
+    .replace(/`([^`]+)`/g, function (match, text) { return "<code>" + text + "</code>"; });
+});
+</script>
+</body>
 </html>

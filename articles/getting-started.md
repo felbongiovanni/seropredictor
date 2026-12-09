@@ -127,9 +127,11 @@ where
 
 Noting that the decay rate for each immune component is related to its
 half-life by
+
 ``` math
     \lambda_x = \frac{\log(2)}{t_{1/2}^x} \qquad \bigl(x \in \{S, L, A\}\bigr),
 ```
+
 where $`t_{1/2}^x`$ denotes the half-life of the component $`x`$.
 
 ## Choice of priors
@@ -153,9 +155,11 @@ require modification within the Stan script.
 We assume that the half-life of an IgG antibody ($`d_A`$) has a mean of
 21 days and follows a lognormal distribution parameterised by $`\mu`$
 and $`\sigma`$, giving
+
 ``` math
  d_A \sim \mathrm{LogNormal}(\log{(21)} - \frac{0.1^2}{2}, 0.1) 
 ```
+
 as a prior, where $`\mu = \log{(21)} - \frac{0.1^2}{2}`$, to ensure the
 mean of the distribution is equal to our expected value of 21, and
 $`\sigma = 0.1`$. We reason that 0.1 is an appropriate standard
@@ -165,9 +169,11 @@ lived.
 
 We also assume the half-life of short-lived plasma cells ($`d_S`$)
 follows a lognormal distribution of
+
 ``` math
  d_S \sim \mathrm{LogNormal}(\log{(3.5)} - \frac{0.25^2}{2}, 0.25) 
 ```
+
 where the mean is expected to be 3.5 days and $`\sigma = 0.25`$. We
 reason that 0.25 is an appropriate standard deviation as the 95%
 quantile interval of the distribution is \[2.25, 5.55\], which accounts
@@ -175,9 +181,11 @@ for cells that may be shorter or longer lived.
 
 Finally, we assume the prior distribution for the proportion of
 short-lived plasma cells ($`\rho`$) to be
+
 ``` math
  \rho \sim \mathrm{Beta}(8, 2) 
 ```
+
 which has a 95% quantile interval of \[0.52, 0.97\]. We deem this
 appropriate as we assume, given the literature, that the majority of the
 plasma cell response to infection would be the short-lived component
@@ -186,9 +194,11 @@ rather than the long-lived component.
 We also set priors for parameters determining standard deviations from
 population-level mean and measurement error (all of these parameters are
 represented below by $`\theta`$) to be
+
 ``` math
  \theta \sim \mathrm{LogNormal}(-0.5, 0.5) 
 ```
+
 which is similar to a truncated $`\mathrm{Normal}(0, 1)`$ but with a
 heavier right tail to allow for greater deviation from the mean, which
 may be important for parameters such as $`\beta`$ and $`A_0`$. Of

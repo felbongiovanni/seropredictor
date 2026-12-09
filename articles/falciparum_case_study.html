@@ -62,7 +62,8 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Applying `seropredictor` to a *Plasmodium falciparum* case study</h1>
+
+      <h1>Applying `seropredictor` to a *Plasmodium falciparum* case study</h1>
             
       
 
@@ -71,17 +72,6 @@
 
     
     
-<style type="text/css">
-body .main-content {
-  max-width: 4000px !important;
-  width: 4000px !important;
-}
-body {
-  max-width: 4000px !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-</style>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -93,7 +83,7 @@ falciparum</em>. The objective of the case study is to test the
 performance of <code>seropredictor</code> in recovering
 time-since-infection (TSI) based on randomly selecting two sample times
 for each individual to treat as “unknown”. Files related to this case
-study can be found in <strong>case_studies/falciparum_data/</strong>.
+study can be found in <a href="https://github.com/felbongiovanni/seropredictor/tree/main/case_studies/falciparum_data" class="external-link"><strong>case_studies/falciparum_data</strong></a>.
 First, we must ensure our data is in the correct format.</p>
 </div>
 <div class="section level2">
@@ -107,8 +97,8 @@ al.</em> (2022)</a> is in the long-format.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">falciparum_data</span> <span class="op">&lt;-</span> <span class="fu">read_excel</span><span class="op">(</span><span class="fu">here</span><span class="op">(</span><span class="st">"case_studies/falciparum_data/data/yman_falciparum_data.xlsx"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">falciparum_data</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">select</span><span class="op">(</span><span class="va">study_idn</span>, <span class="va">exposure</span>, <span class="va">antigen</span>, <span class="va">t_d</span>, <span class="va">MFI</span>, <span class="va">log_MFI</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span><span class="va">falciparum_data</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">study_idn</span>, <span class="va">exposure</span>, <span class="va">antigen</span>, <span class="va">t_d</span>, <span class="va">MFI</span>, <span class="va">log_MFI</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 6</span></span>
 <span><span class="co">#&gt;   study_idn exposure           antigen   t_d MFI                log_MFI           </span></span>
@@ -204,21 +194,21 @@ for Stan later.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">prim_inf</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 114</span></span>
 <span><span class="co">#&gt; # Groups:   ID [2]</span></span>
-<span><span class="co">#&gt;   ID      sample_time exposure_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 trav_11          23             0 425.  56146. 56146.   2519.   576. 51662.  2887.     11558. 51937. 5357. 53560.</span></span>
-<span><span class="co">#&gt; 2 trav_11          85            NA   8.5 56146. 18319.   2615.   220. 16635.  1284.      4428. 17586. 5142. 56146.</span></span>
-<span><span class="co">#&gt; 3 trav_11         184            NA 153   50881.  8627.   1654.   168.  5045.   918.      4019. 13107. 2795. 56146.</span></span>
-<span><span class="co">#&gt; 4 trav_11         361            NA 342.  22579.  7076.   1914.   173.  3166.  1080.      3273. 10503. 2321. 29660.</span></span>
-<span><span class="co">#&gt; 5 trav_12           0             0 187    5929.  4809.   1585.   212.  1997.  1028.      1717.  5002. 1768.  2249.</span></span>
-<span><span class="co">#&gt; 6 trav_12          13            NA 110.  11581. 56146.   2452.   378.  3385.  1097.      2606. 56146. 3317.  5616.</span></span>
-<span><span class="co">#&gt; # ℹ 100 more variables: MSP10 &lt;dbl&gt;, MSP11 &lt;dbl&gt;, MSP1_19 &lt;dbl&gt;, MSP1_Block2_3D7_full &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_3D7_repeat &lt;dbl&gt;, MSP1_Block2_K1_flank &lt;dbl&gt;, MSP1_Block2_MAD20_full &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_MAD20_repeat &lt;dbl&gt;, MSP1_Block2_PaloAlto_repeat &lt;dbl&gt;, MSP1_Block2_R033 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_Wellcome_full &lt;dbl&gt;, MSP1_Block2_Wellcome_repeat &lt;dbl&gt;, MSP2 &lt;dbl&gt;, MSP2_CH15019DBL2 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP2_CHO &lt;dbl&gt;, MSP2_DD2 &lt;dbl&gt;, MSP3 &lt;dbl&gt;, MSP3.5 &lt;dbl&gt;, MSP3.6 &lt;dbl&gt;, MSP3_3D7 &lt;dbl&gt;, MSP3_K1 &lt;dbl&gt;, MSP4 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP5 &lt;dbl&gt;, MSP6 &lt;dbl&gt;, MSP7 &lt;dbl&gt;, MSP8 &lt;dbl&gt;, MSP9 &lt;dbl&gt;, MSPDBL2_C_terminal &lt;dbl&gt;, MSPDBL2_N_terminal &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSPDBL_C_terminal &lt;dbl&gt;, MSPDBL_N_terminal &lt;dbl&gt;, MSRP1 &lt;dbl&gt;, MSRP2 &lt;dbl&gt;, MSRP3 &lt;dbl&gt;, MSRP4 &lt;dbl&gt;, …</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID      sample_time exposure_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1  MSP10  MSP11 MSP1_19</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 trav_11          23             0 425.  56146. 56146.   2519.   576. 51662.  2887.     11558. 51937. 5357. 53560. 56146. 24915.  46467.</span></span>
+<span><span class="co">#&gt; 2 trav_11          85            NA   8.5 56146. 18319.   2615.   220. 16635.  1284.      4428. 17586. 5142. 56146. 30830.  8580.  22497.</span></span>
+<span><span class="co">#&gt; 3 trav_11         184            NA 153   50881.  8627.   1654.   168.  5045.   918.      4019. 13107. 2795. 56146. 17230.  6248.  16346.</span></span>
+<span><span class="co">#&gt; 4 trav_11         361            NA 342.  22579.  7076.   1914.   173.  3166.  1080.      3273. 10503. 2321. 29660. 15354.  4499.  17390.</span></span>
+<span><span class="co">#&gt; 5 trav_12           0             0 187    5929.  4809.   1585.   212.  1997.  1028.      1717.  5002. 1768.  2249.  5128.  3203.   9432.</span></span>
+<span><span class="co">#&gt; 6 trav_12          13            NA 110.  11581. 56146.   2452.   378.  3385.  1097.      2606. 56146. 3317.  5616. 29544. 25409.  56146.</span></span>
+<span><span class="co">#&gt; # ℹ 97 more variables: MSP1_Block2_3D7_full &lt;dbl&gt;, MSP1_Block2_3D7_repeat &lt;dbl&gt;, MSP1_Block2_K1_flank &lt;dbl&gt;, MSP1_Block2_MAD20_full &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP1_Block2_MAD20_repeat &lt;dbl&gt;, MSP1_Block2_PaloAlto_repeat &lt;dbl&gt;, MSP1_Block2_R033 &lt;dbl&gt;, MSP1_Block2_Wellcome_full &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP1_Block2_Wellcome_repeat &lt;dbl&gt;, MSP2 &lt;dbl&gt;, MSP2_CH15019DBL2 &lt;dbl&gt;, MSP2_CHO &lt;dbl&gt;, MSP2_DD2 &lt;dbl&gt;, MSP3 &lt;dbl&gt;, MSP3.5 &lt;dbl&gt;, MSP3.6 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP3_3D7 &lt;dbl&gt;, MSP3_K1 &lt;dbl&gt;, MSP4 &lt;dbl&gt;, MSP5 &lt;dbl&gt;, MSP6 &lt;dbl&gt;, MSP7 &lt;dbl&gt;, MSP8 &lt;dbl&gt;, MSP9 &lt;dbl&gt;, MSPDBL2_C_terminal &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSPDBL2_N_terminal &lt;dbl&gt;, MSPDBL_C_terminal &lt;dbl&gt;, MSPDBL_N_terminal &lt;dbl&gt;, MSRP1 &lt;dbl&gt;, MSRP2 &lt;dbl&gt;, MSRP3 &lt;dbl&gt;, MSRP4 &lt;dbl&gt;, MSRP5 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MTRAP &lt;dbl&gt;, P12 &lt;dbl&gt;, P34 &lt;dbl&gt;, P38 &lt;dbl&gt;, P41 &lt;dbl&gt;, PF10_0166 &lt;dbl&gt;, PF113 &lt;dbl&gt;, PF13_0125 &lt;dbl&gt;, PF1400044 &lt;dbl&gt;, PF3D7_0206200 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   PF3D7_0525800_IMC1g &lt;dbl&gt;, PF3D7_0606800 &lt;dbl&gt;, PF3D7_0629500_SEG1 &lt;dbl&gt;, PF3D7_0629500_SEG2 &lt;dbl&gt;, PF3D7_0730800_2 &lt;dbl&gt;, PF3D7_0830500 &lt;dbl&gt;, …</span></span></code></pre></div>
 <p>Note that for our analysis we use the observed <strong>MFI antibody
 titres</strong> not <strong>log-transformed MFI</strong>. This is
 because we will be using a <strong>lognormal distribution for our
@@ -232,37 +222,37 @@ not estimate the TSI for them.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4568</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">prim_inf_TSI_data</span> <span class="op">&lt;-</span> <span class="va">prim_inf</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">sample_time</span> <span class="op">&gt;</span> <span class="fl">14</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">slice_sample</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="op">-</span><span class="va">exposure_time</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">prev_exp_TSI_data</span> <span class="op">&lt;-</span> <span class="va">prev_exp</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">sample_time</span> <span class="op">&gt;</span> <span class="fl">14</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">slice_sample</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="op">-</span><span class="va">exposure_time</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">prim_inf_TSI_data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 113</span></span>
 <span><span class="co">#&gt; # Groups:   ID [3]</span></span>
-<span><span class="co">#&gt;   ID      sample_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1  MSP10  MSP11</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 trav_11         184  153  50881.  8627.   1654.  168.   5045.   918.      4019. 13107. 2795. 56146. 17230.  6248.</span></span>
-<span><span class="co">#&gt; 2 trav_11         361  342. 22579.  7076.   1914.  173.   3166.  1080.      3273. 10503. 2321. 29660. 15354.  4499.</span></span>
-<span><span class="co">#&gt; 3 trav_21          91  185.  4624.  5106.   1441.  110.   1164.   789.      1573. 18393. 1600.  5782.  8355.  3402.</span></span>
-<span><span class="co">#&gt; 4 trav_21          32  392   5260.  8931.   1293.  161.   1234.   763.      1250. 54889. 1226.  9406. 24532.  7845.</span></span>
-<span><span class="co">#&gt; 5 trav_28          89  142.  6200. 21830.   2287.  184.   1335.   852.      2019. 56146. 1728.  7166. 56146. 14296.</span></span>
-<span><span class="co">#&gt; 6 trav_28         395  134.  4879.  3427.   1707.   46.0  1212.  1126.      1874.  4050. 1553.  4692.  5843.  5836.</span></span>
-<span><span class="co">#&gt; # ℹ 98 more variables: MSP1_19 &lt;dbl&gt;, MSP1_Block2_3D7_full &lt;dbl&gt;, MSP1_Block2_3D7_repeat &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_K1_flank &lt;dbl&gt;, MSP1_Block2_MAD20_full &lt;dbl&gt;, MSP1_Block2_MAD20_repeat &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_PaloAlto_repeat &lt;dbl&gt;, MSP1_Block2_R033 &lt;dbl&gt;, MSP1_Block2_Wellcome_full &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP1_Block2_Wellcome_repeat &lt;dbl&gt;, MSP2 &lt;dbl&gt;, MSP2_CH15019DBL2 &lt;dbl&gt;, MSP2_CHO &lt;dbl&gt;, MSP2_DD2 &lt;dbl&gt;, MSP3 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP3.5 &lt;dbl&gt;, MSP3.6 &lt;dbl&gt;, MSP3_3D7 &lt;dbl&gt;, MSP3_K1 &lt;dbl&gt;, MSP4 &lt;dbl&gt;, MSP5 &lt;dbl&gt;, MSP6 &lt;dbl&gt;, MSP7 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSP8 &lt;dbl&gt;, MSP9 &lt;dbl&gt;, MSPDBL2_C_terminal &lt;dbl&gt;, MSPDBL2_N_terminal &lt;dbl&gt;, MSPDBL_C_terminal &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   MSPDBL_N_terminal &lt;dbl&gt;, MSRP1 &lt;dbl&gt;, MSRP2 &lt;dbl&gt;, MSRP3 &lt;dbl&gt;, MSRP4 &lt;dbl&gt;, MSRP5 &lt;dbl&gt;, MTRAP &lt;dbl&gt;, …</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID      sample_time  AARP   AMA1    ASP CLAG3.2 EBA140 EBA175 EBA181 ETRAMP10.2   GAMA  H101   MSP1  MSP10  MSP11 MSP1_19 MSP1_Block2_3D7_full</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;                &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 trav_11         184  153  50881.  8627.   1654.  168.   5045.   918.      4019. 13107. 2795. 56146. 17230.  6248.  16346.                1540.</span></span>
+<span><span class="co">#&gt; 2 trav_11         361  342. 22579.  7076.   1914.  173.   3166.  1080.      3273. 10503. 2321. 29660. 15354.  4499.  17390.                1970.</span></span>
+<span><span class="co">#&gt; 3 trav_21          91  185.  4624.  5106.   1441.  110.   1164.   789.      1573. 18393. 1600.  5782.  8355.  3402.  29711.                1860.</span></span>
+<span><span class="co">#&gt; 4 trav_21          32  392   5260.  8931.   1293.  161.   1234.   763.      1250. 54889. 1226.  9406. 24532.  7845.  56146.                1467.</span></span>
+<span><span class="co">#&gt; 5 trav_28          89  142.  6200. 21830.   2287.  184.   1335.   852.      2019. 56146. 1728.  7166. 56146. 14296.  29265.                1885.</span></span>
+<span><span class="co">#&gt; 6 trav_28         395  134.  4879.  3427.   1707.   46.0  1212.  1126.      1874.  4050. 1553.  4692.  5843.  5836.  11119.                1485.</span></span>
+<span><span class="co">#&gt; # ℹ 96 more variables: MSP1_Block2_3D7_repeat &lt;dbl&gt;, MSP1_Block2_K1_flank &lt;dbl&gt;, MSP1_Block2_MAD20_full &lt;dbl&gt;, MSP1_Block2_MAD20_repeat &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP1_Block2_PaloAlto_repeat &lt;dbl&gt;, MSP1_Block2_R033 &lt;dbl&gt;, MSP1_Block2_Wellcome_full &lt;dbl&gt;, MSP1_Block2_Wellcome_repeat &lt;dbl&gt;, MSP2 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP2_CH15019DBL2 &lt;dbl&gt;, MSP2_CHO &lt;dbl&gt;, MSP2_DD2 &lt;dbl&gt;, MSP3 &lt;dbl&gt;, MSP3.5 &lt;dbl&gt;, MSP3.6 &lt;dbl&gt;, MSP3_3D7 &lt;dbl&gt;, MSP3_K1 &lt;dbl&gt;, MSP4 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSP5 &lt;dbl&gt;, MSP6 &lt;dbl&gt;, MSP7 &lt;dbl&gt;, MSP8 &lt;dbl&gt;, MSP9 &lt;dbl&gt;, MSPDBL2_C_terminal &lt;dbl&gt;, MSPDBL2_N_terminal &lt;dbl&gt;, MSPDBL_C_terminal &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   MSPDBL_N_terminal &lt;dbl&gt;, MSRP1 &lt;dbl&gt;, MSRP2 &lt;dbl&gt;, MSRP3 &lt;dbl&gt;, MSRP4 &lt;dbl&gt;, MSRP5 &lt;dbl&gt;, MTRAP &lt;dbl&gt;, P12 &lt;dbl&gt;, P34 &lt;dbl&gt;, P38 &lt;dbl&gt;, P41 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   PF10_0166 &lt;dbl&gt;, PF113 &lt;dbl&gt;, PF13_0125 &lt;dbl&gt;, PF1400044 &lt;dbl&gt;, PF3D7_0206200 &lt;dbl&gt;, PF3D7_0525800_IMC1g &lt;dbl&gt;, PF3D7_0606800 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   PF3D7_0629500_SEG1 &lt;dbl&gt;, PF3D7_0629500_SEG2 &lt;dbl&gt;, PF3D7_0730800_2 &lt;dbl&gt;, PF3D7_0830500 &lt;dbl&gt;, PF3D7_0831400 &lt;dbl&gt;, PF3D7_0925900 &lt;dbl&gt;, …</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="preparing-data-for-stan">Preparing data for Stan<a class="anchor" aria-label="anchor" href="#preparing-data-for-stan"></a>
@@ -283,9 +273,9 @@ infected cohort. We will use those antigens for this case study.</p>
 <p>We use the <strong>negative controls</strong> to guide the choice of
 prior mean for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mathrm{A}_0</annotation></semantics></math>
-for each antigen. Note that, unlike for the <a href="est-TSI-longitudinal.html">simulated case study</a>, and the user
-provided scripts in <strong>user_scripts/</strong>, we do not provide
-prior information for
+for each antigen. Note that, unlike for the <a href="https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.html">simulated
+case study</a>, and the user provided scripts in <a href="https://github.com/felbongiovanni/seropredictor/tree/main/user_scripts" class="external-link"><strong>user_scripts</strong></a>,
+we do not provide prior information for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>L</mi></msub><annotation encoding="application/x-tex">d_L</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
@@ -367,10 +357,10 @@ possible TSI estimates and to test model convergence.</p>
 <h2 id="stan-code-walk-through">Stan code walk-through<a class="anchor" aria-label="anchor" href="#stan-code-walk-through"></a>
 </h2>
 <p>For detailed information about the Stan code to get a better
-understanding of the model fitting process, please see <a href="est-TSI-longitudinal.html">Guide to estimating
-time-since-infection with multiple serological samples</a>. There are
-only two key changes we make from the code detailed for the simulated
-data compared to this case study:</p>
+understanding of the model fitting process, please see <a href="https://felbongiovanni.github.io/seropredictor/articles/est-TSI-longitudinal.html">guide
+to estimating time-since-infection with multiple serological
+samples</a>. There are only two key changes we make from the code
+detailed for the simulated data compared to this case study:</p>
 <ul>
 <li>we use a <strong>lognormal distribution for the
 likelihood</strong>
@@ -379,8 +369,7 @@ likelihood</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mathrm{A}_0</annotation></semantics></math>)
 within the Stan file</li>
 </ul>
-<p>Stan files used for this case study are available in the
-<strong>case_studies/falciparum_data/est_TSI_longitudinal/</strong>
+<p>Stan files used for this case study are available in the <a href="https://github.com/felbongiovanni/seropredictor/tree/main/case_studies/falciparum_data/est_TSI_longitudinal" class="external-link"><strong>case_studies/falciparum_data/est_TSI_longitudinal</strong></a>
 folder.</p>
 </div>
 <div class="section level2">
@@ -412,7 +401,7 @@ is within the 95% credible intervals.</p>
 <span><span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowMedians.html" class="external-link">colMedians</a></span><span class="op">(</span><span class="va">model_posteriors</span><span class="op">$</span><span class="va">pred_TSI</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 198.2518 375.2518</span></span>
 <span></span>
-<span><span class="co"># 95% credible interval for each sample: </span></span>
+<span><span class="co"># 95% credible interval for each sample:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">model_posteriors</span><span class="op">$</span><span class="va">pred_TSI</span>, <span class="fl">2</span>, <span class="fu">bayestestR</span><span class="fu">::</span><span class="va">ci</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; 95% ETI: [72.98, 416.99]</span></span>
@@ -427,7 +416,7 @@ is within the 95% credible intervals.</p>
 <span>  <span class="fu">rename</span><span class="op">(</span><span class="st">"alpha"</span> <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">filtered_TSI_data</span>, by <span class="op">=</span> <span class="st">"ID"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_density</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">alpha</span>, fill <span class="op">=</span> <span class="va">variable</span><span class="op">)</span>, </span>
+<span>  <span class="fu">geom_density</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">alpha</span>, fill <span class="op">=</span> <span class="va">variable</span><span class="op">)</span>,</span>
 <span>               colour <span class="op">=</span> <span class="st">"white"</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_vline</span><span class="op">(</span>data <span class="op">=</span> <span class="va">filtered_TSI_data</span>,</span>
 <span>             <span class="fu">aes</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">sample_time</span><span class="op">)</span>,</span>
@@ -442,7 +431,7 @@ is within the 95% credible intervals.</p>
 <span>        legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"Time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">ID</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span></span></code></pre></div>
-<p><img src="falciparum_case_study-figures/unnamed-chunk-14-1.png" alt="" width="90%"></p>
+<p><img src="falciparum_case_study-figures/unnamed-chunk-13-1.png" alt="" width="95%"></p>
 </div>
 <div class="section level2">
 <h2 id="examining-results-for-entire-cohort-of-primary-infected-individuals">Examining results for entire cohort of primary infected
@@ -480,32 +469,32 @@ median estimated TSI is to the true TSI. As we can see, the use of the
 gamma prior leads to improved accuracy in recovering TSI compared to the
 use of the uninformative prior.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<code class="sourceCode R"><span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">analysis</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Uninformative prior"</span>,</span>
 <span>                                                <span class="st">"Normal prior"</span>,</span>
-<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                y <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                linetype <span class="op">=</span> <span class="st">"Reference\nline for\ntrue TSI"</span><span class="op">)</span>, </span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                y <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                linetype <span class="op">=</span> <span class="st">"Reference\nline for\ntrue TSI"</span><span class="op">)</span>,</span>
 <span>            linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                 y <span class="op">=</span> <span class="va">med</span>, </span>
-<span>                 group <span class="op">=</span> <span class="va">ID</span>, </span>
-<span>                 shape <span class="op">=</span> <span class="st">"Posterior\nmedian\nof TSI"</span><span class="op">)</span>, </span>
-<span>             colour <span class="op">=</span> <span class="st">"blue"</span>, </span>
-<span>             size <span class="op">=</span> <span class="fl">4</span>, </span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                 y <span class="op">=</span> <span class="va">med</span>,</span>
+<span>                 group <span class="op">=</span> <span class="va">ID</span>,</span>
+<span>                 shape <span class="op">=</span> <span class="st">"Posterior\nmedian\nof TSI"</span><span class="op">)</span>,</span>
+<span>             colour <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>             size <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>             alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_segment</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   xend <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   y <span class="op">=</span> <span class="va">sample_time</span>, </span>
-<span>                   yend <span class="op">=</span> <span class="va">med</span>, </span>
+<span>  <span class="fu">geom_segment</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   xend <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   y <span class="op">=</span> <span class="va">sample_time</span>,</span>
+<span>                   yend <span class="op">=</span> <span class="va">med</span>,</span>
 <span>                   group <span class="op">=</span> <span class="va">ID</span><span class="op">)</span>,</span>
-<span>               linetype <span class="op">=</span> <span class="st">"dashed"</span>, </span>
-<span>               colour <span class="op">=</span> <span class="st">"blue"</span>, </span>
-<span>               alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>               linetype <span class="op">=</span> <span class="st">"dashed"</span>,</span>
+<span>               colour <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>               alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>n.breaks <span class="op">=</span> <span class="fl">7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>n.breaks <span class="op">=</span> <span class="fl">8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"True time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -515,7 +504,7 @@ use of the uninformative prior.</p>
 <span>        axis.title.y<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>        axis.title<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.box.margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
-<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>, </span>
+<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.text<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.title<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.major<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
@@ -523,30 +512,30 @@ use of the uninformative prior.</p>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_grid</span><span class="op">(</span><span class="va">data</span> <span class="op">~</span> <span class="va">analysis</span><span class="op">)</span></span></code></pre></div>
-<p><img src="falciparum_case_study-figures/unnamed-chunk-17-1.png" alt="" width="95%">
-We can also calculate the continuous ranked probability score (CRPS) and
-the bias to better understand the performance of
+<p><img src="falciparum_case_study-figures/unnamed-chunk-16-1.png" alt="" width="95%"></p>
+<p>We can also calculate the continuous ranked probability score (CRPS)
+and the bias to better understand the performance of
 <code>seropredictor</code> in recovering TSI. These metrics indicate
 that error in the recovery of TSI reduces with the use of the gamma
 prior compared to the uninformative prior. However, there is higher bias
 in TSI estimates with the use of the gamma prior.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># continuous ranked probability score</span></span>
-<span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
+<span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>TSI_class <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">sample_time</span>,</span>
 <span>                         breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">365</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
 <span>                         labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt; 12 months"</span>,</span>
-<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    crps_score <span class="op">=</span> <span class="fu">scoringRules</span><span class="fu">::</span><span class="fu">crps_sample</span><span class="op">(</span></span>
-<span>      y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>, </span>
-<span>      dat <span class="op">=</span> <span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>      y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>,</span>
+<span>      dat <span class="op">=</span> <span class="va">alpha</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    crps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">crps_score</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">crps</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   TSI_class    analysis             crps</span></span>
@@ -559,19 +548,19 @@ in TSI estimates with the use of the gamma prior.</p>
 <span><span class="co">#&gt; 6 &gt;= 12 months Uninformative prior  37.5</span></span>
 <span></span>
 <span><span class="co"># bias score</span></span>
-<span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
+<span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>TSI_class <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">sample_time</span>,</span>
 <span>                         breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">365</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
 <span>                         labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt; 12 months"</span>,</span>
-<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    <span class="st">"&gt;= 12 months"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">data</span>, <span class="va">analysis</span>, <span class="va">ID</span>, <span class="va">sample_time</span>, <span class="va">TSI_class</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span>bias <span class="op">=</span> <span class="fu">scoringutils</span><span class="fu">::</span><span class="fu">bias_sample</span><span class="op">(</span>observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sample_time</span><span class="op">)</span>,</span>
-<span>                                    predicted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">alpha</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>                                    predicted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">alpha</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">TSI_class</span>, <span class="va">analysis</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span></span>
 <span>    bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bias</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">bias</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   TSI_class    analysis                bias</span></span>
@@ -589,15 +578,15 @@ in TSI estimates with the use of the gamma prior.</p>
 <p>We can also see that there is a relationship with uncertainty in TSI
 estimates increasing as the median estimated TSI increases.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<code class="sourceCode R"><span><span class="va">prim_inf_longitudinal_TSI_estimates</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span>, <span class="va">analysis</span>, <span class="va">sample_time</span>, <span class="va">data</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">reframe</span><span class="op">(</span>med <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span>,</span>
-<span>          CI_width <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>          CI_width <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">bayestestR</span><span class="fu">::</span><span class="fu">ci</span><span class="op">(</span><span class="va">alpha</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">analysis</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Uninformative prior"</span>,</span>
 <span>                                                <span class="st">"Normal prior"</span>,</span>
-<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">med</span>, </span>
+<span>                                                <span class="st">"Gamma prior"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">med</span>,</span>
 <span>                 y <span class="op">=</span> <span class="va">CI_width</span><span class="op">)</span>,</span>
 <span>             size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">analysis</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span> <span class="op">+</span></span>
@@ -608,14 +597,14 @@ estimates increasing as the median estimated TSI increases.</p>
 <span>        axis.title.y<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>        axis.title<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.box.margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span>r <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
-<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>, </span>
+<span>        strip.text <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.text<span class="op">=</span><span class="fu">element_text</span><span class="op">(</span>size<span class="op">=</span><span class="fl">17</span><span class="op">)</span>,</span>
 <span>        legend.title<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.major<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        panel.grid.minor<span class="op">=</span><span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>        plot.tag <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">20</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
 <span>        panel.spacing.x <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">5</span>, <span class="st">"mm"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="falciparum_case_study-figures/unnamed-chunk-19-1.png" alt="" width="95%"></p>
+<p><img src="falciparum_case_study-figures/unnamed-chunk-18-1.png" alt="" width="95%"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -637,7 +626,12 @@ estimates increasing as the median estimated TSI increases.</p>
 
 
 
-
-
-  </body>
+  <script>
+document.querySelectorAll(".page-header h1, .dropdown-item, dt a").forEach(function (el) {
+  el.innerHTML = el.innerHTML
+    .replace(/\*([^*]+)\*/g, function (match, text) { return "<em>" + text + "</em>"; })
+    .replace(/`([^`]+)`/g, function (match, text) { return "<code>" + text + "</code>"; });
+});
+</script>
+</body>
 </html>

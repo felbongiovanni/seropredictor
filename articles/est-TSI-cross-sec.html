@@ -62,7 +62,8 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Guide to estimating time-since-infection with a single serological sample</h1>
+
+      <h1>Guide to estimating time-since-infection with a single serological sample</h1>
             
       
 
@@ -71,17 +72,6 @@
 
     
     
-<style type="text/css">
-body .main-content {
-  max-width: 4000px !important;
-  width: 4000px !important;
-}
-body {
-  max-width: 4000px !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-</style>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -90,20 +80,19 @@ of <strong>estimating time-since-infection</strong> (TSI) using a
 <strong>single serological sample</strong>. We will provide a guide to
 the expected format of the data required to pass into Stan and a walk
 through of the Stan code. This guide will walk-through the general
-outline of the scripts provided in the
-<strong>stan_scripts/est_TSI_cross_sec/</strong> folder, which are used
-for the case study of the simulated data. If you do not wish to estimate
-TSI and only want to conduct antibody kinetics modelling, please see the
-<a href="modelling-kinetics.html">Guide to modelling antibody
-kinetics</a>.</p>
+outline of the scripts provided in the <a href="https://github.com/felbongiovanni/seropredictor/tree/main/stan_scripts/est_TSI_cross_sec" class="external-link"><strong>stan_scripts/est_TSI_cross_sec</strong></a>
+folder, which are used for the case study of the simulated data. If you
+do not wish to estimate TSI and only want to conduct antibody kinetics
+modelling, please see the <a href="https://felbongiovanni.github.io/seropredictor/articles/modelling-kinetics.html">guide
+to modelling antibody kinetics</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="preparing-data-for-modelling">Preparing data for modelling<a class="anchor" aria-label="anchor" href="#preparing-data-for-modelling"></a>
 </h2>
 <p>An example is shown below of the expected format of the longitudinal
 serological data for the modelling of antibody kinetics, as discussed in
-the <a href="getting-started.html">Quick start guide to
-seropredictor</a> vignette.</p>
+the <a href="https://felbongiovanni.github.io/seropredictor/articles/getting-started.html">quick
+start guide to seropredictor</a> vignette.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">longitudinal_data</span>, n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 20 × 8</span></span>
@@ -223,7 +212,7 @@ for only that individual:</p>
 <span><span class="va">selected_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">TSI_data</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">filtered_TSI_data</span> <span class="op">&lt;-</span> <span class="va">TSI_data</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">ID</span> <span class="op">==</span> <span class="va">selected_id</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">ID</span> <span class="op">==</span> <span class="va">selected_id</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">slice_sample</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">filtered_TSI_data</span></span>
@@ -239,8 +228,8 @@ at once, you must filter the TSI data for only those individuals:</p>
 <span><span class="va">selected_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">TSI_data</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">filtered_TSI_data</span> <span class="op">&lt;-</span> <span class="va">TSI_data</span> <span class="op">%&gt;%</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">ID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">selected_id</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">ID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">selected_id</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">slice_sample</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">filtered_TSI_data</span></span>
@@ -311,14 +300,15 @@ Stan code.</p>
 </h3>
 <p>The first block, <code>functions</code>, specifies important
 functions that are required for modelling. The first function provided
-is the bi-phasic decay model as detailed in the <a href="getting-started.html">Quick start guide to seropredictor</a>.
-Descriptions of the other functions are commented below.</p>
+is the bi-phasic decay model as detailed in the <a href="https://felbongiovanni.github.io/seropredictor/articles/getting-started.html">quick
+start guide to seropredictor</a>. Descriptions of the other functions
+are commented below.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode stan"><code class="sourceCode stan"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="kw">functions</span> {</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="dt">real</span> biphasic_model(<span class="dt">real</span> r_a, <span class="dt">real</span> r_s, <span class="dt">real</span> r_l, <span class="dt">real</span> A_0, <span class="dt">real</span> beta, <span class="dt">real</span> rho, <span class="dt">real</span> time, <span class="dt">real</span> tau){</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>    <span class="cf">return</span> (time &gt;= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (<span class="dv">1</span>-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  }</span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  </span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="co">// the bi-phasic exponential decay model used for the estimation of TSI. </span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="co">// the bi-phasic exponential decay model used for the estimation of TSI.</span></span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  <span class="co">// The key difference between this model and the one above is the removal of</span></span>
 <span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="co">// the Heaviside function</span></span>
 <span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  <span class="dt">real</span> biphasic_model_TSI(<span class="dt">real</span> r_a, <span class="dt">real</span> r_s, <span class="dt">real</span> r_l, <span class="dt">real</span> A_0, <span class="dt">real</span> beta, <span class="dt">real</span> rho, <span class="dt">real</span> alpha){</span>
@@ -341,7 +331,7 @@ Descriptions of the other functions are commented below.</p>
 <span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a>    <span class="cf">return</span> mean_ab*beta;</span>
 <span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a>  }</span>
 <span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a></span>
-<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a>  <span class="co">// ensures that the model-predicted antibody titre or prior value on a </span></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a>  <span class="co">// ensures that the model-predicted antibody titre or prior value on a</span></span>
 <span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a>  <span class="co">// natural scale, obs_mean, is equal to the arithmetic mean of that observed</span></span>
 <span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a>  <span class="co">// antibody titre or prior value given the parameterisation of the lognormal</span></span>
 <span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a>  <span class="co">// distribution. This function handles a value that requires transformation.</span></span>
@@ -357,41 +347,41 @@ Descriptions of the other functions are commented below.</p>
 information that was provided in R, and formatted in the
 <code>prepare_stan_data_TSI</code> function, to Stan.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode stan"><code class="sourceCode stan"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="kw">data</span> {</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N; <span class="co">// the total number of data points passed in from the </span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N; <span class="co">// the total number of data points passed in from the</span></span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="co">// longitudinal data. This should be equal to the number of rows in the</span></span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="co">// longitudinal data</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  </span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a></span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; K; <span class="co">// the total number of unique individuals</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  </span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a></span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N_tau; <span class="co">// the total number of exposures, summed across all</span></span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="co">// individuals</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  </span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N] A1_y; <span class="co">// the total observed antibody titres from the </span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N] A1_y; <span class="co">// the total observed antibody titres from the</span></span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>  <span class="co">// longitudinal data for the first specified antigen. This will also be equal</span></span>
 <span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="co">// to the number of rows in the longitudinal data</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>  </span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N] A2_y; <span class="co">// the total observed antibody titres from the </span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N] A2_y; <span class="co">// the total observed antibody titres from the</span></span>
 <span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>  <span class="co">// longitudinal data for the second specified antigen. This will also be equal</span></span>
 <span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>  <span class="co">// to the number of rows in the longitudinal data</span></span>
-<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>  </span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a></span>
 <span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N] times; <span class="co">// the total sample times for all individuals in</span></span>
 <span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>  <span class="co">// the longitudinal data. This will also be equal to the number of rows in the</span></span>
 <span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>  <span class="co">// longitudinal data</span></span>
-<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  </span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a></span>
 <span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] taus; <span class="co">// the total exposure times for all individuals</span></span>
 <span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a>  <span class="co">// in the longitudinal data</span></span>
-<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a>  </span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a></span>
 <span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_data[K]; <span class="co">// the total number of antibody and time points</span></span>
-<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a>  <span class="co">// (it is assumed that the number of antibody samples = number of sample </span></span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a>  <span class="co">// (it is assumed that the number of antibody samples = number of sample</span></span>
 <span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>  <span class="co">// times) for each individual</span></span>
-<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a>  </span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a></span>
 <span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau[K]; <span class="co">// the number of exposures for each individual</span></span>
-<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>  </span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a></span>
 <span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N_ind_TSI; <span class="co">// number of individuals to estimate TSI for</span></span>
-<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>  </span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a></span>
 <span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A1_cross_sec_ab; <span class="co">// antigen 1 cross-sectional</span></span>
 <span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>  <span class="co">// antibody titres for the individuals we are estimating TSI for</span></span>
-<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>  </span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a></span>
 <span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A2_cross_sec_ab; <span class="co">// antigen 2 cross-sectional</span></span>
 <span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a>  <span class="co">// antibody titres for the individuals we are estimating TSI for</span></span>
 <span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a></span>
@@ -420,33 +410,33 @@ information that was provided in R, and formatted in the
 parameters we will be estimating.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode stan"><code class="sourceCode stan"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="kw">parameters</span> {</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="co">// individual-level parameters for the first specified antigen</span></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  </span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a></span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] A1_beta; <span class="co">// this is the boost of antibodies, it is</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="co">// estimated for each exposure so the number of beta parameters is equal to </span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="co">// estimated for each exposure so the number of beta parameters is equal to</span></span>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="co">// the number of exposures in the longitudinal data. If each individual has</span></span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="co">// one exposure, it is equal to the number of individuals</span></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  </span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a></span>
 <span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>,<span class="kw">upper</span>=<span class="dv">1</span>&gt;[K] A1_rho; <span class="co">// this is the proportion of short-lived</span></span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="co">// plasma cells, so it is bounded by [0,1]. There is one parameter for </span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="co">// plasma cells, so it is bounded by [0,1]. There is one parameter for</span></span>
 <span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>  <span class="co">// each individual</span></span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>  </span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a></span>
 <span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt;[K] A1_d_a; <span class="co">// this is the antibody (assumed to be IgG)</span></span>
-<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to </span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to</span></span>
 <span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>  <span class="co">// be &lt; 1 day. There is one parameter for each individual</span></span>
-<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>  </span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a></span>
 <span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt;[K] A1_d_l; <span class="co">// this is the long-lived plasma cell</span></span>
-<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to </span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to</span></span>
 <span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>  <span class="co">// be &lt; 1 day. There is one parameter for each individual</span></span>
-<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>  </span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a></span>
 <span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt;[K] A1_d_s; <span class="co">// this is the short-lived plasma cell</span></span>
-<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to </span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>  <span class="co">// half-life and has a lower-bound of 1 as we do not want the half-life to</span></span>
 <span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a>  <span class="co">// be &lt; 1 day. There is one parameter for each individual</span></span>
-<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a>  </span>
-<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A1_A_0; <span class="co">// this is the level of pre-existing antibodies. </span></span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A1_A_0; <span class="co">// this is the level of pre-existing antibodies.</span></span>
 <span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a>  <span class="co">// There is one parameter for each individual</span></span>
 <span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a></span>
 <span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a></span>
-<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a>  <span class="co">// individual-level parameters for the second specified antigen. The </span></span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a>  <span class="co">// individual-level parameters for the second specified antigen. The</span></span>
 <span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a>  <span class="co">// parameter meanings are the same as above, just for a different antigen</span></span>
 <span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] A2_beta;</span>
 <span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>,<span class="kw">upper</span>=<span class="dv">1</span>&gt;[K] A2_rho;</span>
@@ -454,8 +444,8 @@ parameters we will be estimating.</p>
 <span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt;[K] A2_d_l;</span>
 <span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt;[K] A2_d_s;</span>
 <span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A2_A_0;</span>
-<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a>  </span>
-<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a>  </span>
+<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a></span>
+<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a></span>
 <span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a>  <span class="co">// individual-level parameters for individuals we are estimating TSI for</span></span>
 <span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a>  <span class="co">// antigen 1</span></span>
 <span id="cb13-41"><a href="#cb13-41" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A1_beta_TSI;</span>
@@ -479,7 +469,7 @@ parameters we will be estimating.</p>
 <span id="cb13-59"><a href="#cb13-59" tabindex="-1"></a></span>
 <span id="cb13-60"><a href="#cb13-60" tabindex="-1"></a></span>
 <span id="cb13-61"><a href="#cb13-61" tabindex="-1"></a>  <span class="co">// population-level parameters to the first specified antigen. The meaning of</span></span>
-<span id="cb13-62"><a href="#cb13-62" tabindex="-1"></a>  <span class="co">// these parameters is the same as mentioned above at the individual-level, </span></span>
+<span id="cb13-62"><a href="#cb13-62" tabindex="-1"></a>  <span class="co">// these parameters is the same as mentioned above at the individual-level,</span></span>
 <span id="cb13-63"><a href="#cb13-63" tabindex="-1"></a>  <span class="co">// only estimated for the population-level mean</span></span>
 <span id="cb13-64"><a href="#cb13-64" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; A1_beta_mu;</span>
 <span id="cb13-65"><a href="#cb13-65" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>,<span class="kw">upper</span>=<span class="dv">1</span>&gt; A1_rho_mu;</span>
@@ -498,7 +488,7 @@ parameters we will be estimating.</p>
 <span id="cb13-78"><a href="#cb13-78" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; A1_A0_sd;</span>
 <span id="cb13-79"><a href="#cb13-79" tabindex="-1"></a></span>
 <span id="cb13-80"><a href="#cb13-80" tabindex="-1"></a></span>
-<span id="cb13-81"><a href="#cb13-81" tabindex="-1"></a>  <span class="co">// population-level parameters to the second specified antigen. The </span></span>
+<span id="cb13-81"><a href="#cb13-81" tabindex="-1"></a>  <span class="co">// population-level parameters to the second specified antigen. The</span></span>
 <span id="cb13-82"><a href="#cb13-82" tabindex="-1"></a>  <span class="co">// parameter meanings are the same as above, just for a different antigen</span></span>
 <span id="cb13-83"><a href="#cb13-83" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; A2_beta_mu;</span>
 <span id="cb13-84"><a href="#cb13-84" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>,<span class="kw">upper</span>=<span class="dv">1</span>&gt; A2_rho_mu;</span>
@@ -514,7 +504,7 @@ parameters we will be estimating.</p>
 <span id="cb13-94"><a href="#cb13-94" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; A2_ds_sd;</span>
 <span id="cb13-95"><a href="#cb13-95" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; A2_A0_sd;</span>
 <span id="cb13-96"><a href="#cb13-96" tabindex="-1"></a></span>
-<span id="cb13-97"><a href="#cb13-97" tabindex="-1"></a>  <span class="co">// measurement error for the likelihood function </span></span>
+<span id="cb13-97"><a href="#cb13-97" tabindex="-1"></a>  <span class="co">// measurement error for the likelihood function</span></span>
 <span id="cb13-98"><a href="#cb13-98" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; rate;</span>
 <span id="cb13-99"><a href="#cb13-99" tabindex="-1"></a>}</span></code></pre></div>
 </div>
@@ -532,7 +522,7 @@ using estimated parameter values.</p>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A2_r_a;</span>
 <span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A2_r_l;</span>
 <span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[K] A2_r_s;</span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>  </span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a></span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A1_r_a_TSI;</span>
 <span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A1_r_l_TSI;</span>
 <span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A1_r_s_TSI;</span>
@@ -542,7 +532,7 @@ using estimated parameter values.</p>
 <span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_ind_TSI] A2_r_s_TSI;</span>
 <span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a></span>
 <span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a></span>
-<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a>  <span class="co">// transform the estimated half-lives (declared in the model block) into </span></span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a>  <span class="co">// transform the estimated half-lives (declared in the model block) into</span></span>
 <span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a>  <span class="co">// decay rates</span></span>
 <span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a>  A1_r_a = log(<span class="dv">2</span>)./A1_d_a;</span>
 <span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a>  A1_r_s = log(<span class="dv">2</span>)./A1_d_s;</span>
@@ -551,7 +541,7 @@ using estimated parameter values.</p>
 <span id="cb14-26"><a href="#cb14-26" tabindex="-1"></a>  A2_r_a = log(<span class="dv">2</span>)./A2_d_a;</span>
 <span id="cb14-27"><a href="#cb14-27" tabindex="-1"></a>  A2_r_s = log(<span class="dv">2</span>)./A2_d_s;</span>
 <span id="cb14-28"><a href="#cb14-28" tabindex="-1"></a>  A2_r_l = log(<span class="dv">2</span>)./A2_d_l;</span>
-<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a>  </span>
+<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a></span>
 <span id="cb14-30"><a href="#cb14-30" tabindex="-1"></a>  A1_r_a_TSI = log(<span class="dv">2</span>)./A1_d_a_TSI;</span>
 <span id="cb14-31"><a href="#cb14-31" tabindex="-1"></a>  A1_r_s_TSI = log(<span class="dv">2</span>)./A1_d_s_TSI;</span>
 <span id="cb14-32"><a href="#cb14-32" tabindex="-1"></a>  A1_r_l_TSI = log(<span class="dv">2</span>)./A1_d_l_TSI;</span>
@@ -567,15 +557,15 @@ using estimated parameter values.</p>
 <p>This Stan code block is where inference occurs. In the prior block,
 we declared all of our parameters. Now, we conduct sampling for all the
 declared parameters and fit the model to the observed values. Reasoning
-behind the choice of hyperpriors is provided in the <a href="getting-started.html">Quick start guide to seropredictor</a>
-vignette.</p>
+behind the choice of hyperpriors is provided in the <a href="https://felbongiovanni.github.io/seropredictor/articles/getting-started.html">quick
+start guide to seropredictor</a> vignette.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode stan"><code class="sourceCode stan"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="kw">model</span> {</span>
-<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="co">// individual-level priors that are estimated given the population-level </span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="co">// individual-level priors that are estimated given the population-level</span></span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="co">// estimates</span></span>
-<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  </span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="co">// antigen 1</span></span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) <span class="kw">T</span>[<span class="dv">0</span>,<span class="dv">1</span>]; </span>
-<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="co">// the estimate for rho has to be a proportion between 0 and 1, the T[0,1] </span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) <span class="kw">T</span>[<span class="dv">0</span>,<span class="dv">1</span>];</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="co">// the estimate for rho has to be a proportion between 0 and 1, the T[0,1]</span></span>
 <span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>  <span class="co">// command truncates the lognormal distribution to restrict the support</span></span>
 <span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>  A1_d_l ~ lognormal(lognormal_mu(A1_dl_mu, A1_dl_sd), A1_dl_sd);</span>
 <span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>  A1_d_a ~ lognormal(lognormal_mu(A1_da_mu, A1_da_sd), A1_da_sd);</span>
@@ -584,16 +574,16 @@ vignette.</p>
 <span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>  A1_A_0 ~ lognormal(lognormal_mu(A1_A0_mu, A1_A0_sd), A1_A0_sd);</span>
 <span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a></span>
 <span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>  <span class="co">// antigen 2</span></span>
-<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) <span class="kw">T</span>[<span class="dv">0</span>,<span class="dv">1</span>]; </span>
-<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>  <span class="co">// the estimate for rho has to be a proportion between 0 and 1, the T[0,1] </span></span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) <span class="kw">T</span>[<span class="dv">0</span>,<span class="dv">1</span>];</span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>  <span class="co">// the estimate for rho has to be a proportion between 0 and 1, the T[0,1]</span></span>
 <span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a>  <span class="co">// command truncates the lognormal distribution to restrict the support</span></span>
 <span id="cb15-19"><a href="#cb15-19" tabindex="-1"></a>  A2_d_l ~ lognormal(lognormal_mu(A2_dl_mu, A2_dl_sd), A2_dl_sd);</span>
 <span id="cb15-20"><a href="#cb15-20" tabindex="-1"></a>  A2_d_a ~ lognormal(lognormal_mu(A2_da_mu, A2_da_sd), A2_da_sd);</span>
 <span id="cb15-21"><a href="#cb15-21" tabindex="-1"></a>  A2_d_s ~ lognormal(lognormal_mu(A2_ds_mu, A2_ds_sd), A2_ds_sd);</span>
 <span id="cb15-22"><a href="#cb15-22" tabindex="-1"></a>  A2_beta ~ lognormal(lognormal_mu(A2_beta_mu, A2_beta_sd), A2_beta_sd);</span>
 <span id="cb15-23"><a href="#cb15-23" tabindex="-1"></a>  A2_A_0 ~ lognormal(lognormal_mu(A2_A0_mu, A2_A0_sd), A2_A0_sd);</span>
-<span id="cb15-24"><a href="#cb15-24" tabindex="-1"></a>  </span>
-<span id="cb15-25"><a href="#cb15-25" tabindex="-1"></a>  </span>
+<span id="cb15-24"><a href="#cb15-24" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" tabindex="-1"></a></span>
 <span id="cb15-26"><a href="#cb15-26" tabindex="-1"></a>  <span class="co">// individual-level priors for individual we estimate TSI for</span></span>
 <span id="cb15-27"><a href="#cb15-27" tabindex="-1"></a>  <span class="co">// antigen 1</span></span>
 <span id="cb15-28"><a href="#cb15-28" tabindex="-1"></a>  A1_rho_TSI ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) <span class="kw">T</span>[<span class="dv">0</span>,<span class="dv">1</span>];</span>
@@ -610,7 +600,7 @@ vignette.</p>
 <span id="cb15-39"><a href="#cb15-39" tabindex="-1"></a>  A2_d_s_TSI ~ lognormal(lognormal_mu(A2_ds_mu, A2_ds_sd), A2_ds_sd);</span>
 <span id="cb15-40"><a href="#cb15-40" tabindex="-1"></a>  A2_beta_TSI ~ lognormal(lognormal_mu(A2_beta_mu, A2_beta_sd), A2_beta_sd);</span>
 <span id="cb15-41"><a href="#cb15-41" tabindex="-1"></a>  A2_A_0_TSI ~ lognormal(lognormal_mu(A2_A0_mu, A2_A0_sd), A2_A0_sd);</span>
-<span id="cb15-42"><a href="#cb15-42" tabindex="-1"></a>  </span>
+<span id="cb15-42"><a href="#cb15-42" tabindex="-1"></a></span>
 <span id="cb15-43"><a href="#cb15-43" tabindex="-1"></a>  <span class="co">// priors for TSI that we have tested and reported in our paper. Uncomment as</span></span>
 <span id="cb15-44"><a href="#cb15-44" tabindex="-1"></a>  <span class="co">// required to include for model fitting</span></span>
 <span id="cb15-45"><a href="#cb15-45" tabindex="-1"></a>  <span class="co">// alpha ~ normal(100, 200) T[14, 730];</span></span>
@@ -653,50 +643,50 @@ vignette.</p>
 <span id="cb15-82"><a href="#cb15-82" tabindex="-1"></a></span>
 <span id="cb15-83"><a href="#cb15-83" tabindex="-1"></a>  <span class="co">// model fitting process</span></span>
 <span id="cb15-84"><a href="#cb15-84" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span>:K) { <span class="co">// loop through each individual</span></span>
-<span id="cb15-85"><a href="#cb15-85" tabindex="-1"></a>  </span>
-<span id="cb15-86"><a href="#cb15-86" tabindex="-1"></a>    <span class="co">// each "segment" statement pulls the relevant data for each individual </span></span>
+<span id="cb15-85"><a href="#cb15-85" tabindex="-1"></a></span>
+<span id="cb15-86"><a href="#cb15-86" tabindex="-1"></a>    <span class="co">// each "segment" statement pulls the relevant data for each individual</span></span>
 <span id="cb15-87"><a href="#cb15-87" tabindex="-1"></a>    <span class="co">// from the vector of all data points fed into Stan. E.g., all sample</span></span>
 <span id="cb15-88"><a href="#cb15-88" tabindex="-1"></a>    <span class="co">// times are given to Stan in a vector where index 1--6 are the sample times</span></span>
 <span id="cb15-89"><a href="#cb15-89" tabindex="-1"></a>    <span class="co">// for individual 1, index 7--15 are the sample times for individual 2, etc.</span></span>
 <span id="cb15-90"><a href="#cb15-90" tabindex="-1"></a>    <span class="co">// to account for a ragged data structure. The "segment" statement grabs</span></span>
-<span id="cb15-91"><a href="#cb15-91" tabindex="-1"></a>    <span class="co">// the data at the correct index for each individual for sample time </span></span>
+<span id="cb15-91"><a href="#cb15-91" tabindex="-1"></a>    <span class="co">// the data at the correct index for each individual for sample time</span></span>
 <span id="cb15-92"><a href="#cb15-92" tabindex="-1"></a>    <span class="co">// (time_seg), observed exposure time (tau_seg), and estimated beta</span></span>
 <span id="cb15-93"><a href="#cb15-93" tabindex="-1"></a>    <span class="co">// parameters (A*_beta_seg)</span></span>
-<span id="cb15-94"><a href="#cb15-94" tabindex="-1"></a>    <span class="dt">vector</span>[size_data[i]] time_seg = segment(times, sum(size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_data[i]); </span>
+<span id="cb15-94"><a href="#cb15-94" tabindex="-1"></a>    <span class="dt">vector</span>[size_data[i]] time_seg = segment(times, sum(size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_data[i]);</span>
 <span id="cb15-95"><a href="#cb15-95" tabindex="-1"></a>    <span class="dt">vector</span>[size_tau[i]] tau_seg = segment(taus, sum(size_tau[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_tau[i]);</span>
 <span id="cb15-96"><a href="#cb15-96" tabindex="-1"></a></span>
 <span id="cb15-97"><a href="#cb15-97" tabindex="-1"></a>    <span class="dt">vector</span>[size_tau[i]] A1_beta_seg = segment(A1_beta, sum(size_tau[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_tau[i]);</span>
 <span id="cb15-98"><a href="#cb15-98" tabindex="-1"></a>    <span class="dt">vector</span>[size_tau[i]] A2_beta_seg = segment(A2_beta, sum(size_tau[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_tau[i]);</span>
 <span id="cb15-99"><a href="#cb15-99" tabindex="-1"></a></span>
-<span id="cb15-100"><a href="#cb15-100" tabindex="-1"></a>    <span class="co">// calculate the first term on the right-hand side of the bi-phasic model, </span></span>
+<span id="cb15-100"><a href="#cb15-100" tabindex="-1"></a>    <span class="co">// calculate the first term on the right-hand side of the bi-phasic model,</span></span>
 <span id="cb15-101"><a href="#cb15-101" tabindex="-1"></a>    <span class="co">// which is the decay of any pre-existing antibody levels over time which is</span></span>
 <span id="cb15-102"><a href="#cb15-102" tabindex="-1"></a>    <span class="co">// not reliant on an exposure time</span></span>
 <span id="cb15-103"><a href="#cb15-103" tabindex="-1"></a>    <span class="dt">vector</span>[size_data[i]] A1_pred_ab = A1_A_0[i]*exp(-A1_r_l[i]*time_seg);</span>
 <span id="cb15-104"><a href="#cb15-104" tabindex="-1"></a>    <span class="dt">vector</span>[size_data[i]] A2_pred_ab = A2_A_0[i]*exp(-A2_r_l[i]*time_seg);</span>
 <span id="cb15-105"><a href="#cb15-105" tabindex="-1"></a></span>
-<span id="cb15-106"><a href="#cb15-106" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span>:num_elements(time_seg)) { <span class="co">// loop through each time point for a </span></span>
+<span id="cb15-106"><a href="#cb15-106" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span>:num_elements(time_seg)) { <span class="co">// loop through each time point for a</span></span>
 <span id="cb15-107"><a href="#cb15-107" tabindex="-1"></a>    <span class="co">// single individual</span></span>
-<span id="cb15-108"><a href="#cb15-108" tabindex="-1"></a>      <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span>:num_elements(tau_seg)) { <span class="co">// loop through each of the exposure </span></span>
+<span id="cb15-108"><a href="#cb15-108" tabindex="-1"></a>      <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span>:num_elements(tau_seg)) { <span class="co">// loop through each of the exposure</span></span>
 <span id="cb15-109"><a href="#cb15-109" tabindex="-1"></a>      <span class="co">// times for the individual</span></span>
-<span id="cb15-110"><a href="#cb15-110" tabindex="-1"></a>      </span>
+<span id="cb15-110"><a href="#cb15-110" tabindex="-1"></a></span>
 <span id="cb15-111"><a href="#cb15-111" tabindex="-1"></a>      <span class="co">// calculate the model-predicted antibody level for individual i at time j</span></span>
 <span id="cb15-112"><a href="#cb15-112" tabindex="-1"></a>      <span class="co">// with exposure time k across both antigens</span></span>
 <span id="cb15-113"><a href="#cb15-113" tabindex="-1"></a>        A1_pred_ab[j] += biphasic_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta_seg[k], A1_rho[i], time_seg[j], tau_seg[k]);</span>
 <span id="cb15-114"><a href="#cb15-114" tabindex="-1"></a>        A2_pred_ab[j] += biphasic_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta_seg[k], A2_rho[i], time_seg[j], tau_seg[k]);</span>
 <span id="cb15-115"><a href="#cb15-115" tabindex="-1"></a>      }</span>
 <span id="cb15-116"><a href="#cb15-116" tabindex="-1"></a>    }</span>
-<span id="cb15-117"><a href="#cb15-117" tabindex="-1"></a>    </span>
+<span id="cb15-117"><a href="#cb15-117" tabindex="-1"></a></span>
 <span id="cb15-118"><a href="#cb15-118" tabindex="-1"></a>    <span class="co">// calculate the likelihood for the model-predicted antibody levels for</span></span>
 <span id="cb15-119"><a href="#cb15-119" tabindex="-1"></a>    <span class="co">// individual i across both antigens. Note that this is in vectorised form</span></span>
-<span id="cb15-120"><a href="#cb15-120" tabindex="-1"></a>    <span class="co">// (i.e., we calculate the likelihood for the full follow-up data for </span></span>
-<span id="cb15-121"><a href="#cb15-121" tabindex="-1"></a>    <span class="co">// individual i instead of for each time point individually). This doesn't </span></span>
+<span id="cb15-120"><a href="#cb15-120" tabindex="-1"></a>    <span class="co">// (i.e., we calculate the likelihood for the full follow-up data for</span></span>
+<span id="cb15-121"><a href="#cb15-121" tabindex="-1"></a>    <span class="co">// individual i instead of for each time point individually). This doesn't</span></span>
 <span id="cb15-122"><a href="#cb15-122" tabindex="-1"></a>    <span class="co">// change the likelihood calculation, just the efficiency of it</span></span>
 <span id="cb15-123"><a href="#cb15-123" tabindex="-1"></a>    segment(A1_y, sum(size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_data[i]) ~ gamma(vgamma_shape(A1_pred_ab, rate), rate);</span>
 <span id="cb15-124"><a href="#cb15-124" tabindex="-1"></a>    segment(A2_y, sum(size_data[:i<span class="dv">-1</span>])+<span class="dv">1</span>, size_data[i]) ~ gamma(vgamma_shape(A2_pred_ab, rate), rate);</span>
 <span id="cb15-125"><a href="#cb15-125" tabindex="-1"></a>  }</span>
-<span id="cb15-126"><a href="#cb15-126" tabindex="-1"></a>  </span>
+<span id="cb15-126"><a href="#cb15-126" tabindex="-1"></a></span>
 <span id="cb15-127"><a href="#cb15-127" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:N_ind_TSI) { <span class="co">// loop through each individual to estimate TSI for</span></span>
-<span id="cb15-128"><a href="#cb15-128" tabindex="-1"></a>    </span>
+<span id="cb15-128"><a href="#cb15-128" tabindex="-1"></a></span>
 <span id="cb15-129"><a href="#cb15-129" tabindex="-1"></a>    <span class="co">// calculate the model-predicted antibody titre for one individual at a time</span></span>
 <span id="cb15-130"><a href="#cb15-130" tabindex="-1"></a>    <span class="co">// across both antigens</span></span>
 <span id="cb15-131"><a href="#cb15-131" tabindex="-1"></a>    <span class="dt">real</span> A1_pred_cross_sec = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], alpha[n]);</span>
@@ -768,7 +758,7 @@ parameter estimate and the x-axis is the sample number. Note that by
 default this function does not include warmup sampling.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">traceplot</span><span class="op">(</span><span class="va">stan_fit</span>, pars <span class="op">=</span> <span class="st">"alpha"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-24-1.png" alt="" width="90%"></p>
+<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-23-1.png" alt="" width="95%"></p>
 </div>
 <div class="section level3">
 <h3 id="correlation-between-parameters">Correlation between parameters<a class="anchor" aria-label="anchor" href="#correlation-between-parameters"></a>
@@ -780,7 +770,7 @@ another and identify relationships between parameters within the
 model.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/pairs.html" class="external-link">pairs</a></span><span class="op">(</span><span class="va">stan_fit</span>, pars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A1_A0_mu"</span>, <span class="st">"A1_beta_mu"</span>, <span class="st">"A1_rho_mu"</span>, <span class="st">"A1_da_mu"</span>, <span class="st">"A1_ds_mu"</span>, <span class="st">"A1_dl_mu"</span>, <span class="st">"rate"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-25-1.png" alt="" width="90%"></p>
+<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-24-1.png" alt="" width="95%"></p>
 </div>
 <div class="section level3">
 <h3 id="extra-diagnostic-measures">Extra diagnostic measures<a class="anchor" aria-label="anchor" href="#extra-diagnostic-measures"></a>
@@ -839,14 +829,14 @@ seeing the full posterior distribution of the parameter/s of choice.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot_params</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A1_dl_mu"</span>, <span class="st">"A2_dl_mu"</span><span class="op">)</span> <span class="co"># these must be written exactly as they</span></span>
 <span><span class="co"># are written in the Stan file</span></span>
-<span><span class="va">save_path</span> <span class="op">&lt;-</span> <span class="fu">here</span><span class="op">(</span><span class="st">"case_studies/simulated_data/results/plots/"</span><span class="op">)</span></span>
+<span><span class="va">save_path</span> <span class="op">&lt;-</span> <span class="fu">here</span><span class="op">(</span><span class="st">"man/figures/"</span><span class="op">)</span></span>
 <span><span class="va">file_name</span> <span class="op">&lt;-</span> <span class="st">"marginal_dist_pop_dl_cross_sec_TSI"</span></span>
-<span><span class="fu"><a href="../reference/marginal_distributions.html">marginal_distributions</a></span><span class="op">(</span><span class="va">model_posteriors</span>, </span>
-<span>                       <span class="va">plot_params</span>, </span>
-<span>                       <span class="va">selected_antigens</span>, </span>
-<span>                       <span class="va">save_path</span>, </span>
+<span><span class="fu"><a href="../reference/marginal_distributions.html">marginal_distributions</a></span><span class="op">(</span><span class="va">model_posteriors</span>,</span>
+<span>                       <span class="va">plot_params</span>,</span>
+<span>                       <span class="va">selected_antigens</span>,</span>
+<span>                       <span class="va">save_path</span>,</span>
 <span>                       <span class="va">file_name</span><span class="op">)</span></span></code></pre></div>
-<p><img src="../case_studies/simulated_data/results/plots/marginal_dist_pop_dl_cross_sec_TSI.png" alt="" width="90%"></p>
+<p><img src="../reference/figures/marginal_dist_pop_dl_cross_sec_TSI.png" alt="" width="95%"></p>
 <p>Instead of visualising, you can also obtain the important summary
 statistics with some simple functions.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
@@ -879,7 +869,7 @@ against the true sample time (if known) also</p>
 <span>          panel.grid.minor <span class="op">=</span> <span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu">xlab</span><span class="op">(</span><span class="st">"Time-since-infection (days)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu">facet_wrap</span><span class="op">(</span><span class="va">ID</span> <span class="op">~</span> <span class="va">.</span><span class="op">)</span></span></code></pre></div>
-<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-31-1.png" alt="" width="90%"></p>
+<p><img src="est-TSI-cross-sec-figures/unnamed-chunk-30-1.png" alt="" width="95%"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -901,7 +891,12 @@ against the true sample time (if known) also</p>
 
 
 
-
-
-  </body>
+  <script>
+document.querySelectorAll(".page-header h1, .dropdown-item, dt a").forEach(function (el) {
+  el.innerHTML = el.innerHTML
+    .replace(/\*([^*]+)\*/g, function (match, text) { return "<em>" + text + "</em>"; })
+    .replace(/`([^`]+)`/g, function (match, text) { return "<code>" + text + "</code>"; });
+});
+</script>
+</body>
 </html>

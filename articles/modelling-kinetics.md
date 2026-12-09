@@ -8,15 +8,15 @@ Here, we will also provide a general guide to the Stan code provided to
 give users an idea of the different components of the Stan files and
 outline each step in the modelling process. This guide will walk-through
 the general outline of the scripts provided in the
-**stan_scripts/antibody_kinetics_modelling/** folder, which are used for
-the case study of the simulated data.
+[**stan_scripts/antibody_kinetics_modelling**](https://github.com/felbongiovanni/seropredictor/tree/main/stan_scripts/antibody_kinetics_modelling)
+folder, which are used for the case study of the simulated data.
 
 ## Preparing data for modelling
 
 An example is shown below of the expected format of the longitudinal
 serological data for the modelling of antibody kinetics, as discussed in
-the [Quick start guide to
-seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.md)
+the [quick start guide to
+seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html)
 vignette.
 
 ``` r
@@ -141,28 +141,24 @@ head(stan_data)
 #> [1] 50
 #> 
 #> $times
-#>   [1]   0  26  51  77 103 128 154 179 205 231 256 282   0  65 130 196 261 326 391   0  19  37  56  74  93 111 130 148
-#>  [29] 167 185 204   0  41  81 122 162 203   0  53 106 159 212 266 319 372 425   0  29  57  86 114 143 172 200 229 257
-#>  [57] 286   0  81 162 242 323 404   0  30  59  89 118 148 178 207 237   0  78 157 235 313 392 470   0  59 118 178 237
-#>  [85]   0  49  97 146 194 243 291 340   0 108 216 324   0  52 103 155 206 258   0  52 103 155 207 258 310   0  48  96
-#> [113] 144 191 239 287   0 100 200 300 400   0  37  75 112 149 187 224   0  31  63  94 125 157 188 220 251 282 314 345
-#> [141]   0  87 174 262 349 436   0  36  72 108 144 179 215 251 287   0  53 106 159 212 264 317 370 423   0  88 176 264
-#> [169] 352   0  44  88 132 176 219 263 307 351   0  25  51  76 101 127 152 178 203 228 254 279   0  67 134 201 268 335
-#> [197] 402 469   0 106 212 318 424   0  26  52  78 104 131 157 183 209 235   0  74 148 223 297 371   0  44  88 132 177
-#> [225] 221 265 309   0  23  46  69  92 115 138 161 184 207 230   0 121 242 364 485   0  35  70 105 139 174 209 244   0
-#> [253]  63 125 188 250 313   0  59 118 178 237 296 355   0  48  97 145 193 242 290 338 387 435   0  69 137 206 274 343
-#> [281] 411 480   0  21  42  63  84 105 125 146 167 188 209 230   0  82 163 245 326 408   0  21  42  63  84 105 125 146
-#> [309] 167 188 209 230   0  53 105 158 210 263 315 368 420 473   0  52 104 157 209 261   0  26  52  79 105 131 157 183
-#> [337] 209 236 262 288   0 102 204 306   0  36  72 108 144 180 216   0  40  80 119 159 199 239 278 318 358   0  74 149
-#> [365] 223 298 372   0  77 154 230 307 384   0  57 114 171 228 285 342 399 456   0  46  92 138 184 230 275 321 367 413
-#> [393] 459   0  61 122 183 244 305 366
+#>   [1]   0  26  51  77 103 128 154 179 205 231 256 282   0  65 130 196 261 326 391   0  19  37  56  74  93 111 130 148 167 185 204   0  41  81 122 162 203
+#>  [38]   0  53 106 159 212 266 319 372 425   0  29  57  86 114 143 172 200 229 257 286   0  81 162 242 323 404   0  30  59  89 118 148 178 207 237   0  78
+#>  [75] 157 235 313 392 470   0  59 118 178 237   0  49  97 146 194 243 291 340   0 108 216 324   0  52 103 155 206 258   0  52 103 155 207 258 310   0  48
+#> [112]  96 144 191 239 287   0 100 200 300 400   0  37  75 112 149 187 224   0  31  63  94 125 157 188 220 251 282 314 345   0  87 174 262 349 436   0  36
+#> [149]  72 108 144 179 215 251 287   0  53 106 159 212 264 317 370 423   0  88 176 264 352   0  44  88 132 176 219 263 307 351   0  25  51  76 101 127 152
+#> [186] 178 203 228 254 279   0  67 134 201 268 335 402 469   0 106 212 318 424   0  26  52  78 104 131 157 183 209 235   0  74 148 223 297 371   0  44  88
+#> [223] 132 177 221 265 309   0  23  46  69  92 115 138 161 184 207 230   0 121 242 364 485   0  35  70 105 139 174 209 244   0  63 125 188 250 313   0  59
+#> [260] 118 178 237 296 355   0  48  97 145 193 242 290 338 387 435   0  69 137 206 274 343 411 480   0  21  42  63  84 105 125 146 167 188 209 230   0  82
+#> [297] 163 245 326 408   0  21  42  63  84 105 125 146 167 188 209 230   0  53 105 158 210 263 315 368 420 473   0  52 104 157 209 261   0  26  52  79 105
+#> [334] 131 157 183 209 236 262 288   0 102 204 306   0  36  72 108 144 180 216   0  40  80 119 159 199 239 278 318 358   0  74 149 223 298 372   0  77 154
+#> [371] 230 307 384   0  57 114 171 228 285 342 399 456   0  46  92 138 184 230 275 321 367 413 459   0  61 122 183 244 305 366
 #> 
 #> $taus
 #>  [1] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 #> 
 #> $size_data
-#>  [1] 12  7 12  6  9 11  6  9  7  5  8  4  6  7  7  5  7 12  6  9  9  5  9 12  8  5 10  6  8 11  5  8  6  7 10  8 12  6
-#> [39] 12 10  6 12  4  7 10  6  6  9 11  7
+#>  [1] 12  7 12  6  9 11  6  9  7  5  8  4  6  7  7  5  7 12  6  9  9  5  9 12  8  5 10  6  8 11  5  8  6  7 10  8 12  6 12 10  6 12  4  7 10  6  6  9 11
+#> [50]  7
 ```
 
 ## Passing data to Stan and initialising model
@@ -212,8 +208,8 @@ code.
 
 The first block, `functions`, specifies important functions that are
 required for modelling. The first function provided is the bi-phasic
-decay model as detailed in the [Quick start guide to
-seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.md).
+decay model as detailed in the [quick start guide to
+seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html).
 Descriptions of the other functions are commented below.
 
 ``` stan
@@ -238,7 +234,7 @@ functions {
     return mean_ab*beta;
   }
 
-  // ensures that the model-predicted antibody titre or prior value on a 
+  // ensures that the model-predicted antibody titre or prior value on a
   // natural scale, obs_mean, is equal to the arithmetic mean of that observed
   // antibody titre or prior value given the parameterisation of the lognormal
   // distribution. This function handles a value that requires transformation.
@@ -256,34 +252,34 @@ function, to Stan.
 
 ``` stan
 data {
-  int<lower=0> N; // the total number of data points passed in from the 
+  int<lower=0> N; // the total number of data points passed in from the
   // longitudinal data. This should be equal to the number of rows in the
   // longitudinal data
-  
+
   int<lower=0> K; // the total number of unique individuals
-  
+
   int<lower=0> N_tau; // the total number of exposures, summed across all
   // individuals
-  
-  vector<lower=0>[N] A1_y; // the total observed antibody titres from the 
+
+  vector<lower=0>[N] A1_y; // the total observed antibody titres from the
   // longitudinal data for the first specified antigen. This will also be equal
   // to the number of rows in the longitudinal data
-  
-  vector<lower=0>[N] A2_y; // the total observed antibody titres from the 
+
+  vector<lower=0>[N] A2_y; // the total observed antibody titres from the
   // longitudinal data for the second specified antigen. This will also be equal
   // to the number of rows in the longitudinal data
-  
+
   vector<lower=0>[N] times; // the total sample times for all individuals in
   // the longitudinal data. This will also be equal to the number of rows in the
   // longitudinal data
-  
+
   vector<lower=0>[N_tau] taus; // the total exposure times for all individuals
   // in the longitudinal data
-  
+
   int<lower=0> size_data[K]; // the total number of antibody and time points
-  // (it is assumed that the number of antibody samples = number of sample 
+  // (it is assumed that the number of antibody samples = number of sample
   // times) for each individual
-  
+
   int<lower=0> size_tau[K]; // the number of exposures for each individual
 
 
@@ -313,33 +309,33 @@ be estimating.
 ``` stan
 parameters {
   // individual-level parameters for the first specified antigen
-  
+
   vector<lower=0>[N_tau] A1_beta; // this is the boost of antibodies, it is
-  // estimated for each exposure so the number of beta parameters is equal to 
+  // estimated for each exposure so the number of beta parameters is equal to
   // the number of exposures in the longitudinal data. If each individual has
   // one exposure, it is equal to the number of individuals
-  
+
   vector<lower=0,upper=1>[K] A1_rho; // this is the proportion of short-lived
-  // plasma cells, so it is bounded by [0,1]. There is one parameter for 
+  // plasma cells, so it is bounded by [0,1]. There is one parameter for
   // each individual
-  
+
   vector<lower=1>[K] A1_d_a; // this is the antibody (assumed to be IgG)
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
+
   vector<lower=1>[K] A1_d_l; // this is the long-lived plasma cell
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
+
   vector<lower=1>[K] A1_d_s; // this is the short-lived plasma cell
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
-  vector<lower=0>[K] A1_A_0; // this is the level of pre-existing antibodies. 
+
+  vector<lower=0>[K] A1_A_0; // this is the level of pre-existing antibodies.
   // There is one parameter for each individual
 
 
-  // individual-level parameters for the second specified antigen. The 
+  // individual-level parameters for the second specified antigen. The
   // parameter meanings are the same as above, just for a different antigen
   vector<lower=0>[N_tau] A2_beta;
   vector<lower=0,upper=1>[K] A2_rho;
@@ -350,7 +346,7 @@ parameters {
 
 
   // population-level parameters to the first specified antigen. The meaning of
-  // these parameters is the same as mentioned above at the individual-level, 
+  // these parameters is the same as mentioned above at the individual-level,
   // only estimated for the population-level mean
   real<lower=0> A1_beta_mu;
   real<lower=0,upper=1> A1_rho_mu;
@@ -368,7 +364,7 @@ parameters {
   real<lower=0> A1_ds_sd;
   real<lower=0> A1_A0_sd;
 
-  // population-level parameters to the second specified antigen. The 
+  // population-level parameters to the second specified antigen. The
   // parameter meanings are the same as above, just for a different antigen
   real<lower=0> A2_beta_mu;
   real<lower=0,upper=1> A2_rho_mu;
@@ -384,7 +380,7 @@ parameters {
   real<lower=0> A2_ds_sd;
   real<lower=0> A2_A0_sd;
 
-  // measurement error for the likelihood function 
+  // measurement error for the likelihood function
   real<lower=0> rate;
 }
 ```
@@ -406,7 +402,7 @@ transformed parameters {
   vector<lower=0>[K] A2_r_s;
 
 
-  // transform the estimated half-lives (declared in the model block) into 
+  // transform the estimated half-lives (declared in the model block) into
   // decay rates
   A1_r_a = log(2)./A1_d_a;
   A1_r_s = log(2)./A1_d_s;
@@ -423,19 +419,19 @@ transformed parameters {
 This Stan code block is where inference occurs. In the prior block, we
 declared all of our parameters. Now, we conduct sampling for all the
 declared parameters and fit the model to the observed values. Reasoning
-behind the choice of hyperpriors is provided in the [Quick start guide
+behind the choice of hyperpriors is provided in the [quick start guide
 to
-seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.md)
+seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html)
 vignette.
 
 ``` stan
 model {
-  // individual-level priors that are estimated given the population-level 
+  // individual-level priors that are estimated given the population-level
   // estimates
-  
+
   // antigen 1
-  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1]; 
-  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1] 
+  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1];
+  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1]
   // command truncates the lognormal distribution to restrict the support
   A1_d_l ~ lognormal(lognormal_mu(A1_dl_mu, A1_dl_sd), A1_dl_sd);
   A1_d_a ~ lognormal(lognormal_mu(A1_da_mu, A1_da_sd), A1_da_sd);
@@ -444,8 +440,8 @@ model {
   A1_A_0 ~ lognormal(lognormal_mu(A1_A0_mu, A1_A0_sd), A1_A0_sd);
 
   // antigen 2
-  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) T[0,1]; 
-  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1] 
+  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) T[0,1];
+  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1]
   // command truncates the lognormal distribution to restrict the support
   A2_d_l ~ lognormal(lognormal_mu(A2_dl_mu, A2_dl_sd), A2_dl_sd);
   A2_d_a ~ lognormal(lognormal_mu(A2_da_mu, A2_da_sd), A2_da_sd);
@@ -490,43 +486,43 @@ model {
 
   // model fitting process
   for (i in 1:K) { // loop through each individual
-  
-    // each "segment" statement pulls the relevant data for each individual 
+
+    // each "segment" statement pulls the relevant data for each individual
     // from the vector of all data points fed into Stan. E.g., all sample
     // times are given to Stan in a vector where index 1--6 are the sample times
     // for individual 1, index 7--15 are the sample times for individual 2, etc.
     // to account for a ragged data structure. The "segment" statement grabs
-    // the data at the correct index for each individual for sample time 
+    // the data at the correct index for each individual for sample time
     // (time_seg), observed exposure time (tau_seg), and estimated beta
     // parameters (A*_beta_seg)
-    vector[size_data[i]] time_seg = segment(times, sum(size_data[:i-1])+1, size_data[i]); 
+    vector[size_data[i]] time_seg = segment(times, sum(size_data[:i-1])+1, size_data[i]);
     vector[size_tau[i]] tau_seg = segment(taus, sum(size_tau[:i-1])+1, size_tau[i]);
 
     vector[size_tau[i]] A1_beta_seg = segment(A1_beta, sum(size_tau[:i-1])+1, size_tau[i]);
     vector[size_tau[i]] A2_beta_seg = segment(A2_beta, sum(size_tau[:i-1])+1, size_tau[i]);
 
-    // calculate the first term on the right-hand side of the bi-phasic model, 
+    // calculate the first term on the right-hand side of the bi-phasic model,
     // which is the decay of any pre-existing antibody levels over time which is
     // not reliant on an exposure time
     vector[size_data[i]] A1_pred_ab = A1_A_0[i]*exp(-A1_r_l[i]*time_seg);
     vector[size_data[i]] A2_pred_ab = A2_A_0[i]*exp(-A2_r_l[i]*time_seg);
 
-    for (j in 1:num_elements(time_seg)) { // loop through each time point for a 
+    for (j in 1:num_elements(time_seg)) { // loop through each time point for a
     // single individual
-      for (k in 1:num_elements(tau_seg)) { // loop through each of the exposure 
+      for (k in 1:num_elements(tau_seg)) { // loop through each of the exposure
       // times for the individual
-      
+
       // calculate the model-predicted antibody level for individual i at time j
       // with exposure time k across both antigens
         A1_pred_ab[j] += biphasic_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta_seg[k], A1_rho[i], time_seg[j], tau_seg[k]);
         A2_pred_ab[j] += biphasic_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta_seg[k], A2_rho[i], time_seg[j], tau_seg[k]);
       }
     }
-    
+
     // calculate the likelihood for the model-predicted antibody levels for
     // individual i across both antigens. Note that this is in vectorised form
-    // (i.e., we calculate the likelihood for the full follow-up data for 
-    // individual i instead of for each time point individually). This doesn't 
+    // (i.e., we calculate the likelihood for the full follow-up data for
+    // individual i instead of for each time point individually). This doesn't
     // change the likelihood calculation, just the efficiency of it
     segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A1_pred_ab, rate), rate);
     segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A2_pred_ab, rate), rate);
@@ -603,7 +599,7 @@ default this function does not include warmup sampling.
 traceplot(stan_fit, pars = c("A1_dl_mu", "A2_dl_mu", "rate"))
 ```
 
-![](modelling-kinetics-figures/unnamed-chunk-20-1.png)
+![](modelling-kinetics-figures/unnamed-chunk-19-1.png)
 
 ### Correlation between parameters
 
@@ -617,11 +613,14 @@ relationships between parameters within the model.
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
-![](modelling-kinetics-figures/unnamed-chunk-21-1.png) \## Extra
-diagnostic measures More extensive diagnostic measures and investigation
-can be conducted with packages such a `bayesplot`, which can provide
-information about divergent transitions and sample acceptance criteria.
-More details can be found
+![](modelling-kinetics-figures/unnamed-chunk-20-1.png)
+
+### Extra diagnostic measures
+
+More extensive diagnostic measures and investigation can be conducted
+with packages such a `bayesplot`, which can provide information about
+divergent transitions and sample acceptance criteria. More details can
+be found
 [here](https://mc-stan.org/bayesplot/articles/visual-mcmc-diagnostics.html#energy-and-bayesian-fraction-of-missing-information).
 Given these are complex diagnostic measures that should not be required
 for simple troubleshooting/diagnostic checks, we will not go into detail
@@ -677,16 +676,16 @@ posterior distribution of the parameter/s of choice.
 ``` r
 
 plot_params <- c("A1_dl_mu", "A2_dl_mu") # these must be written exactly as they are written in the Stan file
-save_path <- here("case_studies/simulated_data/results/plots/")
+save_path <- here("man/figures/")
 file_name <- "marginal_dist_pop_dl"
-marginal_distributions(model_posteriors, 
-                       plot_params, 
-                       selected_antigens, 
-                       save_path, 
+marginal_distributions(model_posteriors,
+                       plot_params,
+                       selected_antigens,
+                       save_path,
                        file_name)
 ```
 
-![](../case_studies/simulated_data/results/plots/marginal_dist_pop_dl.png)
+![](../reference/figures/marginal_dist_pop_dl.png)
 
 Instead of visualising, you can also obtain the important summary
 statistics with some simple functions.
@@ -720,12 +719,12 @@ antigens_to_plot <- selected_antigens
 save_path <- here("case_studies/simulated_data/results/plots/")
 file_name <- "posterior_predictives_sample"
 
-posterior_predictive_gamma(model_posteriors, 
-                           stan_data, 
-                           longitudinal_data, 
-                           ids_to_plot, 
-                           antigens_to_plot, 
-                           save_path, 
+posterior_predictive_gamma(model_posteriors,
+                           stan_data,
+                           longitudinal_data,
+                           ids_to_plot,
+                           antigens_to_plot,
+                           save_path,
                            file_name)
 #> Error in `posterior_predictive_gamma()`:
 #> ! object 'selected_antigens' not found

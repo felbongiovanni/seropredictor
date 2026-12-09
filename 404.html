@@ -15,7 +15,6 @@
 <script src="https://felbongiovanni.github.io/seropredictor/deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="https://felbongiovanni.github.io/seropredictor/deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="https://felbongiovanni.github.io/seropredictor/deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="https://felbongiovanni.github.io/seropredictor/deps/headroom-0.11.0/headroom.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/search-1.0.0/fuse.min.js"></script><script src="https://felbongiovanni.github.io/seropredictor/deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="https://felbongiovanni.github.io/seropredictor/pkgdown.js"></script><meta property="og:title" content="Page not found (404)">
-<meta property="og:image" content="https://felbongiovanni.github.io/seropredictor/logo.png">
 </head>
 <body>
     <a href="https://felbongiovanni.github.io/seropredictor/#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -59,7 +58,8 @@
 </nav><div class="container template-title-body">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="https://felbongiovanni.github.io/seropredictor/logo.png" class="logo" alt=""><h1>Page not found (404)</h1>
+
+      <h1>Page not found (404)</h1>
 
     </div>
 
@@ -82,7 +82,12 @@ Content not found. Please use links in the navbar.
 
 
 
-
-
-  </body>
+  <script src="https://felbongiovanni.github.io/seropredictor/NA">
+document.querySelectorAll(".page-header h1, .dropdown-item, dt a").forEach(function (el) {
+  el.innerHTML = el.innerHTML
+    .replace(/\*([^*]+)\*/g, function (match, text) { return "<em>" + text + "</em>"; })
+    .replace(/`([^`]+)`/g, function (match, text) { return "<code>" + text + "</code>"; });
+});
+</script>
+</body>
 </html>
