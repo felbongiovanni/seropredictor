@@ -129,7 +129,7 @@ posterior_predictive_gamma <- function(stan_results, stan_data, dat, individuals
         beta_idx <- (sum(stan_data$size_tau[1:(id_idx-1)])+1):(sum(stan_data$size_tau[1:(id_idx-1)]) + stan_data$size_tau[id_idx])
       }
 
-      no_antigen <- which(selected_antigens == antigen)
+      no_antigen <- which(antigens == antigen)
 
       ind_posteriors <- list(A_0 = stan_results[[paste0("A", no_antigen, "_A_0")]][, id_idx],
                              beta = stan_results[[paste0("A", no_antigen, "_beta")]][, beta_idx] %>% as.data.frame() %>% as.list(),
@@ -259,7 +259,7 @@ posterior_predictive_lognormal <- function(stan_results, stan_data, dat, individ
         beta_idx <- (sum(stan_data$size_tau[1:(id_idx-1)])+1):(sum(stan_data$size_tau[1:(id_idx-1)]) + stan_data$size_tau[id_idx])
       }
 
-      no_antigen <- which(selected_antigens == antigen)
+      no_antigen <- which(antigens == antigen)
 
       ind_posteriors <- list(A_0 = stan_results[[paste0("A", no_antigen, "_A_0")]][, id_idx],
                              beta = stan_results[[paste0("A", no_antigen, "_beta")]][, beta_idx] %>% as.data.frame() %>% as.list(),

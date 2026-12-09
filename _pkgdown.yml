@@ -1,4 +1,13 @@
 url: https://felbongiovanni.github.io/seropredictor/
 template:
   bootstrap: 5
+  includes:
+    after_body: |
+      <script>
+      document.querySelectorAll(".page-header h1, .dropdown-item, dt a").forEach(function (el) {
+        el.innerHTML = el.innerHTML
+          .replace(/\*([^*]+)\*/g, function (match, text) { return "<em>" + text + "</em>"; })
+          .replace(/`([^`]+)`/g, function (match, text) { return "<code>" + text + "</code>"; });
+      });
+      </script>
 

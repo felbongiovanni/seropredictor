@@ -1,6 +1,6 @@
 Package: seropredictor
 Type: Package
-Title: Joint estimation of antibody kinetics and time-since-infection from serological data
+Title: an open-source tool for the joint estimation of antibody kinetics and time-since-infection from serological data
 Version: 0.1.0
 Authors@R: c(
     person(

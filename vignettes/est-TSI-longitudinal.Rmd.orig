@@ -5,22 +5,10 @@ output:
     toc: true
     number_sections: true
 vignette: >
-  %\VignetteIndexEntry{est-TSI-longitudinal}
+  %\VignetteIndexEntry{Guide to estimating time-since-infection with multiple serological samples}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
-
-```{css, echo = FALSE}
-body .main-content {
-  max-width: 4000px !important;
-  width: 4000px !important;
-}
-body {
-  max-width: 4000px !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-```
 
 
 ```{r, include = FALSE}
@@ -31,18 +19,17 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, include = FALSE}
-# devtools::document()
 library(seropredictor)
 install_packages()
 ```
 
 
 # Introduction
-The purpose of this vignette is to provide an overview of the process of **estimating time-since-infection** (TSI) using **multiple serological samples** for each individual. We will provide a guide to the expected format of the data required to pass into Stan and a walk through of the Stan code. This guide will walk-through the general outline of the scripts provided in the **stan_scripts/est_TSI_longitudinal/** folder, which are used for the case study of the simulated data. If you do not wish to estimate TSI and only want to conduct antibody kinetics modelling, please see the [Guide to modelling antibody kinetics](modelling-kinetics.html).
+The purpose of this vignette is to provide an overview of the process of **estimating time-since-infection** (TSI) using **multiple serological samples** for each individual. We will provide a guide to the expected format of the data required to pass into Stan and a walk through of the Stan code. This guide will walk-through the general outline of the scripts provided in the [**stan_scripts/est_TSI_longitudinal**](https://github.com/felbongiovanni/seropredictor/tree/main/stan_scripts/est_TSI_longitudinal) folder, which are used for the case study of the simulated data. If you do not wish to estimate TSI and only want to conduct antibody kinetics modelling, please see the [guide to modelling antibody kinetics](https://felbongiovanni.github.io/seropredictor/articles/modelling-kinetics.html).
 
 
 # Preparing data for modelling
-An example is shown below of the expected format of the longitudinal serological data for the modelling of antibody kinetics, as discussed in the [Quick start guide to seropredictor](getting-started.html) vignette. 
+An example is shown below of the expected format of the longitudinal serological data for the modelling of antibody kinetics, as discussed in the [quick start guide to seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html) vignette.
 
 ```{r, include = FALSE}
 load(here("case_studies/simulated_data/data/longitudinal_data.rds"))
@@ -66,16 +53,18 @@ head(TSI_data, n = 10)
 Along with the longitudinal and TSI data, there are three arguments that must be passed to the `prepare_stan_data_TSI` function to gather all information required for the estimation of antibody kinetics and TSI:
 
 1) **The selected antigens to model the antibody response to**. You do not need to filter out antigens you do not wish to model from your longitudinal data, you just need to specify them and ensure they match the column names.
+
 ```{r}
 selected_antigens <- c("antigen_2", "antigen_5")
 ```
 
 2) **The number of antigens to model the antibody response to**. This will be informed by the number of antigens selected.
+
 ```{r}
 no_antigens <- length(selected_antigens)
 ```
 
-3) **The population-level priors for $\mathrm{A_0}$, $\beta$, and $d_L$**. 
+3) **The population-level priors for $\mathrm{A_0}$, $\beta$, and $d_L$**.
 ```{r}
 # Initialise empty list for population-level parameters for the number of
 # antigens specified for modelling
@@ -118,7 +107,7 @@ set.seed(55)
 selected_id <- sample(unique(TSI_data$ID), 1)
 
 filtered_TSI_data <- TSI_data %>%
-  filter(ID == selected_id) 
+  filter(ID == selected_id)
 
 filtered_TSI_data
 ```
@@ -131,19 +120,20 @@ set.seed(55)
 selected_id <- sample(unique(TSI_data$ID), 5)
 
 filtered_TSI_data <- TSI_data %>%
-  filter(ID %in% selected_id) 
+  filter(ID %in% selected_id)
 
 filtered_TSI_data
 ```
 
 After filtering the TSI data for only the individuals of interest, we pass the datasets and the choice of priors a function to prepare the data for Stan.
+
 ```{r}
 stan_data <- prepare_stan_data_TSI(longitudinal_data, selected_antigens, no_antigens, chosen_priors, filtered_TSI_data)
 ```
 
-
 # Passing data to Stan and initialising model
-The last key things to specify are the number of chains and sampling parameters for your model run. Multiple chains are usually recommended to test convergence. By default `adapt_delta = 0.8` and `max_treedepth = 10` should be sufficient unless there are convergence issues or divergent transitions. To get a better understanding of this, please consult [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html). 
+The last key things to specify are the number of chains and sampling parameters for your model run. Multiple chains are usually recommended to test convergence. By default `adapt_delta = 0.8` and `max_treedepth = 10` should be sufficient unless there are convergence issues or divergent transitions. To get a better understanding of this, please consult [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html).
+
 ```{r}
 rstan_options(auto_write = FALSE, threads_per_chain = 1)
 n_chains <- 4
@@ -154,6 +144,7 @@ control_params <- list(adapt_delta = 0.8,
 ```
 
 The final step is to pass this data into the appropriate Stan file. Note that the correct file will automatically be called based on the number of antigens passed in. Also note that, given for this vignette we are using the simulated data, we are using a **gamma likelihood**. Change this to suit your modelling needs. We also set different starting points to estimate the TSI ($\alpha$) in the "init" argument, with all individuals we estimate TSI having the same starting points for each chain. This is to ensure that we effectively explore possible TSI estimates and to test model convergence.
+
 ```{r, eval = FALSE}
 stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_longitudinal/gamma_likelihood/TSI_modelling_", no_antigens, "_antigens.stan")),
                         data = stan_data,
@@ -174,7 +165,7 @@ stan_fit <- rstan::stan(file = here(paste0("stan_scripts/est_TSI_longitudinal/ga
 This section will provide a detailed overview of each block in the Stan code.
 
 ## Functions
-The first block, `functions`, specifies important functions that are required for modelling. The first function provided is the bi-phasic decay model as detailed in the [Quick start guide to seropredictor](getting-started.html). Descriptions of the other functions are commented below.
+The first block, `functions`, specifies important functions that are required for modelling. The first function provided is the bi-phasic decay model as detailed in the [quick start guide to seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html). Descriptions of the other functions are commented below.
 
 
 ```{stan, output.var = "functions", eval=FALSE}
@@ -182,10 +173,10 @@ functions {
   real biphasic_model(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real time, real tau){
     return (time >= tau) * beta * (rho * ((exp(-r_s*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time-tau))-exp(-r_a*(time-tau))) / (r_a-r_l)));
   }
-  
-  // the bi-phasic exponential decay model used for the estimation of TSI. 
+
+  // the bi-phasic exponential decay model used for the estimation of TSI.
   // The key difference between this model and the one above is the removal of
-  // the Heaviside function and the addition of the estimated TSI to the 
+  // the Heaviside function and the addition of the estimated TSI to the
   // observed sample collection time
   real biphasic_model_TSI(real r_a, real r_s, real r_l, real A_0, real beta, real rho, real alpha, real time){
     return A_0*exp(-r_l*(time + alpha)) + beta * (rho * ((exp(-r_s*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_s)) + (1-rho) * ((exp(-r_l*(time + alpha))-exp(-r_a*(time + alpha))) / (r_a-r_l)));
@@ -207,7 +198,7 @@ functions {
     return mean_ab*beta;
   }
 
-  // ensures that the model-predicted antibody titre or prior value on a 
+  // ensures that the model-predicted antibody titre or prior value on a
   // natural scale, obs_mean, is equal to the arithmetic mean of that observed
   // antibody titre or prior value given the parameterisation of the lognormal
   // distribution. This function handles a value that requires transformation.
@@ -217,56 +208,55 @@ functions {
 }
 ```
 
-
 ## Data
 The second block in the Stan code, `data`, passes in all information that was provided in R, and formatted in the `prepare_stan_data_TSI` function, to Stan.
 
 ```{stan, output.var = "data", eval=FALSE}
 data {
-  int<lower=0> N; // the total number of data points passed in from the 
+  int<lower=0> N; // the total number of data points passed in from the
   // longitudinal data. This should be equal to the number of rows in the
   // longitudinal data
-  
+
   int<lower=0> K; // the total number of unique individuals
-  
+
   int<lower=0> N_tau; // the total number of exposures, summed across all
   // individuals
-  
-  vector<lower=0>[N] A1_y; // the total observed antibody titres from the 
+
+  vector<lower=0>[N] A1_y; // the total observed antibody titres from the
   // longitudinal data for the first specified antigen. This will also be equal
   // to the number of rows in the longitudinal data
-  
-  vector<lower=0>[N] A2_y; // the total observed antibody titres from the 
+
+  vector<lower=0>[N] A2_y; // the total observed antibody titres from the
   // longitudinal data for the second specified antigen. This will also be equal
   // to the number of rows in the longitudinal data
-  
+
   vector<lower=0>[N] times; // the total sample times for all individuals in
   // the longitudinal data. This will also be equal to the number of rows in the
   // longitudinal data
-  
+
   vector<lower=0>[N_tau] taus; // the total exposure times for all individuals
   // in the longitudinal data
-  
+
   int<lower=0> size_data[K]; // the total number of antibody and time points
-  // (it is assumed that the number of antibody samples = number of sample 
+  // (it is assumed that the number of antibody samples = number of sample
   // times) for each individual
-  
+
   int<lower=0> size_tau[K]; // the number of exposures for each individual
-  
-  int<lower=0> LLD_N; // number of samples for all individuals to estimate 
+
+  int<lower=0> LLD_N; // number of samples for all individuals to estimate
   // TSI for
-  
+
   int<lower=0> N_ind_TSI; // number of individuals to estimate TSI for
-  
+
   int<lower=0> LLD_size_data[N_ind_TSI]; // number of sample points per
   // individual
-  
-  vector<lower=0>[LLD_N] LLD_times; // observed sample collection times for 
+
+  vector<lower=0>[LLD_N] LLD_times; // observed sample collection times for
   // antibody titres used to estimate TSI
-  
+
   vector<lower=0>[LLD_N] A1_LLD_ab; // antigen 1 antibody titres
   // for the individuals we are estimating TSI for
-  
+
   vector<lower=0>[LLD_N] A2_LLD_ab; // antigen 2 antibody titres
   // for the individuals we are estimating TSI for
 
@@ -295,33 +285,33 @@ The third block, `parameters`, is where we define the parameters we will be esti
 ```{stan, output.var = "parameters", eval=FALSE}
 parameters {
   // individual-level parameters for the first specified antigen
-  
+
   vector<lower=0>[N_tau] A1_beta; // this is the boost of antibodies, it is
-  // estimated for each exposure so the number of beta parameters is equal to 
+  // estimated for each exposure so the number of beta parameters is equal to
   // the number of exposures in the longitudinal data. If each individual has
   // one exposure, it is equal to the number of individuals
-  
+
   vector<lower=0,upper=1>[K] A1_rho; // this is the proportion of short-lived
-  // plasma cells, so it is bounded by [0,1]. There is one parameter for 
+  // plasma cells, so it is bounded by [0,1]. There is one parameter for
   // each individual
-  
+
   vector<lower=1>[K] A1_d_a; // this is the antibody (assumed to be IgG)
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
+
   vector<lower=1>[K] A1_d_l; // this is the long-lived plasma cell
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
+
   vector<lower=1>[K] A1_d_s; // this is the short-lived plasma cell
-  // half-life and has a lower-bound of 1 as we do not want the half-life to 
+  // half-life and has a lower-bound of 1 as we do not want the half-life to
   // be < 1 day. There is one parameter for each individual
-  
-  vector<lower=0>[K] A1_A_0; // this is the level of pre-existing antibodies. 
+
+  vector<lower=0>[K] A1_A_0; // this is the level of pre-existing antibodies.
   // There is one parameter for each individual
 
 
-  // individual-level parameters for the second specified antigen. The 
+  // individual-level parameters for the second specified antigen. The
   // parameter meanings are the same as above, just for a different antigen
   vector<lower=0>[N_tau] A2_beta;
   vector<lower=0,upper=1>[K] A2_rho;
@@ -329,8 +319,8 @@ parameters {
   vector<lower=1>[K] A2_d_l;
   vector<lower=1>[K] A2_d_s;
   vector<lower=0>[K] A2_A_0;
-  
-  
+
+
   // individual-level parameters for individuals we are estimating TSI for
   // antigen 1
   vector<lower=0>[N_ind_TSI] A1_beta_TSI;
@@ -354,7 +344,7 @@ parameters {
 
 
   // population-level parameters to the first specified antigen. The meaning of
-  // these parameters is the same as mentioned above at the individual-level, 
+  // these parameters is the same as mentioned above at the individual-level,
   // only estimated for the population-level mean
   real<lower=0> A1_beta_mu;
   real<lower=0,upper=1> A1_rho_mu;
@@ -373,7 +363,7 @@ parameters {
   real<lower=0> A1_A0_sd;
 
 
-  // population-level parameters to the second specified antigen. The 
+  // population-level parameters to the second specified antigen. The
   // parameter meanings are the same as above, just for a different antigen
   real<lower=0> A2_beta_mu;
   real<lower=0,upper=1> A2_rho_mu;
@@ -389,7 +379,7 @@ parameters {
   real<lower=0> A2_ds_sd;
   real<lower=0> A2_A0_sd;
 
-  // measurement error for the likelihood function 
+  // measurement error for the likelihood function
   real<lower=0> rate;
 }
 
@@ -397,6 +387,7 @@ parameters {
 
 ## Transformed parameters
 This block allows you to both declare and compute new parameters using estimated parameter values.
+
 ```{stan, output.var = "trans_params", eval=FALSE}
 transformed parameters {
   // declare the decay rates for each individual
@@ -407,7 +398,7 @@ transformed parameters {
   vector<lower=0>[K] A2_r_a;
   vector<lower=0>[K] A2_r_l;
   vector<lower=0>[K] A2_r_s;
-  
+
   vector<lower=0>[N_ind_TSI] A1_r_a_TSI;
   vector<lower=0>[N_ind_TSI] A1_r_l_TSI;
   vector<lower=0>[N_ind_TSI] A1_r_s_TSI;
@@ -417,7 +408,7 @@ transformed parameters {
   vector<lower=0>[N_ind_TSI] A2_r_s_TSI;
 
 
-  // transform the estimated half-lives (declared in the model block) into 
+  // transform the estimated half-lives (declared in the model block) into
   // decay rates
   A1_r_a = log(2)./A1_d_a;
   A1_r_s = log(2)./A1_d_s;
@@ -426,7 +417,7 @@ transformed parameters {
   A2_r_a = log(2)./A2_d_a;
   A2_r_s = log(2)./A2_d_s;
   A2_r_l = log(2)./A2_d_l;
-  
+
   A1_r_a_TSI = log(2)./A1_d_a_TSI;
   A1_r_s_TSI = log(2)./A1_d_s_TSI;
   A1_r_l_TSI = log(2)./A1_d_l_TSI;
@@ -437,18 +428,17 @@ transformed parameters {
 }
 ```
 
-
 ## Model
-This Stan code block is where inference occurs. In the prior block, we declared all of our parameters. Now, we conduct sampling for all the declared parameters and fit the model to the observed values. Reasoning behind the choice of hyperpriors is provided in the [Quick start guide to seropredictor](getting-started.html) vignette.
+This Stan code block is where inference occurs. In the prior block, we declared all of our parameters. Now, we conduct sampling for all the declared parameters and fit the model to the observed values. Reasoning behind the choice of hyperpriors is provided in the [quick start guide to seropredictor](https://felbongiovanni.github.io/seropredictor/articles/getting-started.html) vignette.
 
 ```{stan, output.var = "model", eval=FALSE}
 model {
-  // individual-level priors that are estimated given the population-level 
+  // individual-level priors that are estimated given the population-level
   // estimates
-  
+
   // antigen 1
-  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1]; 
-  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1] 
+  A1_rho ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1];
+  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1]
   // command truncates the lognormal distribution to restrict the support
   A1_d_l ~ lognormal(lognormal_mu(A1_dl_mu, A1_dl_sd), A1_dl_sd);
   A1_d_a ~ lognormal(lognormal_mu(A1_da_mu, A1_da_sd), A1_da_sd);
@@ -457,16 +447,16 @@ model {
   A1_A_0 ~ lognormal(lognormal_mu(A1_A0_mu, A1_A0_sd), A1_A0_sd);
 
   // antigen 2
-  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) T[0,1]; 
-  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1] 
+  A2_rho ~ lognormal(lognormal_mu(A2_rho_mu, A2_rho_sd), A2_rho_sd) T[0,1];
+  // the estimate for rho has to be a proportion between 0 and 1, the T[0,1]
   // command truncates the lognormal distribution to restrict the support
   A2_d_l ~ lognormal(lognormal_mu(A2_dl_mu, A2_dl_sd), A2_dl_sd);
   A2_d_a ~ lognormal(lognormal_mu(A2_da_mu, A2_da_sd), A2_da_sd);
   A2_d_s ~ lognormal(lognormal_mu(A2_ds_mu, A2_ds_sd), A2_ds_sd);
   A2_beta ~ lognormal(lognormal_mu(A2_beta_mu, A2_beta_sd), A2_beta_sd);
   A2_A_0 ~ lognormal(lognormal_mu(A2_A0_mu, A2_A0_sd), A2_A0_sd);
-  
-  
+
+
   // individual-level priors for individual we estimate TSI for
   // antigen 1
   A1_rho_TSI ~ lognormal(lognormal_mu(A1_rho_mu, A1_rho_sd), A1_rho_sd) T[0,1];
@@ -483,7 +473,7 @@ model {
   A2_d_s_TSI ~ lognormal(lognormal_mu(A2_ds_mu, A2_ds_sd), A2_ds_sd);
   A2_beta_TSI ~ lognormal(lognormal_mu(A2_beta_mu, A2_beta_sd), A2_beta_sd);
   A2_A_0_TSI ~ lognormal(lognormal_mu(A2_A0_mu, A2_A0_sd), A2_A0_sd);
-  
+
   // priors for TSI that we have tested and reported in our paper. Uncomment as
   // required to include for model fitting
   // alpha ~ normal(100, 200) T[14, 730];
@@ -526,50 +516,50 @@ model {
 
   // model fitting process
   for (i in 1:K) { // loop through each individual
-  
-    // each "segment" statement pulls the relevant data for each individual 
+
+    // each "segment" statement pulls the relevant data for each individual
     // from the vector of all data points fed into Stan. E.g., all sample
     // times are given to Stan in a vector where index 1--6 are the sample times
     // for individual 1, index 7--15 are the sample times for individual 2, etc.
     // to account for a ragged data structure. The "segment" statement grabs
-    // the data at the correct index for each individual for sample time 
+    // the data at the correct index for each individual for sample time
     // (time_seg), observed exposure time (tau_seg), and estimated beta
     // parameters (A*_beta_seg)
-    vector[size_data[i]] time_seg = segment(times, sum(size_data[:i-1])+1, size_data[i]); 
+    vector[size_data[i]] time_seg = segment(times, sum(size_data[:i-1])+1, size_data[i]);
     vector[size_tau[i]] tau_seg = segment(taus, sum(size_tau[:i-1])+1, size_tau[i]);
 
     vector[size_tau[i]] A1_beta_seg = segment(A1_beta, sum(size_tau[:i-1])+1, size_tau[i]);
     vector[size_tau[i]] A2_beta_seg = segment(A2_beta, sum(size_tau[:i-1])+1, size_tau[i]);
 
-    // calculate the first term on the right-hand side of the bi-phasic model, 
+    // calculate the first term on the right-hand side of the bi-phasic model,
     // which is the decay of any pre-existing antibody levels over time which is
     // not reliant on an exposure time
     vector[size_data[i]] A1_pred_ab = A1_A_0[i]*exp(-A1_r_l[i]*time_seg);
     vector[size_data[i]] A2_pred_ab = A2_A_0[i]*exp(-A2_r_l[i]*time_seg);
 
-    for (j in 1:num_elements(time_seg)) { // loop through each time point for a 
+    for (j in 1:num_elements(time_seg)) { // loop through each time point for a
     // single individual
-      for (k in 1:num_elements(tau_seg)) { // loop through each of the exposure 
+      for (k in 1:num_elements(tau_seg)) { // loop through each of the exposure
       // times for the individual
-      
+
       // calculate the model-predicted antibody level for individual i at time j
       // with exposure time k across both antigens
         A1_pred_ab[j] += biphasic_model(A1_r_a[i], A1_r_s[i], A1_r_l[i], A1_A_0[i], A1_beta_seg[k], A1_rho[i], time_seg[j], tau_seg[k]);
         A2_pred_ab[j] += biphasic_model(A2_r_a[i], A2_r_s[i], A2_r_l[i], A2_A_0[i], A2_beta_seg[k], A2_rho[i], time_seg[j], tau_seg[k]);
       }
     }
-    
+
     // calculate the likelihood for the model-predicted antibody levels for
     // individual i across both antigens. Note that this is in vectorised form
-    // (i.e., we calculate the likelihood for the full follow-up data for 
-    // individual i instead of for each time point individually). This doesn't 
+    // (i.e., we calculate the likelihood for the full follow-up data for
+    // individual i instead of for each time point individually). This doesn't
     // change the likelihood calculation, just the efficiency of it
     segment(A1_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A1_pred_ab, rate), rate);
     segment(A2_y, sum(size_data[:i-1])+1, size_data[i]) ~ gamma(vgamma_shape(A2_pred_ab, rate), rate);
   }
-  
+
   for (n in 1:N_ind_TSI) { // loop through each individual to estimate TSI for
-    
+
     // collect the observed sample times for one individual at a time
     vector[LLD_size_data[n]] TSI_times = segment(LLD_times, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]);
     vector[LLD_size_data[n]] A1_pred_LLD;
@@ -581,7 +571,7 @@ model {
       A1_pred_LLD[s] = biphasic_model_TSI(A1_r_a_TSI[n], A1_r_s_TSI[n], A1_r_l_TSI[n], A1_A_0_TSI[n], A1_beta_TSI[n], A1_rho_TSI[n], alpha[n], TSI_times[s]);
       A2_pred_LLD[s] = biphasic_model_TSI(A2_r_a_TSI[n], A2_r_s_TSI[n], A2_r_l_TSI[n], A2_A_0_TSI[n], A2_beta_TSI[n], A2_rho_TSI[n], alpha[n], TSI_times[s]);
     }
-    
+
     // calculate the likelihood of the model-predicted antibody levels for each
     // individual given their multiple serological samples
     segment(A1_LLD_ab, sum(LLD_size_data[:n-1])+1, LLD_size_data[n]) ~ gamma(vgamma_shape(A1_pred_LLD, rate), rate);
@@ -590,9 +580,9 @@ model {
 }
 ```
 
-
 ## Generated quantities
 This Stan code block allows us to generate values from the posterior estimates from each parameter. We use this to obtain the posterior distribution for the estimated TSI for each sample collection time.
+
 ```{stan, output.var = "gen_quant", eval=FALSE}
 generated quantities {
   vector<lower=0>[LLD_N] pred_TSI;
@@ -609,14 +599,16 @@ generated quantities {
 
 
 # Model diagnostics
+
 ```{r, include = FALSE}
 load(here("case_studies/simulated_data/results/antigen_2_antigen_5_longitudinal_TSI_model_fit.rds"))
 ```
 
 ## Convergence and effective sample size
-After fitting the model it is important to check the model diagnostics to ensure that sampling was reliable with no obvious egregious problems. Some warnings that may come up if the sampler ran into problems are documented in the [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html). Even if no warnings come up after fitting, it is still good practice to check model diagnostics. The `stan_diagnostics` function is provided to give a quick snapshot of two key diagnostic parameters that the Stan fit will contain: convergence and effective sample size (ESS). 
+After fitting the model it is important to check the model diagnostics to ensure that sampling was reliable with no obvious egregious problems. Some warnings that may come up if the sampler ran into problems are documented in the [Stan documentation](https://mc-stan.org/learn-stan/diagnostics-warnings.html). Even if no warnings come up after fitting, it is still good practice to check model diagnostics. The `stan_diagnostics` function is provided to give a quick snapshot of two key diagnostic parameters that the Stan fit will contain: convergence and effective sample size (ESS).
 
 The `stan diagnostics` function will provide the maximum sampling time for the longest running chain to give an indication of the longest total run time for model fitting. It will also provide the single largest $\hat{R}$ value and the single smallest ESS value. The general rule of thumb for these diagnostics is that $\hat{R} \leq 1.01$ and $\text{ESS} \approx 100 \times \text{no. chains}$.
+
 ```{r}
 model_diagnostics <- stan_diagnostics(stan_fit)
 ```
@@ -626,32 +618,37 @@ For detailed information about the model diagnostics, you can access the run tim
 ```{r}
 model_diagnostics$comp_time
 ```
+
 and the full summary statistics for each individual parameter:
 
 ```{r}
 head(model_diagnostics$summary_stats)
 ```
-where `n_eff` is the effective sample size for each parameter and `Rhat` is the $\hat{R}$ value indicating convergence. 
+
+where `n_eff` is the effective sample size for each parameter and `Rhat` is the $\hat{R}$ value indicating convergence.
 
 Chain convergence can also be examined visually by plotting the traceplot for certain model parameters. These should look like "hairy caterpillars" if convergence is satisfactory. The y-axis is the parameter estimate and the x-axis is the sample number. Note that by default this function does not include warmup sampling.
 
-```{r, fig.width=10, fig.height=7, out.width="90%", dpi = 300}
+```{r, fig.width=10, fig.height=7, out.width="95%", dpi = 300}
 traceplot(stan_fit, pars = "alpha")
 ```
 
 ## Correlation between parameters
-Correlations between parameter estimates can also be examined visually with the `pairs` function. This will help to understand if the value of one parameter impacts the estimation of another and identify relationships between parameters within the model. 
-```{r, fig.width=12, fig.height=9, out.width="90%", warning=FALSE, dpi = 300}
+Correlations between parameter estimates can also be examined visually with the `pairs` function. This will help to understand if the value of one parameter impacts the estimation of another and identify relationships between parameters within the model.
+
+```{r, fig.width=12, fig.height=9, out.width="95%", warning=FALSE, dpi = 300}
 pairs(stan_fit, pars = c("A1_A0_mu", "A1_beta_mu", "A1_rho_mu", "A1_da_mu", "A1_ds_mu", "A1_dl_mu", "rate"))
 ```
 
 ## Extra diagnostic measures
 More extensive diagnostic measures and investigation can be conducted with packages such a `bayesplot`, which can provide information about divergent transitions and sample acceptance criteria. More details can be found [here](https://mc-stan.org/bayesplot/articles/visual-mcmc-diagnostics.html#energy-and-bayesian-fraction-of-missing-information). Given these are complex diagnostic measures that should not be required for simple troubleshooting/diagnostic checks, we will not go into detail about them.
 
+
 # Model posteriors
 ## Extracting posterior estimates
 
 Parameter posterior values can be extracted from the Stan fit by simply using the `extract` function in the ``rstan`` package. It is important to note that the returned list will have different dimensions between population-level parameters and individual-level parameters.
+
 ```{r}
 model_posteriors <- rstan::extract(stan_fit)
 
@@ -665,28 +662,31 @@ dim(model_posteriors$A1_A_0) # dimensions for an individual-level parameter.
 ```
 
 A summary of the posterior estimates for the model parameters can also be viewed directly from the Stan fit.
+
 ```{r}
 head(summary(stan_fit)$summary)
 ```
 
 ## Visualising marginal distributions
 Marginal posterior distributions for specific parameters can be plotted using a custom function in the `seropredictor` package, `marginal_distributions`. This is important for seeing the full posterior distribution of the parameter/s of choice.
+
 ```{r, message = FALSE}
 plot_params <- c("A1_dl_mu", "A2_dl_mu") # these must be written exactly as they are written in the Stan file
-save_path <- here("case_studies/simulated_data/results/plots/")
+save_path <- here("man/figures/")
 file_name <- "marginal_dist_pop_dl_longitudinal_TSI"
-marginal_distributions(model_posteriors, 
-                       plot_params, 
-                       selected_antigens, 
-                       save_path, 
+marginal_distributions(model_posteriors,
+                       plot_params,
+                       selected_antigens,
+                       save_path,
                        file_name)
 ```
 
-```{r, echo = FALSE, fig.width=12, fig.height=9, out.width="90%", dpi = 300}
+```{r, echo = FALSE, fig.width=12, fig.height=9, out.width="95%", dpi = 300}
 knitr::include_graphics(paste0(save_path, file_name, ".png"))
 ```
 
 Instead of visualising, you can also obtain the important summary statistics with some simple functions.
+
 ```{r}
 mean(model_posteriors$A1_dl_mu) # posterior mean
 median(model_posteriors$A1_dl_mu) # posterior median
@@ -694,7 +694,8 @@ bayestestR::ci(model_posteriors$A1_dl_mu, 0.95) # 95% credible interval
 ```
 
 Visualisation of the posterior distributions for TSI can be plotted against the true sample time (if known) also
-```{r, warning = FALSE, fig.width=8, fig.height=5, out.width="90%", message = FALSE, dpi = 300}
+
+```{r, warning = FALSE, fig.width=8, fig.height=5, out.width="95%", message = FALSE, dpi = 300}
 model_posteriors$pred_TSI %>%
   as.data.frame() %>%
   reshape2::melt() %>%
@@ -702,7 +703,7 @@ model_posteriors$pred_TSI %>%
   rename("alpha" = "value") %>%
   merge(filtered_TSI_data, by = "ID") %>%
   ggplot() +
-  geom_density(aes(x = alpha, fill = variable), 
+  geom_density(aes(x = alpha, fill = variable),
                colour = "white", alpha = 0.5) +
   geom_vline(data = filtered_TSI_data,
              aes(xintercept = sample_time),
@@ -717,7 +718,6 @@ model_posteriors$pred_TSI %>%
         legend.position = "none") +
   xlab("Time-since-infection (days)") +
   facet_wrap(ID ~ .)
-
 ```
 
 

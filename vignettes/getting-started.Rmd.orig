@@ -5,25 +5,13 @@ output:
     toc: true
     number_sections: true
 vignette: >
-  %\VignetteIndexEntry{getting-started}
+  %\VignetteIndexEntry{Quick start guide to seropredictor}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{knitr::rmarkdown}
-editor_options: 
-  markdown: 
+editor_options:
+  markdown:
     wrap: 72
 ---
-
-```{css, echo = FALSE}
-body .main-content {
-  max-width: 4000px !important;
-  width: 4000px !important;
-}
-body {
-  max-width: 4000px !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-```
 
 
 ```{r, include = FALSE}
@@ -53,7 +41,6 @@ A separate vignette article is provided for each approach listed above
 to give detailed instructions and guide users for their own analysis.
 
 ```{r setup, include = FALSE}
-# devtools::document()
 library(seropredictor)
 install_packages()
 ```
@@ -128,7 +115,7 @@ head(cross_sec_data)
 
 If the sample time of the sample is unknown and the user is not looking
 to recover a known sample time but predict an unknown sample time, just
-put `NA` in the `sample_time` column. Note that this only applies to cross-sectional data. If there are multiple samples for an individual, sample times must be provided. 
+put `NA` in the `sample_time` column. Note that this only applies to cross-sectional data. If there are multiple samples for an individual, sample times must be provided.
 
 # Antibody kinetics model
 
@@ -156,9 +143,11 @@ where
 -   $\lambda_L$ is the rate of decay of the long-lived plasma cells
 
 Noting that the decay rate for each immune component is related to its half-life by
+
 $$
     \lambda_x = \frac{\log(2)}{t_{1/2}^x} \qquad \bigl(x \in \{S, L, A\}\bigr),
 $$
+
 where $t_{1/2}^x$ denotes the half-life of the component $x$.
 
 # Choice of priors
@@ -173,15 +162,17 @@ consideration. We reason that other model parameters such as the
 half-life of antibodies (normally assumed to be IgG) ($d_A$) and the
 half-life of short-lived plasma cells ($d_S$) are well supported by the
 literature and are assumed to remain fairly consistent across different
-antigens and diseases, so we set these by default for users. 
+antigens and diseases, so we set these by default for users.
 Additionally, the model parameter to designate the proportion of plasma
 cells that are short-lived ($\rho$) is set for users. Users are welcome to change these priors but it will require modification within the Stan script.
 
 We assume that the half-life of an IgG antibody ($d_A$) has a mean of 21
 days and follows a lognormal distribution parameterised by $\mu$ and
 $\sigma$, giving
-$$ d_A \sim \mathrm{LogNormal}(\log{(21)} - \frac{0.1^2}{2}, 0.1) $$ as
-a prior, where $\mu = \log{(21)} - \frac{0.1^2}{2}$, to ensure the mean
+
+$$ d_A \sim \mathrm{LogNormal}(\log{(21)} - \frac{0.1^2}{2}, 0.1) $$
+
+as a prior, where $\mu = \log{(21)} - \frac{0.1^2}{2}$, to ensure the mean
 of the distribution is equal to our expected value of 21, and
 $\sigma = 0.1$. We reason that 0.1 is an appropriate standard deviation
 as the 95% quantile interval of the distribution is [17.71, 25.41],
@@ -189,7 +180,9 @@ which accounts for antibodies that may be shorter or longer lived.
 
 We also assume the half-life of short-lived plasma cells ($d_S$) follows
 a lognormal distribution of
+
 $$ d_S \sim \mathrm{LogNormal}(\log{(3.5)} - \frac{0.25^2}{2}, 0.25) $$
+
 where the mean is expected to be 3.5 days and $\sigma = 0.25$. We reason
 that 0.25 is an appropriate standard deviation as the 95% quantile
 interval of the distribution is [2.25, 5.55], which accounts for cells
@@ -197,17 +190,18 @@ that may be shorter or longer lived.
 
 Finally, we assume the prior distribution for the proportion of
 short-lived plasma cells ($\rho$) to be
-$$ \rho \sim \mathrm{Beta}(8, 2) $$ which has a 95% quantile interval of
-[0.52, 0.97]. We deem this appropriate as we assume, given the
-literature, that the majority of the plasma cell response to infection
-would be the short-lived component rather than the long-lived component.
+
+$$ \rho \sim \mathrm{Beta}(8, 2) $$
+
+which has a 95% quantile interval of [0.52, 0.97]. We deem this appropriate as we assume, given the literature, that the majority of the plasma cell response to infection would be the short-lived component rather than the long-lived component.
 
 We also set priors for parameters determining standard deviations from
 population-level mean and measurement error (all of these parameters are
 represented below by $\theta$) to be
-$$ \theta \sim \mathrm{LogNormal}(-0.5, 0.5) $$ which is similar to a
-truncated $\mathrm{Normal}(0, 1)$ but with a heavier right tail to allow
-for greater deviation from the mean, which may be important for
+
+$$ \theta \sim \mathrm{LogNormal}(-0.5, 0.5) $$
+
+which is similar to a truncated $\mathrm{Normal}(0, 1)$ but with a heavier right tail to allow for greater deviation from the mean, which may be important for
 parameters such as $\beta$ and $A_0$. Of course, users are welcome to
 modify all of these within the Stan code if they feel is necessary.
 
@@ -237,4 +231,4 @@ the reading, either a gamma distribution or a lognormal distribution
 seem reasonable to appropriately account for data being positively
 distributed and variance being proportional to mean. We offer users
 pre-written Stan scripts with both a gamma likelihood and lognormal
-likelihood. It is up to user discretion and personalisation to the distribution of their data for which one to choose, if unsure, by default we recommend the lognormal. 
+likelihood. It is up to user discretion and personalisation to the distribution of their data for which one to choose, if unsure, by default we recommend the lognormal.
