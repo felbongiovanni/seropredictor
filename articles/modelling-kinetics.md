@@ -726,6 +726,6 @@ posterior_predictive_gamma(model_posteriors,
                            antigens_to_plot,
                            save_path,
                            file_name)
-#> Error in `posterior_predictive_gamma()`:
-#> ! object 'selected_antigens' not found
 ```
+
+![](modelling-kinetics-figures/unnamed-chunk-26-1.png)
