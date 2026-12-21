@@ -327,18 +327,18 @@ data {
   vector<lower=0>[N_tau] taus; // the total exposure times for all individuals
   // in the longitudinal data
 
-  int<lower=0> size_data[K]; // the total number of antibody and time points
+  array[K]int<lower=0> size_data; // the total number of antibody and time points
   // (it is assumed that the number of antibody samples = number of sample
   // times) for each individual
 
-  int<lower=0> size_tau[K]; // the number of exposures for each individual
+  array[K]int<lower=0> size_tau; // the number of exposures for each individual
 
   int<lower=0> LLD_N; // number of samples for all individuals to estimate
   // TSI for
 
   int<lower=0> N_ind_TSI; // number of individuals to estimate TSI for
 
-  int<lower=0> LLD_size_data[N_ind_TSI]; // number of sample points per
+  array[N_ind_TSI] int<lower=0> LLD_size_data; // number of sample points per
   // individual
 
   vector<lower=0>[LLD_N] LLD_times; // observed sample collection times for
@@ -351,7 +351,7 @@ data {
   // for the individuals we are estimating TSI for
 
 
-  # prior information passed in from R
+  // prior information passed in from R
   real A1_dl_mean;
   real A1_dl_SD;
   real A2_dl_mean;

@@ -347,14 +347,14 @@ information that was provided in R, and formatted in the
 <span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] taus; <span class="co">// the total exposure times for all individuals</span></span>
 <span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>  <span class="co">// in the longitudinal data</span></span>
 <span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a></span>
-<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_data[K]; <span class="co">// the total number of antibody and time points</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_data; <span class="co">// the total number of antibody and time points</span></span>
 <span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a>  <span class="co">// (it is assumed that the number of antibody samples = number of sample</span></span>
 <span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a>  <span class="co">// times) for each individual</span></span>
 <span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a></span>
-<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau[K]; <span class="co">// the number of exposures for each individual</span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau; <span class="co">// the number of exposures for each individual</span></span>
 <span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a></span>
 <span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a></span>
-<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a>  <span class="co"># prior information passed in from R</span></span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a>  <span class="co">// prior information passed in from R</span></span>
 <span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a>  <span class="dt">real</span> A1_dl_mean;</span>
 <span id="cb9-35"><a href="#cb9-35" tabindex="-1"></a>  <span class="dt">real</span> A1_dl_SD;</span>
 <span id="cb9-36"><a href="#cb9-36" tabindex="-1"></a>  <span class="dt">real</span> A2_dl_mean;</span>

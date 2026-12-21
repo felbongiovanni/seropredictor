@@ -441,15 +441,15 @@ class and antigen.</p>
 <span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a></span>
 <span id="cb11-35"><a href="#cb11-35" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[N_tau] taus; <span class="co">// all exposure times</span></span>
 <span id="cb11-36"><a href="#cb11-36" tabindex="-1"></a></span>
-<span id="cb11-37"><a href="#cb11-37" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgG_size_data[K]; <span class="co">// number of IgG antibody titres and time points for each individual to HlyE</span></span>
+<span id="cb11-37"><a href="#cb11-37" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgG_size_data; <span class="co">// number of IgG antibody titres and time points for each individual to HlyE</span></span>
 <span id="cb11-38"><a href="#cb11-38" tabindex="-1"></a></span>
-<span id="cb11-39"><a href="#cb11-39" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgA_size_data[K]; <span class="co">// number of IgA antibody titres and time points for each individual to HlyE</span></span>
+<span id="cb11-39"><a href="#cb11-39" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; HlyE_IgA_size_data; <span class="co">// number of IgA antibody titres and time points for each individual to HlyE</span></span>
 <span id="cb11-40"><a href="#cb11-40" tabindex="-1"></a></span>
-<span id="cb11-41"><a href="#cb11-41" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgG_size_data[K]; <span class="co">// number of IgG antibody titres and time points for each individual to LPS</span></span>
+<span id="cb11-41"><a href="#cb11-41" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgG_size_data; <span class="co">// number of IgG antibody titres and time points for each individual to LPS</span></span>
 <span id="cb11-42"><a href="#cb11-42" tabindex="-1"></a></span>
-<span id="cb11-43"><a href="#cb11-43" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgA_size_data[K]; <span class="co">// number of IgA antibody titres and time points for each individual to LPS</span></span>
+<span id="cb11-43"><a href="#cb11-43" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LPS_IgA_size_data; <span class="co">// number of IgA antibody titres and time points for each individual to LPS</span></span>
 <span id="cb11-44"><a href="#cb11-44" tabindex="-1"></a></span>
-<span id="cb11-45"><a href="#cb11-45" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau[K]; <span class="co">// number of exposures for each individual</span></span>
+<span id="cb11-45"><a href="#cb11-45" tabindex="-1"></a>  <span class="dt">array</span>[K] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; size_tau; <span class="co">// number of exposures for each individual</span></span>
 <span id="cb11-46"><a href="#cb11-46" tabindex="-1"></a></span>
 <span id="cb11-47"><a href="#cb11-47" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; LLD_size; <span class="co">// number of samples used to estimate TSI</span></span>
 <span id="cb11-48"><a href="#cb11-48" tabindex="-1"></a></span>
@@ -463,7 +463,7 @@ class and antigen.</p>
 <span id="cb11-56"><a href="#cb11-56" tabindex="-1"></a></span>
 <span id="cb11-57"><a href="#cb11-57" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[LLD_size] LPS_IgA_LLD_ab; <span class="co">// IgA antibody titres to LPS used to estimate TSI</span></span>
 <span id="cb11-58"><a href="#cb11-58" tabindex="-1"></a></span>
-<span id="cb11-59"><a href="#cb11-59" tabindex="-1"></a>  <span class="co"># prior information</span></span>
+<span id="cb11-59"><a href="#cb11-59" tabindex="-1"></a>  <span class="co">// prior information</span></span>
 <span id="cb11-60"><a href="#cb11-60" tabindex="-1"></a>  <span class="dt">real</span> HlyE_IgG_dl_mean;</span>
 <span id="cb11-61"><a href="#cb11-61" tabindex="-1"></a>  <span class="dt">real</span> HlyE_IgG_dl_SD;</span>
 <span id="cb11-62"><a href="#cb11-62" tabindex="-1"></a>  <span class="dt">real</span> LPS_IgG_dl_mean;</span>
