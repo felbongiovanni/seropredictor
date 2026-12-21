@@ -12,4 +12,4 @@ inst/doc
 /est_TSI_RF
 /Meta/
 docs
-precompute.R
+**/precompute.R
