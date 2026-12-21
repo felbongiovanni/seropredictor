@@ -33,17 +33,17 @@ data {
   vector<lower=0>[LPS_IgG_N] LPS_IgG_times; // time points
   vector<lower=0>[LPS_IgA_N] LPS_IgA_times; // time points
   vector<lower=0>[N_tau] taus; // all exposure times
-  int<lower=0> HlyE_IgG_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> HlyE_IgA_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> LPS_IgG_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> LPS_IgA_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> HlyE_IgG_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> HlyE_IgA_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> LPS_IgG_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> LPS_IgA_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
   real<lower=0> HlyE_IgG_cross_sec_ab; // cross-sectional antibody titre
   real<lower=0> HlyE_IgA_cross_sec_ab; // cross-sectional antibody titre
   real<lower=0> LPS_IgG_cross_sec_ab; // cross-sectional antibody titre
   real<lower=0> LPS_IgA_cross_sec_ab; // cross-sectional antibody titre
 
-  # prior information
+  // prior information
   real HlyE_IgG_dl_mean;
   real HlyE_IgG_dl_SD;
   real LPS_IgG_dl_mean;
@@ -132,7 +132,7 @@ parameters {
   real<lower=1> LPS_IgA_d_s_TSI;
   real<lower=0> LPS_IgA_A_0_TSI;
 
-  # parameter for TSI
+  // parameter for TSI
   real<lower=14,upper=730> alpha;
 
   // population-level parameters

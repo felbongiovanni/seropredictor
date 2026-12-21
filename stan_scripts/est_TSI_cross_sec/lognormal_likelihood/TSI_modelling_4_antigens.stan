@@ -27,15 +27,15 @@ data {
   vector<lower=0>[N] A4_y; // antigen 4 antibody data
   vector<lower=0>[N] times; // time points
   vector<lower=0>[N_tau] taus; // all exposure times
-  int<lower=0> size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
   int<lower=0> N_ind_TSI; // number of individuals to estimate TSI for
   vector<lower=0>[N_ind_TSI] A1_cross_sec_ab; // antigen 1 cross-sectional antibody titre
   vector<lower=0>[N_ind_TSI] A2_cross_sec_ab; // antigen 2 cross-sectional antibody titre
   vector<lower=0>[N_ind_TSI] A3_cross_sec_ab; // antigen 3 cross-sectional antibody titre
   vector<lower=0>[N_ind_TSI] A4_cross_sec_ab; // antigen 4 cross-sectional antibody titre
 
-  # prior information
+  // prior information
   real A1_dl_mean;
   real A1_dl_SD;
   real A2_dl_mean;
@@ -132,7 +132,7 @@ parameters {
   vector<lower=1>[N_ind_TSI] A4_d_s_TSI;
   vector<lower=0>[N_ind_TSI] A4_A_0_TSI;
 
-  # parameter for TSI
+  // parameter for TSI
   vector<lower=14,upper=730>[N_ind_TSI] alpha;
 
   // population-level parameters

@@ -26,18 +26,18 @@ data {
   vector<lower=0>[N] A3_y; // antigen 3 antibody data
   vector<lower=0>[N] times; // time points
   vector<lower=0>[N_tau] taus; // all exposure times
-  int<lower=0> size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
 
   int<lower=0> LLD_N; // number of samples for all individuals to estimate TSI for
   int<lower=0> N_ind_TSI; // number of individuals to estimate TSI for
-  int<lower=0> LLD_size_data[N_ind_TSI]; // number of sample points per individual
+  array[N_ind_TSI] int<lower=0> LLD_size_data; // number of sample points per individual
   vector<lower=0>[LLD_N] LLD_times; // sample times used to estimate TSI
   vector<lower=0>[LLD_N] A1_LLD_ab; // antigen 1 limited longitudinal antibody titre
   vector<lower=0>[LLD_N] A2_LLD_ab; // antigen 2 limited longitudinal antibody titre
   vector<lower=0>[LLD_N] A3_LLD_ab; // antigen 3 limited longitudinal antibody titre
 
-  # prior information
+  // prior information
   real A1_dl_mean;
   real A1_dl_SD;
   real A2_dl_mean;
@@ -112,7 +112,7 @@ parameters {
   vector<lower=1>[N_ind_TSI] A3_d_s_TSI;
   vector<lower=0>[N_ind_TSI] A3_A_0_TSI;
 
-  # parameter for TSI
+  // parameter for TSI
   vector<lower=14,upper=730>[N_ind_TSI] alpha;
 
   // population-level parameters

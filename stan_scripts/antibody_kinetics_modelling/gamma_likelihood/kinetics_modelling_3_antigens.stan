@@ -26,10 +26,10 @@ data {
   vector<lower=0>[N] A3_y; // antigen 3 antibody data
   vector<lower=0>[N] times; // time points
   vector<lower=0>[N_tau] taus; // all exposure times
-  int<lower=0> size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
 
-  # prior information
+  // prior information
   real A1_dl_mean;
   real A1_dl_SD;
   real A2_dl_mean;

@@ -352,15 +352,15 @@ data {
 
   vector<lower=0>[N_tau] taus; // all exposure times
 
-  int<lower=0> HlyE_IgG_size_data[K]; // number of IgG antibody titres and time points for each individual to HlyE
+  array[K] int<lower=0> HlyE_IgG_size_data; // number of IgG antibody titres and time points for each individual to HlyE
 
-  int<lower=0> HlyE_IgA_size_data[K]; // number of IgA antibody titres and time points for each individual to HlyE
+  array[K] int<lower=0> HlyE_IgA_size_data; // number of IgA antibody titres and time points for each individual to HlyE
 
-  int<lower=0> LPS_IgG_size_data[K]; // number of IgG antibody titres and time points for each individual to LPS
+  array[K] int<lower=0> LPS_IgG_size_data; // number of IgG antibody titres and time points for each individual to LPS
 
-  int<lower=0> LPS_IgA_size_data[K]; // number of IgA antibody titres and time points for each individual to LPS
+  array[K] int<lower=0> LPS_IgA_size_data; // number of IgA antibody titres and time points for each individual to LPS
 
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
 
   int<lower=0> LLD_size; // number of samples used to estimate TSI
 
@@ -374,7 +374,7 @@ data {
 
   vector<lower=0>[LLD_size] LPS_IgA_LLD_ab; // IgA antibody titres to LPS used to estimate TSI
 
-  # prior information
+  // prior information
   real HlyE_IgG_dl_mean;
   real HlyE_IgG_dl_SD;
   real LPS_IgG_dl_mean;

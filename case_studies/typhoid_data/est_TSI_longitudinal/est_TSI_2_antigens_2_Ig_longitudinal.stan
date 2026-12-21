@@ -33,11 +33,11 @@ data {
   vector<lower=0>[LPS_IgG_N] LPS_IgG_times; // time points
   vector<lower=0>[LPS_IgA_N] LPS_IgA_times; // time points
   vector<lower=0>[N_tau] taus; // all exposure times
-  int<lower=0> HlyE_IgG_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> HlyE_IgA_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> LPS_IgG_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> LPS_IgA_size_data[K]; // number of antibody and time points for each individual
-  int<lower=0> size_tau[K]; // number of exposures for each individual
+  array[K] int<lower=0> HlyE_IgG_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> HlyE_IgA_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> LPS_IgG_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> LPS_IgA_size_data; // number of antibody and time points for each individual
+  array[K] int<lower=0> size_tau; // number of exposures for each individual
   int<lower=0> LLD_size;
   vector<lower=0>[LLD_size] LLD_times;
   vector<lower=0>[LLD_size] HlyE_IgG_LLD_ab; // limited longitudinal antibody titre
@@ -45,7 +45,7 @@ data {
   vector<lower=0>[LLD_size] LPS_IgG_LLD_ab; // limited longitudinal antibody titre
   vector<lower=0>[LLD_size] LPS_IgA_LLD_ab; // limited longitudinal antibody titre
 
-  # prior information
+  // prior information
   real HlyE_IgG_dl_mean;
   real HlyE_IgG_dl_SD;
   real LPS_IgG_dl_mean;
@@ -134,7 +134,7 @@ parameters {
   real<lower=1> LPS_IgA_d_s_TSI;
   real<lower=0> LPS_IgA_A_0_TSI;
 
-  # parameter for TSI
+  // parameter for TSI
   real<lower=14,upper=730> alpha;
 
   // population-level parameters
